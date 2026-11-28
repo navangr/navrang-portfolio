@@ -40,7 +40,7 @@ Keep the logo as the home link, use a responsive menu on tablet/mobile, and keep
 
 ## Theme behaviour
 - Persist the selected theme as `navrang-theme` in local browser storage.
-- If no saved preference exists, initialise from the operating system's light/dark preference.
+- If no saved preference exists, initialise in light mode to match the supplied full-page reference. The user can switch to dark mode at any time.
 - Keep the selected theme when navigating between homepage and Experience page.
 - Update the colour-scheme metadata and toggle's accessible label/state when switching.
 - Ensure shared components and section styles change together; the Royal Blue contact footer remains consistent in both themes.
