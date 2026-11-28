@@ -2,8 +2,9 @@
 # Global Personal Brand & Website Implementation Specification
 **Owner:** Navrang Panchal  
 **Version:** 1.0 — 28 November 2026  
-**Canonical domain:** https://www.navrangpanchal.com/  
-**Status:** Design/prototype specification — not approved for publication
+**Independent Vercel preview:** https://navrang-portfolio-preview.vercel.app/  
+**Existing domain — excluded:** https://www.navrangpanchal.com/ (do not connect, modify, hotlink, upload to, or reference as an asset host).  
+**Status:** Active working specification — independent Vercel-hosted portfolio preview; existing domain remains excluded.
 
 ---
 
@@ -13,7 +14,7 @@ Build a distinctive, premium, evidence-led personal website for Navrang Panchal.
 
 The website must communicate how Navrang thinks about complex product problems, demonstrate the quality of his work, and create a low-friction path for recruiters, hiring managers, product/design leaders, founders, and collaborators to contact him.
 
-**Do not publish, deploy, connect a domain, submit forms, or expose private assets until Navrang explicitly approves the design and authorizes implementation/publication.**
+**Deployment boundary:** Navrang has authorized updates to the independent GitHub/Vercel portfolio at the `.vercel.app` address. Do not connect, modify, upload to, hotlink, or send portfolio visitor requests to `navrangpanchal.com`. A custom-domain connection, public contact form, or use of private assets requires separate explicit approval.
 
 Use the accompanying `PORTFOLIO_PREVIEW.html` as the visual prototype reference. It is a self-contained, responsive concept, not a production deployment.
 
@@ -54,6 +55,32 @@ Do not expose salary, financial details, interview rehearsal notes, private cont
 - Brand attributes: **Minimal · Human-Centred · Strategic**
 - Working brand idea: **A product designer who makes complexity clear.**
 - Working brand promise: **Designing clearer digital experiences for real human problems.**
+
+### P09 · Colour direction (confirmed 28 November 2026)
+
+Navrang selected **Yellow + Sapphire**, with the background atmosphere taking inspiration from the supplied reference URL, https://divyanshgupta.net/. The reference returned HTTP 403 during automated inspection, so this implementation does not claim a pixel-level recreation. It applies an original, airy editorial interpretation of the requested background style.
+
+**Palette tokens**
+- Sapphire: `#1646A0` — primary links, navigation states, key actions, selected headings and focus indicators.
+- Warm yellow: `#F2C94C` — brand marker, small accents, highlight panels, decorative shapes and high-contrast button surfaces with dark text.
+- Ivory canvas: `#FFFCF2` — main background.
+- White surface: `#FFFFFF` — cards and content panels.
+- Pale butter: `#FFF4CC` — soft section and project surfaces.
+- Ink: `#14213D` — primary text.
+- Muted slate: `#52617A` — secondary text.
+- Pale sapphire: `#E7EEFF` — low-intensity cool gradient endpoint and selected surfaces.
+- Warm line: `#E8E0CC` — quiet dividers and borders.
+
+**Background treatment**
+- Use a very subtle, broad radial glow: warm yellow from the upper-left and pale sapphire from the upper-right, fading into ivory.
+- Keep gradients low-intensity, spacious and atmospheric; avoid hard bands, noisy patterns and neon.
+- Use sapphire for functional emphasis and yellow for selective warmth. Do not use yellow for small body text or low-contrast text on white.
+- Keep paragraphs on ivory/white with dark ink; yellow surfaces must use dark ink.
+
+**Emotion:** optimistic, calm, distinctive, confident and human.  
+**Avoid:** fluorescent yellow, harsh full-page saturated fills, low-contrast yellow typography and excessive gradients.
+
+**Asset / permission:** no palette photograph supplied. The reference URL is inspiration only; do not copy its assets or source code.
 
 ### Positioning statement
 Navrang is a Senior Product Designer focused on making complex healthcare and enterprise workflows easier to understand, navigate, and act on. His experience spans web and graphic design through UI/UX and product work across service and product environments. His portfolio should show product thinking, workflow reasoning, interaction design, design systems, research-informed decisions, accessibility awareness, and delivery collaboration—not just polished screens.
