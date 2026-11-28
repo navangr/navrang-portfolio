@@ -297,24 +297,12 @@ Premium editorial, minimal, calm, human, strategic, trustworthy, modern and thou
 Avoid: dominant black/dark mode, excessive electric blue, sterile clinic imagery, generic SaaS landing-page style, generic three-column cards, glassmorphism, noisy gradients, cursor glow, heavy parallax, giant type, circular avatar template, and copied reference layouts.
 
 ### Colour tokens
-Use CSS variables. Suggested starting values (recommendations, not previously user-specified exact hex values):
-```css
-:root {
-  --color-canvas: #F5F3EE;
-  --color-surface: #FFFFFF;
-  --color-surface-soft: #ECEAE4;
-  --color-ink: #242A31;
-  --color-ink-muted: #606A73;
-  --color-ink-subtle: #7B858D;
-  --color-brand: #315FEA;
-  --color-brand-soft: #E8EDFF;
-  --color-border: #DCDDD8;
-  --color-success: #2E765D;
-  --color-warning: #A56A25;
-  --color-danger: #B64C4C;
-}
-```
-Electric blue is a selective accent, not a dominant page fill. Avoid pure black as the dominant surface or text colour.
+Use CSS variables and retain the approved two-accent mapping:
+- Previous vivid green `#7CFF3A` → soft lime `#DFED78` for the contact footer surface and restrained status accents.
+- Previous pale lime `#DFED78` → Royal Blue `#1E50FF` for arrow discs, active interaction details and primary action surfaces.
+- Main canvas: `#0C1729`; secondary surface: `#142238`; charcoal ink: `#1A1C1C`.
+- Primary text on dark surfaces: `#F4F2ED`; secondary text: `#CCD4DE`; muted text: `#A5B1C0`; divider: `#2B3B50`.
+- Use charcoal text on the lime footer. Use white text on Royal Blue controls. Avoid small Royal Blue text on deep navy backgrounds; preserve WCAG 2.2 AA contrast.
 
 ### Typography
 Recommendation: `Manrope` for headings and `Inter` for body/UI, with robust system fallbacks. If licensing/network dependency is a concern, self-host licensed font files or use system fallbacks. Keep type editorial but restrained.
