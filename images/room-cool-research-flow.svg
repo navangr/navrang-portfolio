@@ -4,8 +4,8 @@
 <title id="title">Room Cool — research flow</title>
 <desc id="desc">An illustrative six-step room observation sequence: Enter, Set, Cool, Occupy, Sleep or Dwell, Review. The experiment logic is baseline, change one variable, and compare conditions. Validation is pending.</desc>
 <defs>
-  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#02050D"/><stop offset="1" stop-color="#080E1C"/></linearGradient>
-  <linearGradient id="card" x2="0" y2="1"><stop stop-color="#0C1729"/><stop offset="1" stop-color="#080E1C"/></linearGradient>
+  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0A174E"/><stop offset="1" stop-color="#101D52"/></linearGradient>
+  <linearGradient id="card" x2="0" y2="1"><stop stop-color="#17265D"/><stop offset="1" stop-color="#101D52"/></linearGradient>
   <linearGradient id="accent" x2="1" y2="0"><stop stop-color="#DFED78"/><stop offset="1" stop-color="#FFE28A"/></linearGradient>
   <radialGradient id="glow"><stop stop-color="#2779C6" stop-opacity=".25"/><stop offset="1" stop-color="#2779C6" stop-opacity="0"/></radialGradient>
 </defs>
@@ -57,7 +57,7 @@
     <text x="53" y="176" fill="#C5CAE0" font-size="13" text-anchor="middle">Record and</text><text x="53" y="196" fill="#C5CAE0" font-size="13" text-anchor="middle">compare.</text>
   </g>
 </g>
-<rect x="42" y="484" width="1116" height="94" rx="18" fill="#080E1C" stroke="#294A85" stroke-width="2"/>
+<rect x="42" y="484" width="1116" height="94" rx="18" fill="#101D52" stroke="#294A85" stroke-width="2"/>
 <rect x="58" y="501" width="190" height="60" rx="13" fill="url(#accent)"/>
 <text x="153" y="538" fill="#111A43" font-size="20" font-weight="800" text-anchor="middle">EXPERIMENT LOGIC</text>
 <g font-family="Switzer, sans-serif">
