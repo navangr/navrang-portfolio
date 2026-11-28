@@ -4,50 +4,53 @@
 **Website:** Independent GitHub/Vercel portfolio preview
 
 ## Current direction
-A mobile-first, editorial portfolio using a deep blue-black canvas, charcoal ink and two deliberate accent colours: soft lime and Royal Blue. The footer uses a lime contact panel inspired by the supplied visual reference, with Navrang's verified professional information and links.
+A mobile-first, editorial portfolio using a deep blue-black canvas, warm off-white light theme, charcoal ink and one defining accent: Royal Blue. The full site supports a persistent light/dark theme preference.
 
 ## Core palette
-| Token | Hex | Application |
-|---|---|---|
-| Main background | #0C1729 | Main website canvas |
-| Secondary surface | #142238 | Navigation, cards and reading surfaces |
-| Deep surface / charcoal | #1A1C1C | Dark controls and charcoal elements |
-| Primary text on dark surfaces | #F4F2ED | Main reading text |
-| Secondary text | #CCD4DE | Paragraphs and supporting text |
-| Muted text | #A5B1C0 | Captions and metadata |
-| Soft lime | #DFED78 | Contact footer background and restrained status accents |
-| Royal Blue | #1E50FF | CTA arrow discs, active interaction accents and primary action surfaces |
-| Divider | #2B3B50 | Borders and separators |
+| Token | Dark theme | Light theme | Application |
+|---|---|---|---|
+| Main background | #0C1729 | #F4F2ED | Page canvas |
+| Secondary surface | #142238 | #FFFFFF | Navigation, cards and reading surfaces |
+| Raised surface | #1B2B41 | #E9E7E1 | Secondary cards, chips and inset areas |
+| Primary text | #F4F2ED | #1A1C1C | Headings and body emphasis |
+| Secondary text | #CCD4DE | #454D55 | Paragraphs and supporting content |
+| Muted text | #A5B1C0 | #66717B | Captions and metadata |
+| Brand accent | #1E50FF | #1E50FF | Primary CTAs, active nav marker, links, focus and interaction states |
+| Divider | #2B3B50 | #D8D8D2 | Borders and separators |
 
-## Exact colour replacement
-- Previous vivid green **#7CFF3A** is replaced by soft lime **#DFED78**.
-- Previous pale lime **#DFED78** is replaced by Royal Blue **#1E50FF**.
-- Use the mappings as separate original-colour replacements; do not cascade the first replacement through the second.
-- On the lime footer, use charcoal **#1A1C1C** for primary text and dark CTA surfaces. Use white on Royal Blue arrow discs for legibility.
-- Keep Royal Blue as a fill/interaction accent where needed; do not use it as small text on the deep navy canvas.
+## Colour rule
+- Royal Blue **#1E50FF** is the only brand accent across the complete website, including all page backgrounds, footer treatments, SVG case-study graphics, navigation states and interaction accents.
+- Retire the previous lime/yellow-green accent. Do not introduce a second lime token or restore a lime footer.
+- Use white text on Royal Blue surfaces. Use Royal Blue for small text only on light backgrounds; on the dark canvas use readable light text and reserve Royal Blue for fills, borders, focus rings and non-text accents.
+- Use charcoal **#1A1C1C** as the primary ink on light surfaces and deep navy **#0C1729** for dark CTA surfaces where needed.
+- Keep contrast, visible keyboard focus, 44px minimum touch targets and reduced-motion support.
 
-## Footer content and behaviour
-- Heading: “I'm looking for my next product design role.”
-- Positioning: open to Senior Product Designer / Lead Product Designer opportunities in healthcare, HealthTech and enterprise SaaS.
-- Location: Ahmedabad, India (IST / UTC+5:30); remote, hybrid and on-site.
-- Contact: the existing portfolio email and verified LinkedIn and Dribbble links.
-- Do not copy any details from the visual reference person's email, location, local time, availability statement or social accounts.
-- Keep the email and social links keyboard accessible, touch friendly and visibly interactive.
-- No booking/calendar CTA is shown because no approved scheduling URL is present.
+## Header and information architecture
+Follow the homepage sequence in the primary navigation:
+1. About — personal design perspective and background
+2. Interests — sketching, travel and gaming
+3. Work — flagship Telehealth Video Call, My Glucose / CareBuddy, and RoomCool
+4. Videos — supplied project and introduction videos
+5. Approach — understand, structure, explore and refine
+6. Capabilities — product/workflow design, research/structure, systems/delivery and tools
+7. Experience — separate career and education page
+8. Contact — high-emphasis “Let's talk” CTA
 
-## Usage rules
-- Use #0C1729 as the primary dark background.
-- Use #1A1C1C for charcoal brand ink and dark neutral controls.
-- Use #DFED78 as the soft lime contact/footer surface.
-- Use #1E50FF for primary interaction accents; place light text on Royal Blue surfaces.
-- Preserve high contrast, visible keyboard focus, touch targets of at least 44px and reduced-motion support.
-- Keep the optional light theme available.
+Keep the logo as the home link, use a responsive menu on tablet/mobile, and keep the theme switch in the persistent header. The mobile drawer must close after a selection, outside click or Escape key.
+
+## Theme behaviour
+- Persist the selected theme as `navrang-theme` in local browser storage.
+- If no saved preference exists, initialise from the operating system's light/dark preference.
+- Keep the selected theme when navigating between homepage and Experience page.
+- Update the colour-scheme metadata and toggle's accessible label/state when switching.
+- Ensure shared components and section styles change together; the Royal Blue contact footer remains consistent in both themes.
+- Respect `prefers-reduced-motion`.
 
 ## Interaction direction
 - Site-wide motion language: reference the movement, hover feedback, cursor response and magnetic control feel of https://www.art-yakushev.com/ without copying its content, visuals or identity.
 - Intro presentation: use a chaptered, scroll-led narrative progression informed by https://opportunity.waltonfamilyfoundation.org/; use https://podium.global/ as a secondary reference for concise hover and active states.
-- Footer interactions: subtle button lift, arrow-disc rotation, and social-link lift; all effects are disabled or reduced under prefers-reduced-motion.
-- Keep interaction behaviour original to the portfolio, keyboard accessible, mobile-safe and reduced-motion aware.
+- Footer interactions: subtle button lift, arrow-disc rotation, and social-link lift; all effects are disabled or reduced under reduced motion.
+- Keep all interaction behaviour original to the portfolio, keyboard accessible and mobile-safe.
 
 ## Photography / permission
 - Existing site assets remain unchanged.
