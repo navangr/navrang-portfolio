@@ -56,31 +56,15 @@ Do not expose salary, financial details, interview rehearsal notes, private cont
 - Working brand idea: **A product designer who makes complexity clear.**
 - Working brand promise: **Designing clearer digital experiences for real human problems.**
 
-### P09 · Colour direction (confirmed 28 November 2026)
+### P09 · Colour direction (revised 29 November 2026)
 
-Navrang selected **Yellow + Sapphire**, with the background atmosphere taking inspiration from the supplied reference URL, https://divyanshgupta.net/. The reference returned HTTP 403 during automated inspection, so this implementation does not claim a pixel-level recreation. It applies an original, airy editorial interpretation of the requested background style.
+Navrang's latest explicit update supersedes the previous Yellow + Sapphire accent treatment. Use a restrained monochrome direction with **#0C1729** as the primary dark canvas and **#1A1C1C** as charcoal brand ink / selected deep surfaces. The previous bright lime-yellow and neon interaction colours are retired.
 
-**Palette tokens**
-- Sapphire: `#1646A0` — primary links, navigation states, key actions, selected headings and focus indicators.
-- Warm yellow: `#F2C94C` — brand marker, small accents, highlight panels, decorative shapes and high-contrast button surfaces with dark text.
-- Ivory canvas: `#FFFCF2` — main background.
-- White surface: `#FFFFFF` — cards and content panels.
-- Pale butter: `#FFF4CC` — soft section and project surfaces.
-- Ink: `#14213D` — primary text.
-- Muted slate: `#52617A` — secondary text.
-- Pale sapphire: `#E7EEFF` — low-intensity cool gradient endpoint and selected surfaces.
-- Warm line: `#E8E0CC` — quiet dividers and borders.
+On dark surfaces, use light foreground text (for example #F4F2ED or #CCD4DE); on light surfaces, use #1A1C1C for text. Never place charcoal text directly on the dark canvas. Keep the optional light theme with a warm neutral canvas (#F4F2ED) and #1A1C1C text.
 
-**Background treatment**
-- Use a very subtle, broad radial glow: warm yellow from the upper-left and pale sapphire from the upper-right, fading into ivory.
-- Keep gradients low-intensity, spacious and atmospheric; avoid hard bands, noisy patterns and neon.
-- Use sapphire for functional emphasis and yellow for selective warmth. Do not use yellow for small body text or low-contrast text on white.
-- Keep paragraphs on ivory/white with dark ink; yellow surfaces must use dark ink.
+Site-wide motion should use the interaction feel of https://www.art-yakushev.com/ as a reference only, without copying its content or identity. Use a chaptered, scroll-led narrative progression for the introduction, informed primarily by https://opportunity.waltonfamilyfoundation.org/, with https://podium.global/ as a secondary reference for hover and active feedback. Keep content and evidence unchanged.
 
-**Emotion:** optimistic, calm, distinctive, confident and human.  
-**Avoid:** fluorescent yellow, harsh full-page saturated fills, low-contrast yellow typography and excessive gradients.
-
-**Asset / permission:** no palette photograph supplied. The reference URL is inspiration only; do not copy its assets or source code.
+**Interaction requirements:** mobile-first responsive layouts, touch-friendly navigation, subtle scroll progress and reveal transitions, restrained magnetic controls on fine pointers only, visible keyboard focus and full support for prefers-reduced-motion.
 
 ### Positioning statement
 Navrang is a Senior Product Designer focused on making complex healthcare and enterprise workflows easier to understand, navigate, and act on. His experience spans web and graphic design through UI/UX and product work across service and product environments. His portfolio should show product thinking, workflow reasoning, interaction design, design systems, research-informed decisions, accessibility awareness, and delivery collaboration—not just polished screens.
@@ -313,24 +297,13 @@ Premium editorial, minimal, calm, human, strategic, trustworthy, modern and thou
 Avoid: dominant black/dark mode, excessive electric blue, sterile clinic imagery, generic SaaS landing-page style, generic three-column cards, glassmorphism, noisy gradients, cursor glow, heavy parallax, giant type, circular avatar template, and copied reference layouts.
 
 ### Colour tokens
-Use CSS variables. Suggested starting values (recommendations, not previously user-specified exact hex values):
-```css
-:root {
-  --color-canvas: #F5F3EE;
-  --color-surface: #FFFFFF;
-  --color-surface-soft: #ECEAE4;
-  --color-ink: #242A31;
-  --color-ink-muted: #606A73;
-  --color-ink-subtle: #7B858D;
-  --color-brand: #315FEA;
-  --color-brand-soft: #E8EDFF;
-  --color-border: #DCDDD8;
-  --color-success: #2E765D;
-  --color-warning: #A56A25;
-  --color-danger: #B64C4C;
-}
-```
-Electric blue is a selective accent, not a dominant page fill. Avoid pure black as the dominant surface or text colour.
+Use one Royal Blue accent across both themes. Retire the previous lime/yellow-green accent entirely.
+- Brand accent: `#1E50FF` — primary CTAs, active navigation marker, focus indicators, links on light surfaces, SVG accent details and hover/interaction states.
+- Dark canvas: `#0C1729`; surfaces: `#142238` and `#1B2B41`; primary text: `#F4F2ED`; secondary text: `#CCD4DE`; muted: `#A5B1C0`; divider: `#2B3B50`.
+- Light canvas: `#F4F2ED`; surface: `#FFFFFF`; raised surface: `#E9E7E1`; primary ink: `#1A1C1C`; secondary ink: `#454D55`; muted: `#66717B`; divider: `#D8D8D2`.
+- Use white text on Royal Blue surfaces. Do not use Royal Blue as small text on the dark canvas; retain a readable light text accent there.
+- The Royal Blue contact footer stays consistent in light and dark themes. Persist the user's theme selection between homepage and Experience page.
+- Respect WCAG contrast, visible focus, 44px touch targets and reduced-motion preferences.
 
 ### Typography
 Recommendation: `Manrope` for headings and `Inter` for body/UI, with robust system fallbacks. If licensing/network dependency is a concern, self-host licensed font files or use system fallbacks. Keep type editorial but restrained.
