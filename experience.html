@@ -1332,9 +1332,9 @@ body.light-theme .studio-cursor{border-color:#1A1C1C;background:rgba(26,28,28,.0
 
 
 /* Personal contact footer — mobile-first, with the requested lime / Royal Blue mapping. */
-:root{--brand-blue:#1E50FF;--brand-royal:#1E50FF;--sapphire:#1E50FF;--green:#1E50FF}
-body.light-theme{--brand-blue:#1E50FF;--brand-royal:#1E50FF;--sapphire:#1E50FF;--green:#1E50FF}
-.brand-footer{width:100%;margin:0;padding:58px 0 24px;background:var(--brand-blue)!important;color:#1A1C1C!important;border:0}
+:root{--brand-royal:#1E50FF;--brand-royal:#1E50FF;--sapphire:#1E50FF;--green:#1E50FF}
+body.light-theme{--brand-royal:#1E50FF;--brand-royal:#1E50FF;--sapphire:#1E50FF;--green:#1E50FF}
+.brand-footer{width:100%;margin:0;padding:58px 0 24px;background:var(--brand-royal)!important;color:#1A1C1C!important;border:0}
 .brand-footer-inner{width:min(var(--max),calc(100% - 36px));margin-inline:auto}
 .brand-footer-main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);gap:clamp(36px,7vw,100px);align-items:start}
 .brand-footer-primary{min-width:0}
@@ -1344,16 +1344,16 @@ body.light-theme{--brand-blue:#1E50FF;--brand-royal:#1E50FF;--sapphire:#1E50FF;-
 .brand-footer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .brand-footer-email{display:inline-flex;align-items:center;min-height:44px;margin-right:8px;border-bottom:1px solid rgba(26,28,28,.5);color:#1A1C1C;font-size:clamp(19px,2.5vw,30px);font-weight:600;letter-spacing:-.045em;overflow-wrap:anywhere;transition:border-color .2s ease}
 .brand-footer-email:hover{border-color:var(--brand-royal)}
-.brand-footer-button{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px;padding:8px 12px 8px 22px;border:1px solid #1A1C1C;border-radius:999px;background:#1A1C1C;color:var(--brand-blue);font-size:14px;font-weight:700;transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.brand-footer-button{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px;padding:8px 12px 8px 22px;border:1px solid #1A1C1C;border-radius:999px;background:#1A1C1C;color:var(--brand-royal);font-size:14px;font-weight:700;transition:transform .22s ease,background .22s ease,border-color .22s ease}
 .brand-footer-button:hover{transform:translateY(-3px)}
 .brand-footer-button.is-outline{background:transparent;color:#1A1C1C}
-.brand-footer-button.is-outline:hover{background:#1A1C1C;color:var(--brand-blue)}
+.brand-footer-button.is-outline:hover{background:#1A1C1C;color:var(--brand-royal)}
 .brand-footer-arrow{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--brand-royal);color:#fff;font-size:18px;line-height:1;transition:transform .22s ease}
 .brand-footer-button:hover .brand-footer-arrow{transform:rotate(45deg)}
 .brand-footer-location{margin:24px 0 0;color:rgba(26,28,28,.78);font-size:14px}
 .brand-footer-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
 .brand-footer-social a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:1px solid rgba(26,28,28,.34);border-radius:999px;color:#1A1C1C;font-size:14px;font-weight:650;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
-.brand-footer-social a:hover{transform:translateY(-3px);background:#1A1C1C;border-color:#1A1C1C;color:var(--brand-blue)}
+.brand-footer-social a:hover{transform:translateY(-3px);background:#1A1C1C;border-color:#1A1C1C;color:var(--brand-royal)}
 .brand-footer-aside{padding-top:50px}
 .brand-footer-aside p{max-width:490px;margin:0;color:rgba(26,28,28,.86);font-size:clamp(19px,2vw,24px);line-height:1.6;letter-spacing:-.025em}
 .brand-footer-aside .brand-footer-aside-note{margin-top:20px;font-size:14px;font-weight:700;letter-spacing:.02em}
@@ -1362,7 +1362,7 @@ body.light-theme{--brand-blue:#1E50FF;--brand-royal:#1E50FF;--sapphire:#1E50FF;-
 .brand-footer-name{color:#1A1C1C;font-size:13px;font-weight:800;letter-spacing:.08em}
 .brand-footer-top{color:#1A1C1C;font-weight:700}
 .brand-footer a:focus-visible{outline:3px solid var(--brand-royal);outline-offset:4px}
-body.light-theme .brand-footer{background:var(--brand-blue)!important;color:#1A1C1C!important}
+body.light-theme .brand-footer{background:var(--brand-royal)!important;color:#1A1C1C!important}
 @media(max-width:850px){.brand-footer-main{grid-template-columns:1fr;gap:22px}.brand-footer-aside{padding-top:0}.brand-footer-aside p{max-width:650px}.brand-footer-bottom{margin-top:52px}}
 @media(max-width:620px){
  .brand-footer{padding:48px 0 22px}
@@ -1615,6 +1615,7 @@ body.light-theme .footer-row{border-color:rgba(255,255,255,.3)}
 \n</style>
 </head>
 <body class="experience-page">
+<script id="navrang-theme-init">(()=>{try{const saved=localStorage.getItem("navrang-theme");const mode=saved==="light"||saved==="dark"?saved:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=mode;if(mode==="light")document.body.classList.add("light-theme");}catch(_){}})();</script>
 <div class="micro-progress" id="microProgress" aria-hidden="true"></div>
 <header class="topbar">
  <div class="wrap nav">
