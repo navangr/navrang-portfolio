@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#00022E">
+<meta name="theme-color" content="#0A174E">
 <meta name="description" content="Navrang Panchal — Senior Product Designer focused on healthcare, HealthTech and enterprise SaaS.">
 <title>Navrang Panchal — Senior Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root{
  --canvas:#00022E;--surface:#080B3A;--surface2:#10164E;--ink:#F8F7F3;--muted:#C5CAE0;
- --subtle:#98A2C5;--sapphire:#1646A0;--blue:#AFC4FF;--blue-soft:#151C54;
+ --subtle:#98A2C5;--sapphire:#1646A0;--blue:#F5D042;--blue-soft:#151C54;
  --yellow:#F2C94C;--yellow-soft:#302A13;--line:#252C5D;
  --green:#76CBAA;--radius:22px;--max:1200px;--shadow:0 18px 50px rgba(36,42,49,.07);
  --serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -218,12 +219,130 @@ footer{color:#B8C1DE}
 .room-gallery-card.board.research-flow-card .research-flow-caption{color:#F2C94C;font-weight:800}
 @media(max-width:520px){.room-cover-image{min-height:220px}}
 
+
+/* Complete brand refresh — Dark Navy, Golden Yellow, Teal, Oxygen */
+:root{
+ --canvas:#0A174E;
+ --surface:#08133F;
+ --surface2:#10245F;
+ --ink:#F0EDCC;
+ --muted:#E5E2CC;
+ --subtle:#BEC8DB;
+ --sapphire:#039FBE;
+ --blue:#F5D042;
+ --blue-soft:#172A61;
+ --yellow:#F5D042;
+ --yellow-soft:#3B3516;
+ --line:#2B4778;
+ --green:#039FBE;
+ --serif:"Oxygen",sans-serif;
+ --sans:"Oxygen",sans-serif;
+ --shadow:0 18px 50px rgba(0,0,0,.24);
+}
+*,*:before,*:after{font-family:"Oxygen",sans-serif!important}
+body{
+ background:
+  radial-gradient(ellipse 60% 34% at 8% 0%,rgba(3,159,190,.16),transparent 72%),
+  radial-gradient(ellipse 58% 35% at 96% 5%,rgba(232,122,36,.10),transparent 72%),
+  var(--canvas);
+ color:var(--ink);
+}
+h1,h2,h3,.big-quote,.project h3,.passion h3,.cap h3,.video-slot h3{
+ color:#F5D042;
+}
+h1 em{color:#F5D042}
+.topbar{background:rgba(10,23,78,.96);border-bottom:1px solid var(--line)}
+.navlinks{color:#F0EDCC}
+.navlinks a:hover,.navlinks a.active{color:#F5D042}
+.brand{
+ display:flex;align-items:center;flex:0 0 auto;width:190px;max-width:24vw;
+ text-decoration:none;color:transparent;
+}
+.brand img{display:block;width:100%;height:auto;max-height:46px;object-fit:contain;object-position:left center}
+.nav{gap:20px}
+.navright .pill{border-color:#38527E;color:#F0EDCC;background:#10245F}
+.pill.primary,.btn.primary{background:#039FBE;border-color:#039FBE;color:#fff}
+.btn{background:#10245F;border-color:#34517E;color:#F0EDCC}
+.btn.primary:hover,.pill.primary:hover{background:#E87A24;border-color:#E87A24;color:#0A174E}
+.hero-art{
+ background:radial-gradient(circle at 92% 10%,rgba(3,159,190,.22),transparent 42%),linear-gradient(145deg,#10245F,#08133F);
+ border-color:#2B4778;
+}
+.art-tile{background:#08133F}
+.art-tile.large{background:#039FBE;color:#fff}
+.art-num{color:#F5D042}
+.signal{background:#36517A}
+.art-orbit{border-color:rgba(3,159,190,.42)}
+.section-intro,.story,.project-copy p,.passion p,.step p,.cap p,.video-slot p{color:#F0EDCC}
+.kicker,.eyebrow,.project-index,.step small,.room-details b{color:#F5D042}
+.tag{background:#10245F;border-color:#34517E;color:#F0EDCC}
+.timeline,.timeline-row{border-color:#2B4778}
+.timeline-row span{color:#E5E2CC}
+.project,.passion,.cap,.video-slot{
+ background:#08133F;border-color:#2B4778;box-shadow:0 12px 38px rgba(0,0,0,.18)
+}
+.project-visual{background:#10245F}
+.project-visual.glucose{background:linear-gradient(135deg,#10245F,#0A174E)}
+.project-visual.room{background:#0A174E}
+.mock-window{background:#F0EDCC;border-color:#34517E}
+.mock-side{background:#D9D6C4}
+.mock-box{background:#DDE6E6}
+.mock-box.blue{background:#B8DCE1}
+.visual-note{color:#F0EDCC!important}
+.meta span{background:#10245F;color:#F0EDCC;border:1px solid #2B4778}
+.textlink{color:#039FBE}
+.textlink:hover{color:#F5D042}
+.evidence,.video-status{color:#F0EDCC}
+.star{border-color:#2B4778}
+.star div{background:#10245F}
+.star b{color:#F5D042}
+.star p{color:#F0EDCC}
+.video-section{
+ background:linear-gradient(112deg,#10245F 0%,#0A174E 48%,#08133F 100%);
+ border-color:#2B4778;
+}
+.video-frame{background:#03091F}
+.play{background:#039FBE;color:#fff}
+.passion .symbol{color:#F5D042}
+.step{border-top-color:#039FBE}
+.cap{background:#08133F}
+.contact{background:#08133F;color:#F0EDCC;border:1px solid #34517E}
+.contact .kicker{color:#F5D042}
+.contact .btn{background:#F5D042;border-color:#F5D042;color:#0A174E}
+.contact .btn:hover{background:#E87A24;border-color:#E87A24}
+footer{color:#F0EDCC}
+.footer-row{border-color:#2B4778;align-items:center}
+.footer-brand-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-brand{display:inline-flex;width:190px;max-width:42vw;align-items:center}
+.footer-brand img{display:block;width:100%;height:auto;max-height:46px;object-fit:contain}
+.social a:hover{color:#F5D042}
+.notice{color:#BEC8DB}
+.room-gallery-card,.room-gallery-card.dashboard,.room-gallery-card.thermal,.room-gallery-card.floorplan,.room-gallery-card.experiment{
+ background:linear-gradient(140deg,#10245F,#08133F);
+ border-color:#2B4778;
+}
+.room-gallery-card b{color:#F5D042}
+.room-gallery-card span{color:#039FBE}
+.room-details>div{background:#08133F;border-color:#2B4778}
+.room-details b{color:#F5D042}
+.room-details p{color:#F0EDCC}
+.room-cover-image{border-radius:14px}
+.toast{background:#F5D042;color:#0A174E}
+.personal-photo{background:#08133F;border-color:#2B4778}
+.personal-photo figcaption{color:#F0EDCC}
+svg text{font-family:"Oxygen",sans-serif!important}
+@media(max-width:620px){
+ .brand{width:158px;max-width:43vw}
+ .brand img{max-height:39px}
+ .footer-brand{width:164px}
+}
+
 </style>
 </head>
 <body>
 <header class="topbar">
  <div class="wrap nav">
-  <a class="brand" href="#top" aria-label="Navrang Panchal home">NAVRANG<span>.</span></a>
+  <a class="brand" href="#top" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="900" height="206"></a>
   <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
    <a href="#personal">Personal</a><a href="#passion">Passion</a><a href="#design">Design</a><a href="#contact">Contact</a>
   </nav>
@@ -426,10 +545,10 @@ footer{color:#B8C1DE}
 
 <footer class="wrap">
  <div class="footer-row">
-  <div>© 2026 Navrang Panchal · Design with clarity.</div>
+  <div class="footer-brand-wrap"><a class="footer-brand" href="#top" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="900" height="206"></a><span>© 2026 Navrang Panchal · Design with clarity.</span></div>
   <div class="social"><a href="https://www.linkedin.com/in/navrangpanchal-idea/" target="_blank" rel="noreferrer">Request resume / Connect on LinkedIn ↗</a><a href="https://dribbble.com/navrangpanchal" target="_blank" rel="noreferrer">Dribbble ↗</a></div>
  </div>
- <div class="notice">Independent Vercel portfolio · Yellow + Sapphire colour system · No requests to or changes on navrangpanchal.com · Room Cool overview and research-flow visuals are included · Validation remains pending · Personal portrait remains private.</div>
+ <div class="notice">Independent Vercel portfolio · Dark Navy + Golden Yellow + Teal brand system · No requests to or changes on navrangpanchal.com · Room Cool overview and research-flow visuals are included · Validation remains pending · Personal portrait remains private.</div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
