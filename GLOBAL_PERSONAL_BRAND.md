@@ -297,12 +297,13 @@ Premium editorial, minimal, calm, human, strategic, trustworthy, modern and thou
 Avoid: dominant black/dark mode, excessive electric blue, sterile clinic imagery, generic SaaS landing-page style, generic three-column cards, glassmorphism, noisy gradients, cursor glow, heavy parallax, giant type, circular avatar template, and copied reference layouts.
 
 ### Colour tokens
-Use CSS variables and retain the approved two-accent mapping:
-- Previous vivid green `#7CFF3A` → soft lime `#DFED78` for the contact footer surface and restrained status accents.
-- Previous pale lime `#DFED78` → Royal Blue `#1E50FF` for arrow discs, active interaction details and primary action surfaces.
-- Main canvas: `#0C1729`; secondary surface: `#142238`; charcoal ink: `#1A1C1C`.
-- Primary text on dark surfaces: `#F4F2ED`; secondary text: `#CCD4DE`; muted text: `#A5B1C0`; divider: `#2B3B50`.
-- Use charcoal text on the lime footer. Use white text on Royal Blue controls. Avoid small Royal Blue text on deep navy backgrounds; preserve WCAG 2.2 AA contrast.
+Use one Royal Blue accent across both themes. Retire the previous lime/yellow-green accent entirely.
+- Brand accent: `#1E50FF` — primary CTAs, active navigation marker, focus indicators, links on light surfaces, SVG accent details and hover/interaction states.
+- Dark canvas: `#0C1729`; surfaces: `#142238` and `#1B2B41`; primary text: `#F4F2ED`; secondary text: `#CCD4DE`; muted: `#A5B1C0`; divider: `#2B3B50`.
+- Light canvas: `#F4F2ED`; surface: `#FFFFFF`; raised surface: `#E9E7E1`; primary ink: `#1A1C1C`; secondary ink: `#454D55`; muted: `#66717B`; divider: `#D8D8D2`.
+- Use white text on Royal Blue surfaces. Do not use Royal Blue as small text on the dark canvas; retain a readable light text accent there.
+- The Royal Blue contact footer stays consistent in light and dark themes. Persist the user's theme selection between homepage and Experience page.
+- Respect WCAG contrast, visible focus, 44px touch targets and reduced-motion preferences.
 
 ### Typography
 Recommendation: `Manrope` for headings and `Inter` for body/UI, with robust system fallbacks. If licensing/network dependency is a concern, self-host licensed font files or use system fallbacks. Keep type editorial but restrained.
