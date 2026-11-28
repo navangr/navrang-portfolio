@@ -206,6 +206,18 @@ footer{color:#B8C1DE}
 @media(max-width:850px){.hero-photo,.hero-photo img{min-height:360px;max-height:460px}}
 @media(max-width:620px){.hero-photo,.hero-photo img{min-height:360px;max-height:430px}.hero-photo{border-radius:22px}.hero-photo figcaption{left:18px;right:18px;bottom:18px}.personal-photo img{aspect-ratio:4/3}}
 
+
+/* Room Cool image assets — vector artwork aligned to the current dark navy identity */
+.project-visual.room{padding:0!important;position:relative;overflow:hidden;background:#00022E}
+.room-cover-image{display:block;width:100%;height:100%;min-height:300px;object-fit:cover;border-radius:14px}
+.project-visual.room .visual-note{position:absolute;left:14px;bottom:12px;z-index:2;background:rgba(0,2,46,.76);border:1px solid rgba(175,196,255,.2);color:#F8F7F3;padding:6px 9px;border-radius:8px}
+.room-gallery-card.board.research-flow-card{display:block;padding:0;min-height:0;aspect-ratio:16/10;background:#00022E;border-color:#263565;text-decoration:none}
+.room-gallery-card.board.research-flow-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.room-gallery-card.board.research-flow-card:hover img{transform:scale(1.025)}
+.room-gallery-card.board.research-flow-card .research-flow-caption{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 13px 11px;background:linear-gradient(transparent,rgba(0,2,46,.96));font-size:11px;letter-spacing:.02em;color:#F8F7F3}
+.room-gallery-card.board.research-flow-card .research-flow-caption small{font-size:9px;color:#F2C94C;font-weight:800}
+@media(max-width:520px){.room-cover-image{min-height:220px}}
+
 </style>
 </head>
 <body>
@@ -318,7 +330,7 @@ footer{color:#B8C1DE}
    </article>
    <article class="project roomcool-project">
     <div class="project-visual room">
-     <div class="room-cover-graphic" role="img" aria-label="Room Cool overview showing the five supplied temperature readings"><div class="room-cover-panel"><span class="room-cover-kicker">ROOM / COOL · OBSERVATION</span><strong>24–26°</strong><span class="room-cover-caption">Five supplied zone readings</span><div class="room-cover-zones"><i>AC 24°</i><i>FLOOR 24°</i><i>CENTRE 25°</i><i>WINDOW 26°</i><i>BED 26°</i></div></div></div>
+     <img class="room-cover-image" src="/images/room-cool-overview.svg" alt="Room Cool observation overview: AC 24°C, floor 24°C, centre 25°C, window 26°C and bed 26°C" width="1200" height="675" loading="lazy">
      <span class="visual-note">Room Cool · observation overview</span>
     </div>
     <div class="project-copy">
@@ -337,7 +349,7 @@ footer{color:#B8C1DE}
      <div class="meta"><span>Airflow</span><span>Room geometry</span><span>Heat gain</span><span>Controlled experiments</span></div>
     </div>
 <div class="room-gallery">
-     <div class="room-gallery-card board"><b>Research flow</b><span>VISUAL PLACEHOLDER</span><i></i></div>
+     <a class="room-gallery-card board research-flow-card" href="/images/room-cool-research-flow.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the full Room Cool research flow visual"><img src="/images/room-cool-research-flow.svg" alt="Research flow: Enter, Set, Cool, Occupy, Sleep or Dwell, Review. Experiment logic: baseline, change one variable, compare conditions." width="1200" height="620" loading="lazy"><span class="research-flow-caption">Research flow <small>Open full visual ↗</small></span></a>
      <div class="room-gallery-card dashboard"><b>Zone readings</b><span>VISUAL PLACEHOLDER</span><i></i></div>
      <div class="room-gallery-card thermal"><b>Temperature spread</b><span>VISUAL PLACEHOLDER</span><i></i></div>
      <div class="room-gallery-card floorplan"><b>Room geometry</b><span>VISUAL PLACEHOLDER</span><i></i></div>
@@ -417,7 +429,7 @@ footer{color:#B8C1DE}
   <div>© 2026 Navrang Panchal · Design with clarity.</div>
   <div class="social"><a href="https://www.linkedin.com/in/navrangpanchal-idea/" target="_blank" rel="noreferrer">Request resume / Connect on LinkedIn ↗</a><a href="https://dribbble.com/navrangpanchal" target="_blank" rel="noreferrer">Dribbble ↗</a></div>
  </div>
- <div class="notice">Independent Vercel portfolio · Yellow + Sapphire colour system · No requests to or changes on navrangpanchal.com · Room Cool source images are not loaded in this preview · Personal portrait remains private.</div>
+ <div class="notice">Independent Vercel portfolio · Yellow + Sapphire colour system · No requests to or changes on navrangpanchal.com · Room Cool overview and research-flow visuals are included · Validation remains pending · Personal portrait remains private.</div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
