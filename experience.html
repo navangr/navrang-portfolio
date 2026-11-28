@@ -1330,6 +1330,58 @@ body.light-theme .tag,body.light-theme .experience-sequence,body.light-theme .ex
 body.light-theme .theme-toggle,body.light-theme .menu{background:#fff;color:#1A1C1C;border-color:#D8D8D2}body.light-theme .btn.primary,body.light-theme .pill.primary,body.light-theme .talk-cta,body.light-theme .contact .btn{background:#1A1C1C!important;border-color:#1A1C1C!important;color:#F4F2ED!important}
 body.light-theme .studio-cursor{border-color:#1A1C1C;background:rgba(26,28,28,.08)}body.light-theme .studio-cursor-dot{background:#1A1C1C}
 
+
+/* Personal contact footer — mobile-first, with the requested lime / Royal Blue mapping. */
+:root{--brand-lime:#DFED78;--brand-royal:#1E50FF;--sapphire:#1E50FF;--green:#DFED78}
+body.light-theme{--brand-lime:#DFED78;--brand-royal:#1E50FF;--sapphire:#1E50FF;--green:#DFED78}
+.brand-footer{width:100%;margin:0;padding:58px 0 24px;background:var(--brand-lime)!important;color:#1A1C1C!important;border:0}
+.brand-footer-inner{width:min(var(--max),calc(100% - 36px));margin-inline:auto}
+.brand-footer-main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);gap:clamp(36px,7vw,100px);align-items:start}
+.brand-footer-primary{min-width:0}
+.brand-footer-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 28px;font-size:12px;font-weight:700;letter-spacing:.16em;color:#1A1C1C}
+.brand-footer-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--brand-royal);box-shadow:0 0 0 6px rgba(30,80,255,.13)}
+.brand-footer h2{max-width:760px;margin:0 0 30px;color:#1A1C1C;font-size:clamp(42px,6.2vw,78px);font-weight:500;line-height:.99;letter-spacing:-.065em}
+.brand-footer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.brand-footer-email{display:inline-flex;align-items:center;min-height:44px;margin-right:8px;border-bottom:1px solid rgba(26,28,28,.5);color:#1A1C1C;font-size:clamp(19px,2.5vw,30px);font-weight:600;letter-spacing:-.045em;overflow-wrap:anywhere;transition:border-color .2s ease}
+.brand-footer-email:hover{border-color:var(--brand-royal)}
+.brand-footer-button{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px;padding:8px 12px 8px 22px;border:1px solid #1A1C1C;border-radius:999px;background:#1A1C1C;color:var(--brand-lime);font-size:14px;font-weight:700;transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.brand-footer-button:hover{transform:translateY(-3px)}
+.brand-footer-button.is-outline{background:transparent;color:#1A1C1C}
+.brand-footer-button.is-outline:hover{background:#1A1C1C;color:var(--brand-lime)}
+.brand-footer-arrow{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--brand-royal);color:#fff;font-size:18px;line-height:1;transition:transform .22s ease}
+.brand-footer-button:hover .brand-footer-arrow{transform:rotate(45deg)}
+.brand-footer-location{margin:24px 0 0;color:rgba(26,28,28,.78);font-size:14px}
+.brand-footer-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.brand-footer-social a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:1px solid rgba(26,28,28,.34);border-radius:999px;color:#1A1C1C;font-size:14px;font-weight:650;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.brand-footer-social a:hover{transform:translateY(-3px);background:#1A1C1C;border-color:#1A1C1C;color:var(--brand-lime)}
+.brand-footer-aside{padding-top:50px}
+.brand-footer-aside p{max-width:490px;margin:0;color:rgba(26,28,28,.86);font-size:clamp(19px,2vw,24px);line-height:1.6;letter-spacing:-.025em}
+.brand-footer-aside .brand-footer-aside-note{margin-top:20px;font-size:14px;font-weight:700;letter-spacing:.02em}
+.brand-footer-aside .brand-footer-positioning{margin-top:28px;font-size:15px;line-height:1.65}
+.brand-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:72px;padding-top:20px;border-top:1px solid rgba(26,28,28,.25);color:rgba(26,28,28,.76);font-size:12px}
+.brand-footer-name{color:#1A1C1C;font-size:13px;font-weight:800;letter-spacing:.08em}
+.brand-footer-top{color:#1A1C1C;font-weight:700}
+.brand-footer a:focus-visible{outline:3px solid var(--brand-royal);outline-offset:4px}
+body.light-theme .brand-footer{background:var(--brand-lime)!important;color:#1A1C1C!important}
+@media(max-width:850px){.brand-footer-main{grid-template-columns:1fr;gap:22px}.brand-footer-aside{padding-top:0}.brand-footer-aside p{max-width:650px}.brand-footer-bottom{margin-top:52px}}
+@media(max-width:620px){
+ .brand-footer{padding:48px 0 22px}
+ .brand-footer-inner{width:calc(100% - 32px)}
+ .brand-footer-eyebrow{margin-bottom:22px}
+ .brand-footer h2{font-size:clamp(42px,12vw,60px);margin-bottom:24px}
+ .brand-footer-actions{align-items:stretch;gap:10px}
+ .brand-footer-email{flex:1 0 100%;width:100%;margin:0 0 6px;font-size:clamp(20px,6vw,27px)}
+ .brand-footer-button{min-height:54px;flex:1 1 auto;padding-left:17px;font-size:13px}
+ .brand-footer-arrow{flex-basis:34px;width:34px;height:34px}
+ .brand-footer-location{font-size:13px;margin-top:20px}
+ .brand-footer-social{gap:8px;margin-top:30px}
+ .brand-footer-social a{min-height:44px;padding:9px 16px;font-size:13px}
+ .brand-footer-aside p{font-size:18px;line-height:1.55}
+ .brand-footer-aside .brand-footer-positioning{font-size:14px;margin-top:18px}
+ .brand-footer-bottom{align-items:flex-start;flex-direction:column;gap:9px;margin-top:42px}
+}
+@media(prefers-reduced-motion:reduce){.brand-footer-button,.brand-footer-arrow,.brand-footer-social a,.brand-footer-email{transition:none!important}.brand-footer-button:hover,.brand-footer-social a:hover{transform:none}}
+
 </style>
 </head>
 <body class="experience-page">
@@ -1495,10 +1547,36 @@ body.light-theme .studio-cursor{border-color:#1A1C1C;background:rgba(26,28,28,.0
  </section>
 </main>
 
-<footer class="wrap experience-page-footer">
- <div class="footer-row">
-  <a class="footer-brand" href="/" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="280" height="64"></a>
-  <div class="social"><a href="https://www.linkedin.com/in/navrangpanchal-idea/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://dribbble.com/navrangpanchal" target="_blank" rel="noreferrer">Dribbble ↗</a><a href="mailto:nine.colour@gmail.com">Email ↗</a></div>
+
+<footer class="brand-footer" id="contact">
+ <div class="wrap brand-footer-inner">
+  <div class="brand-footer-main">
+   <div class="brand-footer-primary">
+    <p class="brand-footer-eyebrow"><span class="brand-footer-dot" aria-hidden="true"></span> CONTACT</p>
+    <h2>I'm looking for my next product design role.</h2>
+    <div class="brand-footer-actions">
+     <a class="brand-footer-email" href="mailto:nine.colour@gmail.com">nine.colour@gmail.com</a>
+     <a class="brand-footer-button" data-magnetic href="mailto:nine.colour@gmail.com"><span>Email me</span><span class="brand-footer-arrow" aria-hidden="true">↗</span></a>
+     <a class="brand-footer-button is-outline" data-magnetic href="https://www.linkedin.com/in/navrangpanchal-idea/" target="_blank" rel="noreferrer"><span>Connect on LinkedIn</span><span class="brand-footer-arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="brand-footer-location">Based in Ahmedabad, India · IST (UTC+5:30).</p>
+    <nav class="brand-footer-social" aria-label="Social and contact links">
+     <a href="https://www.linkedin.com/in/navrangpanchal-idea/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+     <a href="https://dribbble.com/navrangpanchal/" target="_blank" rel="noreferrer">Dribbble ↗</a>
+     <a href="mailto:nine.colour@gmail.com">Email ↗</a>
+    </nav>
+   </div>
+   <div class="brand-footer-aside">
+    <p>Open to Senior Product Designer and Lead Product Designer opportunities across healthcare, HealthTech and enterprise SaaS.</p>
+    <p class="brand-footer-aside-note">Remote · Hybrid · On-site</p>
+    <p class="brand-footer-positioning">I make complex healthcare and enterprise workflows easier to understand, navigate and act on.</p>
+   </div>
+  </div>
+  <div class="brand-footer-bottom">
+   <a class="brand-footer-name" href="/" aria-label="Navrang Panchal home">NAVRANG PANCHAL</a>
+   <span>© 2026 Navrang Panchal · Design with clarity.</span>
+   <a class="brand-footer-top" href="#top">Back to top ↑</a>
+  </div>
  </div>
 </footer>
 
