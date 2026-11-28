@@ -619,6 +619,43 @@ body.light-theme .navrang-hero::after{
  .hero-portrait-circle,.hero-float-card,.navlinks a::after{transition:none!important}
 }
 
+
+/* Portfolio cards — scroll-stacking interaction adapted from the reference */
+#portfolio .project-list{
+ display:block;
+ position:relative;
+ isolation:isolate;
+ padding-bottom:clamp(28px,5vh,64px);
+}
+#portfolio .project-list > .project{
+ position:sticky;
+ top:var(--portfolio-stack-top,104px);
+ z-index:var(--portfolio-stack-layer,1);
+ margin-bottom:22px;
+ transform-origin:50% 0;
+ transform:scale(var(--portfolio-stack-scale,1));
+ filter:brightness(var(--portfolio-stack-brightness,1));
+ transition:transform .08s linear,filter .08s linear,box-shadow .25s ease;
+ will-change:transform;
+}
+#portfolio .project-list > .project:last-child{margin-bottom:0}
+#portfolio .project-list > .project:hover{
+ box-shadow:0 18px 50px rgba(0,0,0,.22);
+}
+@media(max-width:760px){
+ #portfolio .project-list{display:grid;gap:18px;padding-bottom:0}
+ #portfolio .project-list > .project{
+  position:relative;top:auto!important;z-index:auto!important;
+  margin:0;transform:none!important;filter:none!important;will-change:auto
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #portfolio .project-list > .project{
+  position:relative;top:auto!important;transform:none!important;filter:none!important;
+  transition:none!important;will-change:auto
+ }
+}
+
 </style>
 </head>
 <body>
@@ -626,7 +663,7 @@ body.light-theme .navrang-hero::after{
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="280" height="64"></a>
   <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
-   <a href="#personal">Personal</a><a href="#passion">Passion</a><a href="#design">Portfolio</a><a href="#contact">Contact</a>
+   <a href="#personal">Personal</a><a href="#passion">Passion</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
   </nav>
   <div class="navright">
    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
@@ -647,7 +684,7 @@ body.light-theme .navrang-hero::after{
   <p class="lede">18+ years of design experience across healthcare, HealthTech, enterprise SaaS, telecom, fintech, insurance and e-commerce. I turn complex requirements into clearer digital experiences through workflow analysis, information architecture, user research, interaction design and design systems.</p>
   <p class="hero-brand-promise">Designing clearer digital experiences for real human problems.</p>
   <div class="hero-actions">
-   <a class="btn primary" href="#design">Explore My Portfolio <span aria-hidden="true">↗</span></a>
+   <a class="btn primary" href="#portfolio">Explore My Portfolio <span aria-hidden="true">↗</span></a>
    <a class="btn" href="#contact">Let's talk</a>
   </div>
   <div class="hero-traits"><span>Minimal</span><i></i><span>Human-Centred</span><i></i><span>Strategic</span></div>
@@ -697,9 +734,9 @@ body.light-theme .navrang-hero::after{
  </div>
 </section>
 
-<section class="section band" id="design">
+<section class="section band" id="portfolio">
  <div class="wrap">
-  <div class="section-head"><div><div class="kicker">03 / Design</div><h2>Selected work.<br>Thought made visible.</h2></div><p class="section-intro">Three projects form the current portfolio hierarchy. Each story separates documented facts from assumptions and unverified outcomes.</p></div>
+  <div class="section-head"><div><div class="kicker">03 / Portfolio</div><h2>Selected work.<br>Thought made visible.</h2></div><p class="section-intro">Three projects form the current portfolio hierarchy. Each story separates documented facts from assumptions and unverified outcomes.</p></div>
   <div class="project-list">
    <article class="project">
     <div class="project-visual">
@@ -894,6 +931,68 @@ if(heroArt && window.matchMedia('(pointer:fine)').matches && !window.matchMedia(
   render();
  });
  render();
+})();
+</script>
+<script>
+(() => {
+ const section = document.getElementById('portfolio');
+ const list = section?.querySelector('.project-list');
+ if (!list) return;
+ const cards = [...list.querySelectorAll(':scope > .project')];
+ if (!cards.length) return;
+ const mobile = window.matchMedia('(max-width: 760px)');
+ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+ let raf = 0;
+
+ const resetCards = () => cards.forEach(card => {
+  card.style.removeProperty('--portfolio-stack-top');
+  card.style.removeProperty('--portfolio-stack-layer');
+  card.style.removeProperty('--portfolio-stack-scale');
+  card.style.removeProperty('--portfolio-stack-brightness');
+ });
+ const layoutCards = () => {
+  cards.forEach((card, index) => {
+   card.style.setProperty('--portfolio-stack-top', (104 + index * 14) + 'px');
+   card.style.setProperty('--portfolio-stack-layer', String(10 + index));
+   card.style.setProperty('--portfolio-stack-scale', '1');
+   card.style.setProperty('--portfolio-stack-brightness', '1');
+  });
+ };
+ const update = () => {
+  raf = 0;
+  if (mobile.matches || reduced.matches) {
+   resetCards();
+   return;
+  }
+  cards.forEach((card, index) => {
+   const next = cards[index + 1];
+   if (!next) {
+    card.style.setProperty('--portfolio-stack-scale', '1');
+    card.style.setProperty('--portfolio-stack-brightness', '1');
+    return;
+   }
+   const currentRect = card.getBoundingClientRect();
+   const nextRect = next.getBoundingClientRect();
+   const height = Math.max(currentRect.height, 1);
+   const progress = Math.max(0, Math.min(1, (currentRect.top + height - nextRect.top) / height));
+   card.style.setProperty('--portfolio-stack-scale', (1 - .045 * progress).toFixed(4));
+   card.style.setProperty('--portfolio-stack-brightness', (1 - .14 * progress).toFixed(4));
+  });
+ };
+ const requestUpdate = () => {
+  if (!raf) raf = window.requestAnimationFrame(update);
+ };
+ const syncMode = () => {
+  if (mobile.matches || reduced.matches) resetCards();
+  else layoutCards();
+  requestUpdate();
+ };
+ layoutCards();
+ update();
+ window.addEventListener('scroll', requestUpdate, {passive:true});
+ window.addEventListener('resize', syncMode, {passive:true});
+ if (mobile.addEventListener) mobile.addEventListener('change', syncMode);
+ if (reduced.addEventListener) reduced.addEventListener('change', syncMode);
 })();
 </script>
 </body>
