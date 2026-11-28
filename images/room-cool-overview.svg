@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<style>@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;f[]=switzer@400,500,600,700&amp;display=swap');text{font-family:'Switzer',sans-serif}</style>
 <style>@import url('https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&amp;display=swap'); text{font-family:'Oxygen',sans-serif}</style>
 <title id="title">Room Cool — observation overview</title>
 <desc id="desc">A dark navy bedroom illustration with an air conditioner and five supplied temperature readings: AC 24 degrees Celsius, floor 24, centre 25, window 26, and bed 26.</desc>
@@ -8,10 +9,10 @@
   <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#111A48"/><stop offset="1" stop-color="#03051D"/></linearGradient>
   <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#142B68"/><stop offset=".55" stop-color="#1D66A2"/><stop offset="1" stop-color="#0A153D"/></linearGradient>
   <linearGradient id="sheet" x2="0" y2="1"><stop stop-color="#DDE8FF"/><stop offset=".55" stop-color="#8BA8D8"/><stop offset="1" stop-color="#344F88"/></linearGradient>
-  <linearGradient id="yellow" x2="1" y2="1"><stop stop-color="#F8DA6B"/><stop offset="1" stop-color="#F5D042"/></linearGradient>
+  <linearGradient id="yellow" x2="1" y2="1"><stop stop-color="#F8DA6B"/><stop offset="1" stop-color="#DFED78"/></linearGradient>
   <linearGradient id="callout" x2="0" y2="1"><stop stop-color="#17265D" stop-opacity=".97"/><stop offset="1" stop-color="#080D32" stop-opacity=".97"/></linearGradient>
   <radialGradient id="blueGlow"><stop stop-color="#2AA5ED" stop-opacity=".42"/><stop offset="1" stop-color="#2AA5ED" stop-opacity="0"/></radialGradient>
-  <radialGradient id="lampGlow"><stop stop-color="#F5D042" stop-opacity=".46"/><stop offset="1" stop-color="#F5D042" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lampGlow"><stop stop-color="#DFED78" stop-opacity=".46"/><stop offset="1" stop-color="#DFED78" stop-opacity="0"/></radialGradient>
   <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
   <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".42"/></filter>
 </defs>
@@ -68,21 +69,21 @@
 <path d="M389 428Q376 395 388 377Q413 399 389 428Z" fill="#63AD87"/>
 <path d="M370 520H411L405 541H376Z" fill="#A2B5D7"/>
 <!-- Header -->
-<text x="52" y="55" fill="#F5D042" font-size="19" font-weight="800" letter-spacing="2">03 /</text>
+<text x="52" y="55" fill="#DFED78" font-size="19" font-weight="800" letter-spacing="2">03 /</text>
 <text x="109" y="55" fill="#DDE5FA" font-size="18" font-weight="700" letter-spacing="1.2">SUPPORTING · PRODUCT DESIGN RESEARCH</text>
 <text x="52" y="154" fill="#F8F7F3" font-size="75" font-weight="800" letter-spacing="-3">Room</text>
-<text x="266" y="154" fill="#F5D042" font-size="75" font-weight="800" letter-spacing="-3">Cool</text>
-<rect x="53" y="176" width="70" height="7" rx="4" fill="#F5D042"/>
+<text x="266" y="154" fill="#DFED78" font-size="75" font-weight="800" letter-spacing="-3">Cool</text>
+<rect x="53" y="176" width="70" height="7" rx="4" fill="#DFED78"/>
 <text x="53" y="245" fill="#C5CAE0" font-size="19" font-weight="700" letter-spacing="2.5">ROOM / COOL · OBSERVATION</text>
-<text x="50" y="326" fill="#F5D042" font-size="78" font-weight="800" letter-spacing="-2">24–26°C</text>
+<text x="50" y="326" fill="#DFED78" font-size="78" font-weight="800" letter-spacing="-2">24–26°C</text>
 <text x="54" y="363" fill="#F8F7F3" font-size="20">Five supplied zone readings</text>
 <!-- Callouts -->
-<g font-family="Oxygen, sans-serif" filter="url(#shadow)">
-  <g transform="translate(770 205)"><rect width="154" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="18" y="25" fill="#C5CAE0" font-size="14" font-weight="700">AC</text><text x="18" y="51" fill="#F5D042" font-size="25" font-weight="800">24°C</text></g>
-  <g transform="translate(995 292)"><rect width="166" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="16" y="25" fill="#C5CAE0" font-size="14" font-weight="700">WINDOW</text><text x="16" y="51" fill="#F5D042" font-size="25" font-weight="800">26°C</text></g>
-  <g transform="translate(840 362)"><rect width="158" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="16" y="25" fill="#C5CAE0" font-size="14" font-weight="700">CENTRE</text><text x="16" y="51" fill="#F5D042" font-size="25" font-weight="800">25°C</text></g>
-  <g transform="translate(685 548)"><rect width="150" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="16" y="25" fill="#C5CAE0" font-size="14" font-weight="700">BED</text><text x="16" y="51" fill="#F5D042" font-size="25" font-weight="800">26°C</text></g>
-  <g transform="translate(430 575)"><rect width="150" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="16" y="25" fill="#C5CAE0" font-size="14" font-weight="700">FLOOR</text><text x="16" y="51" fill="#F5D042" font-size="25" font-weight="800">24°C</text></g>
+<g font-family="Switzer, sans-serif" filter="url(#shadow)">
+  <g transform="translate(770 205)"><rect width="154" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="18" y="25" fill="#C5CAE0" font-size="14" font-weight="700">AC</text><text x="18" y="51" fill="#DFED78" font-size="25" font-weight="800">24°C</text></g>
+  <g transform="translate(995 292)"><rect width="166" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="16" y="25" fill="#C5CAE0" font-size="14" font-weight="700">WINDOW</text><text x="16" y="51" fill="#DFED78" font-size="25" font-weight="800">26°C</text></g>
+  <g transform="translate(840 362)"><rect width="158" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="16" y="25" fill="#C5CAE0" font-size="14" font-weight="700">CENTRE</text><text x="16" y="51" fill="#DFED78" font-size="25" font-weight="800">25°C</text></g>
+  <g transform="translate(685 548)"><rect width="150" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="16" y="25" fill="#C5CAE0" font-size="14" font-weight="700">BED</text><text x="16" y="51" fill="#DFED78" font-size="25" font-weight="800">26°C</text></g>
+  <g transform="translate(430 575)"><rect width="150" height="66" rx="14" fill="url(#callout)" stroke="#7999D3" stroke-width="2"/><text x="16" y="25" fill="#C5CAE0" font-size="14" font-weight="700">FLOOR</text><text x="16" y="51" fill="#DFED78" font-size="25" font-weight="800">24°C</text></g>
 </g>
 <text x="53" y="642" fill="#98A2C5" font-size="12" letter-spacing="1">OBSERVATIONS ONLY · NOT A CALIBRATED THERMAL MAP</text>
 </svg>
