@@ -1,38 +1,41 @@
 # P09 · Colour Decision
-**Owner:** Navrang Panchal
-**Confirmed:** 28 November 2026
+**Owner:** Navrang Panchal  
+**Updated:** 29 November 2026  
 **Website:** https://navrang-portfolio-preview.vercel.app/
 
-## Final direction
-**Dark Navy Blue background — #00022E.** This is the latest explicit direction and supersedes the earlier light ivory canvas. The page uses a dark editorial background with clear contrast, softly differentiated navy surfaces, warm yellow accents and pale sapphire text/link accents.
+## Current direction
+A restrained, monochrome visual system with a deep blue-black canvas and charcoal ink.
 
 ## Core palette
 | Token | Hex | Application |
 |---|---|---|
-| Dark navy canvas | #00022E | Main website background |
-| Deep navy surface | #080B3A | Cards and reading surfaces |
-| Layered navy | #10164E | Secondary panels |
-| Warm yellow | #F2C94C | Brand marker, highlights and selected accents |
-| Pale sapphire | #AFC4FF | Links, headings and interactive emphasis |
-| Sapphire | #1646A0 | Button fills and selected action surfaces |
-| Primary text | #F8F7F3 | Main text on dark surfaces |
-| Secondary text | #C5CAE0 | Paragraphs and supporting text |
-| Subtle text | #98A2C5 | Captions and metadata |
-| Divider | #252C5D | Borders and separators |
+| Main background | #0C1729 | Main website canvas |
+| Secondary surface | #142238 | Navigation, cards and reading surfaces |
+| Deep surface | #1A1C1C | Selected inset surfaces and charcoal elements |
+| Primary ink on light surfaces | #1A1C1C | Headings, controls and high-contrast text in the light theme |
+| Primary text on dark surfaces | #F4F2ED | Main reading text |
+| Secondary text | #CCD4DE | Paragraphs and supporting text |
+| Muted text | #A5B1C0 | Captions and metadata |
+| Neutral highlight | #D8E0E8 | Dark-theme interaction emphasis |
+| Divider | #2B3B50 | Borders and separators |
 
 ## Usage rules
-- Keep the canvas consistently #00022E.
-- Use navy-on-navy surfaces with subtle separation; avoid large pure-white panels.
-- Use yellow as an accent, not as small text on light backgrounds.
-- Use pale sapphire for links and functional emphasis so it remains legible on the dark canvas.
-- Keep project UI mockups/screens visually lighter where that improves comprehension.
-- Maintain accessible text contrast and visible keyboard focus.
+- Use #0C1729 as the primary dark background.
+- Use #1A1C1C for charcoal brand ink and dark neutral surfaces.
+- Use light text on dark surfaces and charcoal text on light surfaces; never use #1A1C1C as body text directly on #0C1729.
+- Retire the previous lime-yellow and neon-green interaction accents.
+- Keep interaction states subtle, responsive and accessible.
+- Honour prefers-reduced-motion and provide touch-friendly mobile controls.
+- Keep the optional light theme available, using #F4F2ED as its background and #1A1C1C as its primary ink.
+
+## Interaction direction
+- Site-wide motion language: reference the movement, hover feedback, cursor response and magnetic control feel of https://www.art-yakushev.com/ without copying its content, visuals or identity.
+- Intro presentation: use a chaptered, scroll-led narrative progression informed by https://opportunity.waltonfamilyfoundation.org/; use https://podium.global/ as a secondary reference for concise hover and active states.
+- Keep all interaction behaviour original to the portfolio, keyboard accessible, mobile-safe and reduced-motion aware.
 
 ## Photography / permission
-- User supplied two personal photographs for inclusion in the independent portfolio on 28 November 2026.
-- White collared knit shirt portrait is used as the primary homepage portrait.
-- Dark graphic T-shirt landscape portrait is used in the Personal section.
-- Images are embedded locally in the site HTML; no external image host is called.
+- Existing site assets remain unchanged in this update.
+- Do not add, replace, expose or externally host personal images without separate approval.
 
 ## Deployment boundary
 This update applies only to the independent GitHub/Vercel portfolio. Do not connect, modify, upload to, hotlink, or send requests to navrangpanchal.com.
