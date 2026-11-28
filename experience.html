@@ -1176,6 +1176,110 @@ body{
 .contact{background:#080E1C;border-color:#18263C}
 .theme-toggle{background:#080E1C}
 
+
+/* Semantic dark-theme tokens */
+:root{
+ --dark-bg:#02050D;
+ --dark-bg-2:#080E1C;
+ --dark-card:#0C1729;
+ --dark-fg:#F0EDCC;
+ --dark-muted:#AAB8D5;
+ --dark-line:#18263C;
+
+ --bg:var(--dark-bg);
+ --bg-warm:var(--dark-bg-2);
+ --bg-sunken:var(--dark-card);
+ --ink:var(--dark-fg);
+ --ink-soft:#D2D2CF;
+ --muted:var(--dark-muted);
+ --line:var(--dark-line);
+ --line-strong:rgba(255,255,255,.18);
+
+ --shadow-card:0 1px 2px rgba(0,0,0,.5),0 24px 50px -28px rgba(0,0,0,.85);
+ --shadow-float:0 40px 90px -40px rgba(0,0,0,.9);
+
+ /* Bridge the existing site styles to the semantic tokens above. */
+ --canvas:var(--bg);
+ --surface:var(--bg-warm);
+ --surface2:var(--bg-sunken);
+ --subtle:var(--dark-muted);
+ --shadow:var(--shadow-card);
+}
+html{background:var(--bg)}
+body{
+ background:
+  radial-gradient(ellipse 54% 30% at 12% 0%,rgba(124,255,58,.028),transparent 70%),
+  radial-gradient(ellipse 48% 30% at 94% 5%,rgba(3,159,190,.055),transparent 70%),
+  var(--bg);
+ background-color:var(--bg);
+ color:var(--ink);
+}
+.topbar{background:rgba(2,5,13,.96);border-bottom-color:rgba(255,255,255,.10)}
+.band,.video-section,footer{background:var(--bg);border-color:var(--line)}
+.project,.passion,.cap,.video-slot,.experience-entry,.earlier-item,.education-card,.exposure-card{
+ background:var(--bg-warm);
+ border-color:var(--line);
+ box-shadow:var(--shadow-card);
+}
+.project-visual,.project-visual.glucose,.project-visual.room,
+.room-details>div,.room-gallery-card,.room-gallery-card.dashboard,
+.room-gallery-card.thermal,.room-gallery-card.floorplan,.room-gallery-card.experiment{
+ background:var(--bg-sunken);
+ border-color:var(--line);
+}
+.hero-float-card,.experience-stat{
+ background:var(--bg-warm);
+ border-color:var(--line-strong);
+ box-shadow:var(--shadow-float);
+}
+.hero-portrait-circle{background:var(--bg-warm)}
+.contact{background:var(--bg-warm);border-color:var(--line)}
+.theme-toggle{background:var(--bg-warm);border-color:var(--line-strong)}
+.section-intro,.project-copy p,.story,.passion p,.step p,.cap p,.video-slot p,
+.experience-hero-copy>p,.experience-main p:not(.experience-company),
+.experience-main ul,.exposure-card p{
+ color:var(--ink-soft);
+}
+.experience-sequence,.experience-focus span,.exp-tag,.experience-tags span,
+.tools-wrap span,.tag,.meta span{
+ border-color:var(--line);
+}
+body.light-theme{
+ --dark-bg:#F6F8FC;
+ --dark-bg-2:#FFFFFF;
+ --dark-card:#EEF2F8;
+ --dark-fg:#050914;
+ --dark-muted:#61708C;
+ --dark-line:#D7DFEA;
+ --bg:var(--dark-bg);
+ --bg-warm:var(--dark-bg-2);
+ --bg-sunken:var(--dark-card);
+ --ink:var(--dark-fg);
+ --ink-soft:#394966;
+ --muted:var(--dark-muted);
+ --line:var(--dark-line);
+ --line-strong:rgba(10,23,78,.18);
+ --shadow-card:0 1px 2px rgba(10,23,78,.06),0 24px 50px -28px rgba(10,23,78,.16);
+ --shadow-float:0 40px 90px -40px rgba(10,23,78,.22);
+ --canvas:var(--bg);
+ --surface:var(--bg-warm);
+ --surface2:var(--bg-sunken);
+ --subtle:var(--dark-muted);
+ --shadow:var(--shadow-card);
+}
+body.light-theme html{background:var(--bg)}
+body.light-theme .topbar{background:rgba(246,248,252,.94);border-bottom-color:var(--line)}
+body.light-theme .band,body.light-theme .video-section,body.light-theme footer{background:var(--bg)}
+body.light-theme .project,body.light-theme .passion,body.light-theme .cap,body.light-theme .video-slot,
+body.light-theme .experience-entry,body.light-theme .earlier-item,body.light-theme .education-card,body.light-theme .exposure-card,
+body.light-theme .contact{background:var(--bg-warm);border-color:var(--line);box-shadow:var(--shadow-card)}
+body.light-theme .project-visual,body.light-theme .project-visual.glucose,body.light-theme .project-visual.room,
+body.light-theme .room-details>div,body.light-theme .room-gallery-card{background:var(--bg-sunken);border-color:var(--line)}
+body.light-theme .hero-float-card,body.light-theme .experience-stat{background:var(--bg-warm);border-color:var(--line-strong);box-shadow:var(--shadow-float)}
+body.light-theme .section-intro,body.light-theme .project-copy p,body.light-theme .story,body.light-theme .passion p,
+body.light-theme .step p,body.light-theme .cap p,body.light-theme .video-slot p,body.light-theme .experience-main p,
+body.light-theme .experience-main li,body.light-theme .experience-hero-copy>p{color:var(--ink-soft)}
+
 </style>
 </head>
 <body class="experience-page">
