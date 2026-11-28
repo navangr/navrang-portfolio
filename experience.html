@@ -1070,6 +1070,48 @@ body.light-theme footer{background:#F6F8FC;color:#394966}
  .earlier-item time{white-space:normal}
 }
 
+
+/* Reference-inspired cursor: lagging ring, pointer dot and contextual hover states */
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+ body.ref-cursor-on,body.ref-cursor-on *{cursor:none!important}
+ input,textarea,select,[contenteditable="true"]{cursor:text!important}
+ .ref-cursor,.ref-cursor-dot{position:fixed;left:0;top:0;pointer-events:none}
+ .ref-cursor{z-index:1000;opacity:0;transition:opacity .3s ease}
+ .ref-cursor-visible .ref-cursor,.ref-cursor-visible .ref-cursor-dot{opacity:1}
+ .ref-cursor i{
+  position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px;
+  border-radius:50%;border:1.5px solid #F0EDCC;display:grid;place-items:center;
+  font-style:normal;
+  transition:width .4s cubic-bezier(.2,.7,.2,1),height .4s cubic-bezier(.2,.7,.2,1),
+  margin .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,transform .2s
+ }
+ .ref-cursor i span{
+  font-family:"Switzer",sans-serif;font-size:11px;font-weight:700;color:#0A174E;
+  opacity:0;transform:scale(.6);
+  transition:opacity .2s,transform .3s cubic-bezier(.2,.7,.2,1);white-space:nowrap
+ }
+ .ref-cursor.link i{
+  width:60px;height:60px;margin:-30px;background:rgba(124,255,58,.30);border-color:transparent
+ }
+ .ref-cursor.lbl i{
+  width:88px;height:88px;margin:-44px;background:#7CFF3A;border-color:#7CFF3A
+ }
+ .ref-cursor.lbl i span{opacity:1;transform:none}
+ .ref-cursor.hide i{width:0;height:0;margin:0;border-color:transparent}
+ .ref-cursor.down i{transform:scale(.8)}
+ .ref-cursor-dot{
+  z-index:1001;width:6px;height:6px;margin:-3px;border-radius:50%;
+  background:#F0EDCC;opacity:0;transition:opacity .2s
+ }
+ body.light-theme .ref-cursor i{border-color:#0A174E}
+ body.light-theme .ref-cursor.link i{border-color:transparent}
+ body.light-theme .ref-cursor.lbl i{border-color:#7CFF3A}
+ body.light-theme .ref-cursor-dot{background:#0A174E}
+}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){
+ .ref-cursor,.ref-cursor-dot{display:none!important}
+}
+
 </style>
 </head>
 <body class="experience-page">
@@ -1293,17 +1335,50 @@ nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classL
  }
 
  if(!fine||reduce)return;
- const cursor=document.createElement('div');
- cursor.className='micro-cursor';
- document.body.appendChild(cursor);
- document.addEventListener('pointermove',e=>{
-  cursor.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0) translate(-50%,-50%)';
-  document.body.classList.add('micro-cursor-visible');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=window.matchMedia('(pointer:fine)').matches;
+ if(!fine||reduce)return;
+ document.body.classList.add('ref-cursor-on');
+ const ring=document.createElement('div'),dot=document.createElement('div');
+ ring.className='ref-cursor';ring.innerHTML='<i><span></span></i>';
+ dot.className='ref-cursor-dot';
+ document.body.append(ring,dot);
+ const label=ring.querySelector('span');
+ const targets=[['.talk-cta','Say hi'],['a[href^="mailto:"]','Say hi']];
+ targets.forEach(([selector,text])=>document.querySelectorAll(selector).forEach(el=>{
+  if(!el.dataset.cursor)el.dataset.cursor=text;
+ }));
+ let mx=0,my=0,rx=0,ry=0;
+ document.addEventListener('pointermove',event=>{
+  mx=event.clientX;my=event.clientY;
+  dot.style.transform='translate3d('+mx+'px,'+my+'px,0)';
+  document.body.classList.add('ref-cursor-visible');
  },{passive:true});
- document.addEventListener('pointerover',e=>cursor.classList.toggle('is-interactive',!!e.target.closest('a,button,[role="button"]')));
+ document.addEventListener('pointerdown',()=>ring.classList.add('down'));
+ document.addEventListener('pointerup',()=>ring.classList.remove('down'));
+ document.addEventListener('pointerover',event=>{
+  const target=event.target;
+  const labelled=target.closest('[data-cursor]');
+  const interactive=target.closest('a,button,input,textarea,select,label,[role="button"]');
+  ring.className='ref-cursor';
+  if(labelled){label.textContent=labelled.dataset.cursor;ring.classList.add('lbl');}
+  else if(interactive){ring.classList.add('link');}
+ });
+ document.addEventListener('pointerout',event=>{
+  if(!event.relatedTarget){ring.classList.add('hide');document.body.classList.remove('ref-cursor-visible');}
+ });
+ document.addEventListener('pointerover',()=>ring.classList.remove('hide'));
+ const loop=()=>{
+  rx+=(mx-rx)*.2;ry+=(my-ry)*.2;
+  ring.style.transform='translate3d('+rx+'px,'+ry+'px,0)';
+  window.requestAnimationFrame(loop);
+ };
+ window.requestAnimationFrame(loop);
  document.querySelectorAll('[data-magnetic]').forEach(button=>{
-  button.addEventListener('pointermove',e=>{
-   const r=button.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);
+  button.addEventListener('pointermove',event=>{
+   const r=button.getBoundingClientRect();
+   const x=event.clientX-(r.left+r.width/2);
+   const y=event.clientY-(r.top+r.height/2);
    button.style.translate=(x*.16).toFixed(1)+'px '+(y*.16).toFixed(1)+'px';
   });
   button.addEventListener('pointerleave',()=>button.style.translate='0 0');
