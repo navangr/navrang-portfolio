@@ -337,6 +337,172 @@ svg text{font-family:"Oxygen",sans-serif!important}
  .footer-brand{width:164px}
 }
 
+
+/* Navrang hero refresh — reference-led composition, original brand system */
+.nav{min-height:82px;height:auto;gap:20px}
+.navlinks{flex:1;justify-content:center;gap:clamp(18px,3vw,38px)}
+.navright{gap:12px}
+.theme-toggle{
+ width:48px;height:48px;display:inline-grid;place-items:center;flex:0 0 48px;
+ border:1px solid #425786;border-radius:50%;background:#101D52;color:#F5D042;
+ cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.theme-toggle:hover{transform:translateY(-2px);background:#172861;border-color:#F5D042}
+.theme-toggle:focus-visible,.talk-cta:focus-visible{outline:3px solid #F5D042;outline-offset:3px}
+.theme-icon{width:21px;height:21px;display:block}
+.talk-cta{
+ min-width:132px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ padding:12px 22px!important;border-radius:999px;background:#F5D042!important;border-color:#F5D042!important;
+ color:#0A174E!important;font-size:14px!important;font-weight:800!important;box-shadow:0 10px 25px rgba(0,0,0,.18);
+}
+.talk-cta:hover{background:#E87A24!important;border-color:#E87A24!important;transform:translateY(-2px)}
+.talk-cta span{font-size:17px;line-height:1}
+.navrang-hero{
+ width:min(1280px,calc(100% - 64px));max-width:1280px;
+ min-height:650px;padding:54px 0 76px;display:grid;
+ grid-template-columns:minmax(0,1.06fr) minmax(390px,.94fr);gap:clamp(28px,5vw,72px);
+ align-items:center;overflow:visible;
+}
+.navrang-hero-copy{position:relative;z-index:2;max-width:660px}
+.navrang-hero-copy .eyebrow{
+ display:flex;align-items:center;gap:13px;color:#F5D042;font-size:12px;
+ letter-spacing:.13em;line-height:1.6;text-transform:uppercase
+}
+.navrang-hero-copy .eyebrow:before{content:"";width:38px;height:1px;background:#F5D042;flex:0 0 38px}
+.navrang-hero h1{
+ color:#F0EDCC;font-size:clamp(54px,6vw,80px);line-height:1.02;letter-spacing:-.065em;
+ margin:22px 0 18px;font-weight:700
+}
+.hero-name{color:#F5D042}
+.hero-statement{
+ max-width:660px;color:#F0EDCC;font-size:clamp(30px,3.4vw,45px);
+ line-height:1.14;letter-spacing:-.045em;margin:0 0 24px;font-weight:700
+}
+.hero-statement em{font-style:normal;color:#F5D042}
+.navrang-hero-copy .lede{
+ color:#D9E0F1;font-size:clamp(15px,1.35vw,18px);line-height:1.75;
+ max-width:650px;margin:0 0 17px
+}
+.hero-brand-promise{color:#AFC1E8;font-size:15px;line-height:1.6;margin:0 0 26px}
+.navrang-hero .hero-actions{gap:14px;margin:26px 0 22px}
+.navrang-hero .btn{min-height:52px;padding:14px 22px}
+.navrang-hero .btn.primary{background:#F5D042;border-color:#F5D042;color:#0A174E}
+.navrang-hero .btn.primary:hover{background:#E87A24;border-color:#E87A24}
+.navrang-hero .btn:not(.primary){background:#101D52;border-color:#405783;color:#F0EDCC}
+.hero-traits{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#C5D0E8;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.hero-traits i{width:4px;height:4px;border-radius:50%;background:#039FBE}
+.navrang-hero-art{
+ width:100%;min-height:520px;position:relative;display:grid;place-items:center;
+ isolation:isolate
+}
+.hero-orbit{position:absolute;border:1px solid rgba(3,159,190,.38);border-radius:50%;z-index:-1}
+.hero-orbit-one{width:min(92%,510px);aspect-ratio:1;box-shadow:0 0 60px rgba(3,159,190,.10)}
+.hero-orbit-two{width:min(76%,420px);aspect-ratio:1;border-color:rgba(245,208,66,.24);transform:rotate(-19deg);border-style:dashed}
+.hero-portrait-circle{
+ width:clamp(310px,34vw,440px);aspect-ratio:1;margin:0;position:relative;
+ border-radius:50%;overflow:hidden;border:9px solid #101D52;
+ background:#111D48;box-shadow:0 28px 78px rgba(0,0,0,.38),0 0 0 1px rgba(245,208,66,.32);
+}
+.hero-portrait-circle:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(180deg,transparent,rgba(5,12,44,.94))}
+.hero-portrait-circle img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%;border-radius:50%}
+.hero-portrait-circle figcaption{
+ position:absolute;z-index:1;bottom:31px;left:22px;right:22px;display:flex;flex-direction:column;
+ align-items:center;text-align:center;gap:4px;color:#fff
+}
+.hero-portrait-circle figcaption strong{font-size:18px;letter-spacing:-.02em}
+.hero-portrait-circle figcaption span{font-size:11px;color:#E6EAF5}
+.hero-float-card{
+ position:absolute;z-index:3;display:flex;flex-direction:column;gap:4px;
+ padding:13px 16px;border:1px solid rgba(153,178,229,.35);border-radius:16px;
+ background:rgba(9,19,61,.93);box-shadow:0 16px 40px rgba(0,0,0,.24);backdrop-filter:blur(12px);
+}
+.hero-float-card strong{font-size:30px;color:#F5D042;line-height:1}
+.hero-float-card b{font-size:13px;color:#F0EDCC}
+.hero-float-card span{font-size:10px;color:#C1CDE4;line-height:1.4}
+.hero-card-experience{left:-2%;top:7%;min-width:145px}
+.hero-card-health{right:-2%;top:31%;max-width:180px}
+.hero-card-systems{left:0;bottom:9%;max-width:192px}
+.hero-art-caption{
+ position:absolute;right:3%;bottom:3%;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#9FB4DD
+}
+.hero-photo{display:none!important}
+@media(max-width:950px){
+ .navrang-hero{grid-template-columns:1fr;gap:26px;padding:56px 0 68px}
+ .navrang-hero-copy{max-width:760px;margin-inline:auto}
+ .navrang-hero-art{max-width:620px;margin:0 auto;min-height:480px}
+ .navlinks{gap:18px}
+}
+@media(max-width:620px){
+ .nav{min-height:70px;gap:10px}
+ .brand{width:146px;max-width:40vw}
+ .brand img{max-height:38px}
+ .navright{gap:8px}
+ .theme-toggle{width:42px;height:42px;flex-basis:42px}
+ .talk-cta{min-width:104px;min-height:42px;padding:10px 14px!important;font-size:12px!important}
+ .navrang-hero{width:calc(100% - 34px);padding:43px 0 54px;gap:20px}
+ .navrang-hero-copy .eyebrow{font-size:9px;letter-spacing:.1em;gap:8px}
+ .navrang-hero-copy .eyebrow:before{width:23px;flex-basis:23px}
+ .navrang-hero h1{font-size:clamp(46px,13vw,64px);margin:17px 0 14px}
+ .hero-statement{font-size:clamp(27px,8vw,36px);margin-bottom:17px}
+ .navrang-hero-copy .lede{font-size:14px;line-height:1.65}
+ .hero-brand-promise{font-size:13px;margin-bottom:20px}
+ .navrang-hero .hero-actions{gap:9px;margin:20px 0 18px}
+ .navrang-hero .btn{min-height:47px;padding:12px 15px;font-size:12px}
+ .hero-traits{font-size:9px;gap:8px}
+ .navrang-hero-art{min-height:390px}
+ .hero-portrait-circle{width:min(78vw,340px);border-width:7px}
+ .hero-portrait-circle figcaption{bottom:24px}
+ .hero-portrait-circle figcaption strong{font-size:15px}
+ .hero-portrait-circle figcaption span{font-size:9px}
+ .hero-card-experience{left:-1%;top:3%;min-width:108px;padding:10px 12px}
+ .hero-card-experience strong{font-size:24px}
+ .hero-card-health{right:-1%;top:29%;max-width:135px;padding:10px 12px}
+ .hero-card-systems{left:-1%;bottom:4%;max-width:150px;padding:10px 12px}
+ .hero-float-card b{font-size:11px}
+ .hero-float-card span{font-size:9px}
+ .hero-art-caption{right:0;bottom:-1%;font-size:8px}
+}
+@media(max-width:390px){
+ .navrang-hero-art{min-height:350px}
+ .hero-portrait-circle{width:280px}
+ .hero-card-health{right:-2%;max-width:122px}
+ .hero-card-systems{max-width:137px}
+ .talk-cta{min-width:94px;padding:9px 11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .theme-toggle,.talk-cta{transition:none}
+}
+/* Optional light theme, activated by the moon control */
+body.light-theme{
+ --canvas:#F6F8FC;--surface:#FFFFFF;--surface2:#EAF0F8;--ink:#0A174E;
+ --muted:#394966;--subtle:#61708C;--line:#D7DFEA;--blue:#9A7500;
+ --yellow:#D4A900;--sapphire:#039FBE;
+ background:#F6F8FC;color:#0A174E
+}
+body.light-theme .topbar{background:rgba(246,248,252,.94);border-bottom-color:#D7DFEA}
+body.light-theme .navlinks{color:#243859}
+body.light-theme .theme-toggle{background:#fff;color:#0A174E;border-color:#D7DFEA}
+body.light-theme .talk-cta{background:#0A174E!important;border-color:#0A174E!important;color:#fff!important}
+body.light-theme .navrang-hero h1,body.light-theme .hero-statement{color:#0A174E}
+body.light-theme .navrang-hero-copy .lede{color:#394966}
+body.light-theme .hero-brand-promise,body.light-theme .hero-traits{color:#4D5F7F}
+body.light-theme .hero-float-card{background:rgba(255,255,255,.96);border-color:#D7DFEA}
+body.light-theme .hero-float-card b{color:#0A174E}
+body.light-theme .hero-float-card span{color:#52617A}
+body.light-theme .hero-portrait-circle{border-color:#fff;box-shadow:0 25px 65px rgba(10,23,78,.18),0 0 0 1px #D7DFEA}
+body.light-theme .hero-portrait-circle:after{background:linear-gradient(180deg,transparent,rgba(10,23,78,.88))}
+body.light-theme .navrang-hero .btn.primary{background:#0A174E;border-color:#0A174E;color:#fff}
+body.light-theme .navrang-hero .btn:not(.primary){background:#fff;border-color:#D7DFEA;color:#0A174E}
+body.light-theme .project,body.light-theme .passion,body.light-theme .cap,body.light-theme .video-slot{background:#fff;border-color:#D7DFEA}
+body.light-theme .project-copy p,body.light-theme .section-intro,body.light-theme .story,body.light-theme .passion p,body.light-theme .step p,body.light-theme .cap p,body.light-theme .video-slot p{color:#394966}
+body.light-theme .band,body.light-theme .video-section{background:#EEF2F8;border-color:#D7DFEA}
+body.light-theme .contact{background:#0A174E;color:#F0EDCC;border-color:#2B4778}
+body.light-theme .contact p{color:#E1E7F1}
+body.light-theme footer{color:#394966}
+body.light-theme .room-details>div{background:#fff;border-color:#D7DFEA}
+body.light-theme .room-details p{color:#394966}
+body.light-theme .room-gallery-card{background:#fff;border-color:#D7DFEA}
+
 </style>
 </head>
 <body>
@@ -344,33 +510,44 @@ svg text{font-family:"Oxygen",sans-serif!important}
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="280" height="64"></a>
   <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
-   <a href="#personal">Personal</a><a href="#passion">Passion</a><a href="#design">Design</a><a href="#contact">Contact</a>
+   <a href="#personal">Personal</a><a href="#passion">Passion</a><a href="#design">Portfolio</a><a href="#contact">Contact</a>
   </nav>
   <div class="navright">
-   <a class="pill" href="https://www.linkedin.com/in/navrangpanchal-idea/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
+    <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.3A8.5 8.5 0 0 1 8.7 3.9 8.5 8.5 0 1 0 20.1 15.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </button>
+   <a class="pill primary talk-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
    <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   </div>
  </div>
 </header>
 
 <main id="top">
-<section class="wrap hero">
- <div>
+<section class="wrap hero navrang-hero" aria-labelledby="hero-title">
+ <div class="navrang-hero-copy">
   <div class="eyebrow">Senior Product Designer · Healthcare / HealthTech · Enterprise SaaS</div>
-  <h1>I make complex product experiences feel <em>clear.</em></h1>
-  <p class="lede">I'm Navrang Panchal. I work across healthcare, HealthTech and enterprise products—bringing a human-centred lens to complex workflows, interaction design and system behaviour.</p>
+  <h1 id="hero-title">Hi, I'm <span class="hero-name">Navrang.</span></h1>
+  <h2 class="hero-statement">I make complex product experiences feel <em>clear.</em></h2>
+  <p class="lede">18+ years of design experience across healthcare, HealthTech, enterprise SaaS, telecom, fintech, insurance and e-commerce. I turn complex requirements into clearer digital experiences through workflow analysis, information architecture, user research, interaction design and design systems.</p>
+  <p class="hero-brand-promise">Designing clearer digital experiences for real human problems.</p>
   <div class="hero-actions">
-   <a class="btn primary" href="#design">Explore selected work ↗</a>
-   <a class="btn" href="#contact">Let's connect</a>
-   
+   <a class="btn primary" href="#design">Explore My Portfolio <span aria-hidden="true">↗</span></a>
+   <a class="btn" href="#contact">Let's talk</a>
   </div>
-  <div class="micro">Minimal · Human-Centred · Strategic</div>
-  <div class="notice">18+ years of design experience.</div>
+  <div class="hero-traits"><span>Minimal</span><i></i><span>Human-Centred</span><i></i><span>Strategic</span></div>
  </div>
- <figure class="hero-photo">
-  <img src="data:image/webp;base64,UklGRmITAABXRUJQVlA4IFYTAABQzwCdASqQARUCPtVoqlAoKr8mqBWp8+AaiWdBH5ffS93snbny1n1wJf5NW0HxRTXba9OONkDo1er0R/Gf+7yZ+fhU7G/nrRWFd6IQNc5u5zdzcUEwgn+Y9MPzIvA3r/wKKoNQZ0ERfbspBcXTIH5Bg6f166gMRJ2LTt4Olfbxu5SSk+ocE3IFMjEl+bdWv3+zyY/FxCBp6LBjuk9DQIuymtCfnSwjUksTX5HnSs5IAeA2UVkLxq20ra8vL8Kbu8TljkhjNoTqI1aemZ9ZWB5dNtJF1eCgaIVtyMdu10Rv223wI+rySFWdp4h43d0ruTCy5/Is0ksq9xz2BvQDD4sO3TrZf8r6AW73gKEdadfEC92iy7X7OeS34fs0p7gUJF05u5zQS48THYR2N4Urf/A7UfD+KeL/UmRdcIEoOl1Iq4z/Fc1/S1nctvqCcBCd2kEphUrEb1hPBaafLS94uVslY1gwQPqA0+dMBFW+jafY2VSKSNJjE4q/LfFtTjJk7S5V0BJLoum6UTcfKKDe54JhoMtCNvX4KTIWe5jZjxUtwbEHeG2OJb17Tg2Bx2YvblAX8feiusEv89E/JBiXXT5iFsj8dD5CazjxMcPhJX10E4PewhBXMiwcl+3p6ajlHsgNC4fGZZV/Cu572DdEyyd8/EAwHkz3/QqOqvSJXZql2OnlS59c+Yez0gC6PeoBbgkxPw4GSwjsvQASwzaJSXQWygXoINcJBA322Vk5UQDX0Lfb022cccY38X5rwNp/WSPqYNRyB8NmKglxfRivRvLoHOCIcRjzAlJgeB8LLEY3ixVSuBiKmoy+YxHJYrf7NNdCcB0vXz9bfpsMjNw5Buz0vMSZMpJPexVfdfsibXR9A29iawb6x5xnEazx0PYB8ssG49Y0rABEB3UGN27il6VFZVrH0zPOcu6ozYneMRAV5ZbhIENtCYc+l22whLG/E4SJan6ZxuRNjLRnYkRhSKSsziYQSRMgtPKbmZrkSZJJrDTeGJlLEJGpYjFeMcZidnRjACyhe22VdVBdyFYou0y1f3E0++hPuf55Wg3GJkgFDDLiqV8kXpUne4ci1HFKelZQznNpKYyO3sEPzEmp+DQZgPmkFhZ51BFSXJW+6+WXRQraY2btZxBERID/njYr5Q35u5iQ14ARUhaMWswvkeQsYVcqWPJOQn8RBirIYG0U1nf6v2y7qapWk9aY9FqCW8OVwcPYwQqGGPGfkKrzfKrUzqRDQ5dvY2p2Fyqt8v+y4qFH7Qq+YVlofiyOmPmJ79La+xyCQZvakLfvK7tFy5YikB8LH+YYIxL0n4NrF9oAENxpPoQ6rOfHIWsx38n4N28bPad20CP2WuRiWjbyhScg7OWb8pTSDQJ6PQu6CkBfh3l7MFqmfEjGknhoB5WZ7THLCp2VZhCZMWscRIruOgzWzq3Ggx6ZCul30E1O1k4RI8C1ut2JZvcR8j80nUBShEOS9ZqJgPp/iP3Aa8yjCvZmG9dCO3tQIaIaUU/p7xJFgbg65dPkFVKlZz4jlTYs58H5CqFlA+tuIQNddeEusy6Pxvn2Sm/DDeTMTjzRb4iCKY5+JDqkuYxrLgXri7OPQ8hBhdSrAJBBM7YAQwhSmxsY75POhXsO11KXbKZ6whs3PgFke4Y4TKHw+3JsEaKq+uCdwn7iqoW9IfO6SaH+uz0iwgO8mtcGjCwPll7AN3lVp5c374hyOTPAkYXK5lbv3b8xzzFDM85hpMQ9IDNehEKSU3xlLp468wPFbb3MW5sdLznHiC6RZkHhODt7WVWb9pxjwnjDwrbUAd41TMZGKOtpV0aysmw1N3FItoKWFJP0N04249abyDJ3TPfy2fFLdES8osxBDPN8AspKex3VepmuL+0cb/esMPL7+EOUJuOhGPjB6Bg7kxHtF+ERq54ZgVf7j//fspVgPAC1Kps38MuZbT48ByKETnXWZXIRfX8VPpKv1SaQJAVv6dyVRqrfeJZRSf3PQmVt18YWeurKOlZIie4UFyfB2rOPzraoezIhUsVv6u/YxN1RZaHlVaBGn+wKdhMz3RfUz+/7w/zTK+21xx6bdiaKuM9etze30pm2QFi9dYhzFTedzMDkcg9uek3PbT/XHvks8aHTjlfPdbGvhjSjO/6NOST+zG+JcL4reNABcRstalRvbTaQNfqjnmxVZbvdM25n91OUlMpiF966Va9IdevPEyDhkJDZlapwLPM5gAD+w8ajXwMsaWdLUHg2WRPm3CesFx/F2eEk+r9GSvAraf6UIg+RNt+Bpwjs+WDC3TJCJrs+8Dnsk0VXkNa1W87twNz4XG3dDii0xRfqZxx02clQwJ6lQmIHMbJcFx0upk/bmHhqhlsNNzWQRG2tAMzoX/DUXQRc0nEf+G5YocgGl4gOr84NXHFylevvJOYbTQyPk3L6mR4pa41zblFEXSzY4XSb1XvOfaz+64f7ZuB85gSyC6ht/tSXHVHIuDtlV2nczM71XqxwMkRJGmoXQ9u9nf7vQU7LApEg0d5Z/62X246u4pWW16C/uO41I+zKjlrediOsKspAcf4BzKXCYZuEQsqucPGO7rbUQEkQv3Qv9Z7s2QcSaTMy7KER+yMwQHGhGvUh1wBhLCPHAgShbP5LVRxwWTCXGr7AL3Wn1rtjWW+W3n3RDpmkyAPtRwMK4cf64x0eRjF81NaDH9Wg9Gygp6c5HTC3fjUAUs1mZJQEh/jnArT8h0CJZEjT4pSpuX8OCc948WaSfmObI9kAaVPiGL/K3jPSFJIQhfDkuazRnBKXJn0wEFE0r9LlBKxN9/HqWpaWTFt7JEi+MdjisA2Yy6Mr+X5FARVo39Og6ksVjuN+cCL3KT0K3ungwYaM3pqGLOaLxbauh9WCaukIAE7N++Gly875wQAmy/hxJl1J6hm3UH0yIVC6VaDIIpq8+HIqclcrMZy4KyQhw8bUf1+8dY7z35dpFNzkzdsrJa1TrnSzqHg9TJHktS2PtjC32NqJ4P4h0BYcZIaCwFO519QvX1aDsSc2IniBP+s1Omvp4BGLky6QdLryA5H96pmIgjQ++/TaOtnPrHojbU266QWC6WjHjCfvbboTzhma0qtwPCfMTvAL19/9RYxTVeFT8Y3J0EsMveRkhoE1OBbXNmNiUT50rVe52AGh2hko8rzU3B1dCA6FhjQ1ub/VjqEGuWU1TRn6BBurvjAEP/eNQevkwunPJVsy4yX9ri6AzAGgrJP4awBvxC9NfRwbdy2aqgvq1aRdDLNOjRtXLS3vSmv9d6e5jtbkle3tyux4+myL1UMo3T7ohy5fefFRrb0WGtt7pZCWtzuy2hEHl0Tgbq4YcPBdEu1AjtYVYcDZ1K4xQ7C48A4JN6fIofb6t/LADdHPUi6Yjnck8IbMcLdi6pDKPgeXtDpVis+qwmv5ffl/j34oUCSTppxr8QiQg7OEIBHk9RWTyUApucRKXsu4p7DLCG9qgwYIv0kENBBvlNt44zY5VLy81th6DE+4ZRutt3fi2lnZ8I7cflLDH2LlULGMtaKZELBfYmmh7s9MKGMcXmxVupJUFBLsn5zS4E+w8MtrmSZ1jYHC8TYksE4Cy2e6JgdXRvxy4BwEvqfVvLuRFCSi5zwIAeuBPVinb9EX1NKBKNBEQoaJ6D/UJQRtNTImh57TFYw4i/a9rgBJ9YAQhsXNcnLuotqd/303bBsSJJAAVZxkggsMVMpy/C3nKxZwQG33E2NsqMz2X2ODTdyn2EdHvj8+ibzQgQoFG3ZG8VV3PQOmR5zj5SR+4lemFCd6n9Jx8DXuSXKmnR3vRoOs5t3AnNBG7gWZ/+Cnw43Wr6dzRpjcT9z0whFohmPCd50upzbFiiPnaL4gML8DyLytrOZ5N57ssVooa+piidcihBN4u7t2iQ2xLAZuk9H1Ii/+OVXAZQXlOcrcfKTYM3KfV4XX9px2rw30e9AfOyxcV75oqbqRZNowzDa+cW0eiZwEAqLcqBIHyFCBmlZ83EvYI/GVzwAROOYiFU7/8y2pbwtGgIYN3htrRERIR5jfTn+MU4r9Tzka78J1Y4OKEpY7RAsETvMsnFBca8j9bREBZXVrI/tYJBxnauWcVjcI3lzwbJJWLbdsGnn/igptvMbHVkQVcLdrSCkzoayjlLwzCZXAm8SjrVFLYHApuGPdnEEJa11W/US+g5oPc7jbQ7v2aBm1gRKcY6hJZWq03G07QUPXbgoC/eCbu53ByJ94UcplAA1H194N7TFQ3z62eIJdAPeEpeoEbnX1PP0OT0LPgM2DKkwVBltRvwAA2UoKjJMwgJ4hBwWAvYPBJX89jtVzv2YFj31lseTHsDUwoX5/LYZnaDdH0JVtf3iyYaDKOEdLFUgr6QekNnGTPvVdv08vE/dYoC2kyLh/Z+DqEPyGijeklTxXFdJuzzA7ll291lfRZu599KXRPXILpymrHtzjisA49cvk32j1J8HYJvpEDMRJXqtOSpt7dxa8Q5EwVM+WjC6NGZNHqNsw6PpjmsJW4kxs/GB+U5Sr6/t8uBDrGwMqwpe5HQlcxPFu7K61Y+vQTx+sIzIhCiZvuPi5XEibiMdgnHVjNEUwlg0DvY7ODoeThdTVNJyCjuV4vrQmlxCniesCmU2AGQ2RXXb8XB1ud96qXaUAmMVKOdmBC2tZQ8r4EanEeXvCHmKCbvU3EGVDpbT8AH93GMGRbSFGSmqr+v8jcnGxFyreuNL2udckVHHypoO9F6yCSDDczp9604B61yVO5bh5whcM5FmQm187ejt93fDhHc7WB3iLjtqM8QSy6DRAAABJkOSQHZuY9uYoAc5UgQ/rwjkTY8eSKnyzpIdr+6Swv22G9rUBuhhQrsaJFzf9qhmlkB+AvmrU+g1b/F8tarhs+VerDISJ3Z688ZE6527VnN+/su5C1acx8BtRoWTRgBR1lqBBtWbZQbY27v5iswQcCxm1sCGZ1jKJOzMTbRWGE0w588bDMpj+Ih1xsOypMeOI5L3dVLNxe7/B0oIKjrIsSZY4zy0aA4IzdeHWOFlgwHKQqakmTrQrDsO96v1i1bQKLbzFb0v9tUW6aXTo5YFhASyO8W61kdrEngW+gSox3A7JnMzz1gHWdjNYoYfg3U5BQ04+R5ZSRqOOOdb3b++cHwbxLueFT5OqlCDg/JR1eKdXx2KBgPeHrDnbXqk8v/Z1Tze8rB74ePnRRiboOQnRvQgwRKOUyhGjPvqQ+FQrT896AmUP4Snvyek7pCWqTm4r6Xb+Ka7EWD7vSAw6xCDlYcY8J435VInEJBNV9v0tPUBY8tAJ+OTxDMYkgavnyLE5MVN7AQgqLVZua9G6S6dT8mOtrP3L3Z3S95UyN0Pmd1bwVuPqJ1WWTtMVI51j3OVDJjdO3SvhH5reBTreOfVeC6lYzzofZfGcNo55GgILsB5+9jBI3m/qdKVlAHTTT7QfF00sEzB6vke8sagOAdiDMSPEZ93wurKd54Q3wmAob8+3v/IZIzmdylLaHgyw/4QvuCoQXf1Nffzay3DO+o2+vFnI7mpMoX08NK31p2lfjLS1fP9mKUSMYt3yqOTigVd1bXIXNuDv+IFlrBaWUr396+PG77OmmZSHAQmHRHPFzBT4+niGfY9i4efw+9OH7jkz8vvQ7I6+8Bm/p/odokJVl6ZLmSl2xzHgrZs+zIer0oLJ2ypWIXQerniHPxozSxw5wEh0soIWWSsgWXggoOmtjEChsqE1sCfUt5X/FP6oIm+eaXiTrKcgTgBzXpz2lDufOfcJfuRdbhE8PyIVdE8TI3ROpwfXhad0Ce2Ngz3aH+ZfIWSUpVE7FT8wuPxLcSUW5QyXCiaRAxaO6f1Cd8ht0UQGK7tTFHImy294345xj21/z52djx43/PTbOYZ+PM+uReX7SiJ67ZBhVy1g9Yuzvv5MKIryjclLw9BLc5S8ZLgxDop6BcDcKwm7LzB7YU/0Z/q0rU2IQw9Jo0k0vacSQhqqFkkZ77oauTQ1LuukF9dc6LB/tcb56p38wJrd0aRPwKVMvxwo465vtqeRqWvKqbd4LfOuxbHbjlMrLtZfzcUdKp9Z9VcN+aFIdvLY2U1a03ognNkCq+9fUSfRKIVQU7gI04HrYRo+Kcrs/CX/fM1rUhIw607552Tn8TBseg32F/5hY/dNrIua1gkHjOBaxbDSqSS1O63DWf9aOjMcqa04Qa+xJfZyTJmQTKxX2g174rjs5hBBqusQuuvZymX7L57ZGDMjuE6wp7sTcQYeYUU42x66VxEWpwGV3OZ0tkUgjGRS8rvx8PW8JOqH3GDIH2CDJXiYjZQdmw6eLlybC/fDyMc8ahrqSjzG9dQRwzn47G2zTEQdjriAYmvaRJhTR7t5PN01MtBeO5AsK2F7PYBLfWJEKARUpyT3K9vjzm1YQLkrfzZciqwf7AdCEtRuna89z/Vj5K0XDHOWvLg7+/YsV6NEvFQkZedhRorY79wXlKsA8GP5/BTxwsWBFdI3M/BZdBvFFae1r5nqyWDIcXxp5iOIIlkBqFMlzqytXrZBhhU3kXFrq69VzwvcfaH5AKEvOcnjzt/zl0qwA7CtgP8UM538jBH7Y24CBGfKS/0D7WhMvcjJ+jH2wAA=" alt="Navrang Panchal wearing a white collared knit shirt and round glasses" fetchpriority="high">
-  <figcaption><strong>Navrang Panchal</strong><span>Senior Product Designer · Healthcare &amp; Enterprise SaaS</span></figcaption>
- </figure>
+ <div class="navrang-hero-art">
+  <div class="hero-orbit hero-orbit-one"></div>
+  <div class="hero-orbit hero-orbit-two"></div>
+  <figure class="hero-portrait-circle">
+   <img src="/images/navrang-hero-circle.webp" alt="Navrang Panchal wearing glasses and a dark graphic T-shirt, photographed in a hotel lobby" width="512" height="512" fetchpriority="high">
+   <figcaption><strong>Navrang Panchal</strong><span>Senior Product Designer</span></figcaption>
+  </figure>
+  <div class="hero-float-card hero-card-experience"><strong>18+</strong><span>Years of design experience</span></div>
+  <div class="hero-float-card hero-card-health"><b>Healthcare</b><span>HealthTech · Patient journeys</span></div>
+  <div class="hero-float-card hero-card-systems"><b>Enterprise SaaS</b><span>Complex workflows · Design systems</span></div>
+  <div class="hero-art-caption">Product thinking, made clear.</div>
+ </div>
 </section>
 
 <section class="band section" id="personal">
@@ -548,7 +725,7 @@ svg text{font-family:"Oxygen",sans-serif!important}
   <div class="footer-brand-wrap"><a class="footer-brand" href="#top" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="900" height="206"></a><span>© 2026 Navrang Panchal · Design with clarity.</span></div>
   <div class="social"><a href="https://www.linkedin.com/in/navrangpanchal-idea/" target="_blank" rel="noreferrer">Request resume / Connect on LinkedIn ↗</a><a href="https://dribbble.com/navrangpanchal" target="_blank" rel="noreferrer">Dribbble ↗</a></div>
  </div>
- <div class="notice">Independent Vercel portfolio · Dark Navy + Golden Yellow + Teal brand system · No requests to or changes on navrangpanchal.com · Room Cool overview and research-flow visuals are included · Validation remains pending · Personal portrait remains private.</div>
+ <div class="notice">Independent Vercel portfolio · Dark Navy + Golden Yellow + Teal brand system · No requests to or changes on navrangpanchal.com · Room Cool overview and research-flow visuals are included · Validation remains pending · Homepage portrait supplied and approved by Navrang for this portfolio.</div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -558,6 +735,28 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
 const sections=[...document.querySelectorAll('main section[id]')];
 const links=[...nav.querySelectorAll('a')];
 if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>io.observe(s));}
+</script>
+<script>
+(() => {
+ const toggle = document.getElementById('themeToggle');
+ if (!toggle) return;
+ const iconMoon = '<path d="M20.1 15.3A8.5 8.5 0 0 1 8.7 3.9 8.5 8.5 0 1 0 20.1 15.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+ const iconSun = '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+ const metaTheme = document.querySelector('meta[name="theme-color"]');
+ function render() {
+  const light = document.body.classList.contains('light-theme');
+  toggle.setAttribute('aria-pressed', String(light));
+  toggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  toggle.title = light ? 'Switch to dark theme' : 'Switch to light theme';
+  toggle.querySelector('svg').innerHTML = light ? iconSun : iconMoon;
+  if (metaTheme) metaTheme.setAttribute('content', light ? '#F6F8FC' : '#0A174E');
+ }
+ toggle.addEventListener('click', () => {
+  document.body.classList.toggle('light-theme');
+  render();
+ });
+ render();
+})();
 </script>
 </body>
 </html>
