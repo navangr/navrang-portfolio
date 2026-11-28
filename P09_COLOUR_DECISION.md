@@ -1,35 +1,38 @@
 # P09 · Colour Decision
-**Owner:** Navrang Panchal  
-**Confirmed:** 28 November 2026  
-**Website:** https://navrang-portfolio-preview.vercel.app/  
-**Reference:** https://divyanshgupta.net/ (returned HTTP 403 to automated inspection; visual notes below are an original interpretation, not a verified recreation).
+**Owner:** Navrang Panchal
+**Confirmed:** 28 November 2026
+**Website:** https://navrang-portfolio-preview.vercel.app/
 
-## Direction
-**Yellow + Sapphire** — an airy, light background with a gentle warm-to-cool gradient. The emotional target is optimistic, calm, distinctive, confident and human.
+## Final direction
+**Dark Navy Blue background — #00022E.** This is the latest explicit direction and supersedes the earlier light ivory canvas. The page uses a dark editorial background with clear contrast, softly differentiated navy surfaces, warm yellow accents and pale sapphire text/link accents.
 
-## Palette
+## Core palette
 | Token | Hex | Application |
 |---|---|---|
-| Sapphire | `#1646A0` | Links, actions, navigation, focus and emphasis |
-| Warm yellow | `#F2C94C` | Brand marker, accent, selected panels and decorative cues |
-| Ivory canvas | `#FFFCF2` | Main page background |
-| White | `#FFFFFF` | Cards and reading surfaces |
-| Pale butter | `#FFF4CC` | Soft background surfaces |
-| Ink | `#14213D` | Primary text |
-| Muted slate | `#52617A` | Secondary text |
-| Pale sapphire | `#E7EEFF` | Cool gradient endpoint |
-| Warm line | `#E8E0CC` | Borders and dividers |
+| Dark navy canvas | #00022E | Main website background |
+| Deep navy surface | #080B3A | Cards and reading surfaces |
+| Layered navy | #10164E | Secondary panels |
+| Warm yellow | #F2C94C | Brand marker, highlights and selected accents |
+| Pale sapphire | #AFC4FF | Links, headings and interactive emphasis |
+| Sapphire | #1646A0 | Button fills and selected action surfaces |
+| Primary text | #F8F7F3 | Main text on dark surfaces |
+| Secondary text | #C5CAE0 | Paragraphs and supporting text |
+| Subtle text | #98A2C5 | Captions and metadata |
+| Divider | #252C5D | Borders and separators |
 
 ## Usage rules
-- Broad, low-opacity yellow glow from upper-left.
-- Broad, low-opacity pale sapphire glow from upper-right.
-- Gradient fades into an ivory canvas; no sharp transitions or neon effects.
-- Sapphire is the functional colour; yellow is the accent.
-- Never use yellow for small text on white. Use dark ink on yellow surfaces.
-- Maintain readable contrast and clear focus indicators.
+- Keep the canvas consistently #00022E.
+- Use navy-on-navy surfaces with subtle separation; avoid large pure-white panels.
+- Use yellow as an accent, not as small text on light backgrounds.
+- Use pale sapphire for links and functional emphasis so it remains legible on the dark canvas.
+- Keep project UI mockups/screens visually lighter where that improves comprehension.
+- Maintain accessible text contrast and visible keyboard focus.
 
-## Asset / permissions
-No palette image was supplied. The reference website is an inspiration URL only; do not hotlink its images, reproduce its source code, or imply an exact copy.
+## Photography / permission
+- User supplied two personal photographs for inclusion in the independent portfolio on 28 November 2026.
+- White collared knit shirt portrait is used as the primary homepage portrait.
+- Dark graphic T-shirt landscape portrait is used in the Personal section.
+- Images are embedded locally in the site HTML; no external image host is called.
 
 ## Deployment boundary
-This colour update applies to the independent GitHub/Vercel portfolio only. Do not connect, modify, upload to, hotlink, or send requests to `navrangpanchal.com`.
+This update applies only to the independent GitHub/Vercel portfolio. Do not connect, modify, upload to, hotlink, or send requests to navrangpanchal.com.
