@@ -1359,7 +1359,13 @@ body.light-theme .footer-row{border-color:rgba(255,255,255,.3)}
  .theme-toggle,.talk-cta,.brand-footer-button,.brand-footer-arrow,.brand-footer-social a,.brand-footer-email,.navlinks a:after{transition:none!important}
  .brand-footer-button:hover,.brand-footer-social a:hover{transform:none}
 }
-\n</style>
+\n
+/* Experience teaser follows work and precedes the skills / about sections. */
+.experience-preview-grid{margin-top:4px}
+.experience-preview-cta{margin-top:24px}
+.experience-preview-cta .textlink{min-height:44px}
+@media(max-width:620px){.experience-preview-cta{margin-top:18px}}
+</style>
 </head>
 <body>\n<script id="navrang-theme-init">(()=>{try{const saved=localStorage.getItem("navrang-theme");const mode=saved==="light"||saved==="dark"?saved:"light";document.documentElement.dataset.theme=mode;if(mode==="light")document.body.classList.add("light-theme");}catch(_){}})();</script>
 <div class="micro-progress" id="microProgress" aria-hidden="true"></div>
@@ -1367,13 +1373,11 @@ body.light-theme .footer-row{border-color:rgba(255,255,255,.3)}
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="280" height="64"></a>
   <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
-   <a href="#personal">About</a>
-   <a href="#passion">Interests</a>
    <a href="#portfolio">Work</a>
-   <a href="#videos">Videos</a>
-   <a href="#approach">Approach</a>
-   <a href="#capabilities">Capabilities</a>
-   <a href="/experience.html">Experience</a>
+   <a href="#experience">Experience</a>
+   <a href="#skills">Skills</a>
+   <a href="#personal">About</a>
+   <a href="#contact">Contact</a>
   </nav>
   <div class="navright">
    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
@@ -1403,7 +1407,7 @@ body.light-theme .footer-row{border-color:rgba(255,255,255,.3)}
   <div class="hero-orbit hero-orbit-one"></div>
   <div class="hero-orbit hero-orbit-two"></div>
   <figure class="hero-portrait-circle">
-   <img src="/images/navrang-hero-circle.webp" alt="Navrang Panchal wearing glasses and a dark graphic T-shirt, photographed in a hotel lobby" width="512" height="512" fetchpriority="high">
+   <img src="/images/navrang-hero-circle.webp" alt="Navrang Panchal wearing glasses and a white knit collared shirt" width="512" height="683" fetchpriority="high" decoding="async">
    <figcaption><strong>Navrang Panchal</strong><span>Senior Product Designer</span></figcaption>
   </figure>
   <div class="hero-float-card hero-card-experience"><strong>18+</strong><span>Years of design experience</span></div>
@@ -1413,39 +1417,9 @@ body.light-theme .footer-row{border-color:rgba(255,255,255,.3)}
  </div>
 </section>
 
-<section class="band section" id="personal">
- <div class="wrap">
-  <div class="section-head"><div><div class="kicker">01 / Personal</div><h2>The person behind<br>the product thinking.</h2></div><p class="section-intro">A career shaped by creativity, learning and the steady shift from making interfaces to understanding the systems and people behind them.</p></div>
-  <div class="personal-grid">
-   <div><div class="big-quote">“Good design helps people understand what matters—and what to do next.”</div><div class="traits"><span class="tag">Minimal</span><span class="tag">Human-centred</span><span class="tag">Strategic</span></div><figure class="personal-photo"><img src="/images/navrang-personal-moment.webp" alt="Navrang Panchal wearing glasses and a dark graphic T-shirt in a hotel lobby" width="420" height="315" loading="lazy"><figcaption>A personal moment, beyond the interface.</figcaption></figure></div>
-   <div class="story">
-    <p>My journey began in an educational-institution environment, where I was also learning design. That experience led me into web and graphic design, and over time into UI/UX and product design across service and product environments.</p>
-    <p>Today, I’m focused on healthcare and HealthTech, enterprise SaaS and complex workflows. I look beyond the screen—at the user’s context, the information they need, the decisions they make and the system behaviour that shapes the experience.</p>
-    <p>Creativity is what drew me into design. Solving real problems is what keeps the work meaningful.</p>
-    <div class="timeline">
-     <div class="timeline-row"><strong>Foundation</strong><span>Educational-institution experience and learning design</span></div>
-     <div class="timeline-row"><strong>Craft</strong><span>Web and graphic design across service and product environments</span></div>
-     <div class="timeline-row"><strong>Now</strong><span>Senior Product Design direction · Healthcare / HealthTech · Enterprise SaaS</span></div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="passion">
- <div class="wrap">
-  <div class="section-head"><div><div class="kicker">02 / Passion</div><h2>Curiosity outside<br>the interface.</h2></div><p class="section-intro">The Codex records three personal interests. This section stays intentionally simple until authentic stories and approved photographs are added.</p></div>
-  <div class="passion-grid">
-   <article class="passion"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20l4.5-1 10.2-10.2a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m13 7 4 4"/></svg></div><div><h3>Sketching</h3><p>Personal interest · story and artwork pending</p></div></article>
-   <article class="passion"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div><div><h3>Travel</h3><p>Personal interest · photographs and stories pending</p></div></article>
-   <article class="passion"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 3.8 5.2l-1.1 3.6a2 2 0 0 1-3.2 1l-2.3-1.8H8.8l-2.3 1.8a2 2 0 0 1-3.2-1l-1.1-3.6A4 4 0 0 1 6 9Z"/><path d="M8 12v4M6 14h4M16 13h.01M18 15h.01"/></svg></div><div><h3>Gaming</h3><p>Personal interest · examples and stories pending</p></div></article>
-  </div>
- </div>
-</section>
-
 <section class="section band" id="portfolio">
  <div class="wrap">
-  <div class="section-head"><div><div class="kicker">03 / Portfolio</div><h2>Selected work.<br>Thought made visible.</h2></div><p class="section-intro">Three projects form the current portfolio hierarchy. Each story separates documented facts from assumptions and unverified outcomes.</p></div>
+  <div class="section-head"><div><div class="kicker">01 / Work</div><h2>Selected work.<br>Thought made visible.</h2></div><p class="section-intro">Three projects form the current portfolio hierarchy. Each story separates documented facts from assumptions and unverified outcomes.</p></div>
   <div class="project-list">
    <article class="project">
     <div class="project-visual">
@@ -1550,8 +1524,24 @@ body.light-theme .footer-row{border-color:rgba(255,255,255,.3)}
  </div>
 </section>
 
+<section class="section band" id="experience" aria-labelledby="experience-preview-title">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="kicker">02 / Experience</div><h2 id="experience-preview-title">18+ years across complex digital products.</h2></div>
+   <p class="section-intro">Experience across healthcare, HealthTech, enterprise SaaS, telecom, fintech and e-commerce—working on products and workflows where clarity matters.</p>
+  </div>
+  <div class="cap-grid experience-preview-grid">
+   <article class="cap"><h3>Healthcare & HealthTech</h3><p>Patient journeys, telehealth experiences and healthcare-focused product design.</p></article>
+   <article class="cap"><h3>Enterprise SaaS</h3><p>Complex workflows, information architecture, interaction patterns and design systems.</p></article>
+   <article class="cap"><h3>Cross-industry product work</h3><p>Experience across telecom, fintech, insurance and e-commerce environments.</p></article>
+   <article class="cap"><h3>From UI to product thinking</h3><p>A progression from web and visual design into UX, product experiences and systems-level problem solving.</p></article>
+  </div>
+  <div class="experience-preview-cta"><a class="textlink" href="/experience.html">View full experience and education ↗</a></div>
+ </div>
+</section>
+
 <section class="section" id="approach"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">How I work</div><h2>From complexity<br>to clarity.</h2></div><p class="section-intro">A proposed presentation of the design approach. Each step should be retained only where the specific project evidence supports it.</p></div>
+  <div class="section-head"><div><div class="kicker">Skills / Approach</div><h2>From complexity<br>to clarity.</h2></div><p class="section-intro">A proposed presentation of the design approach. Each step should be retained only where the specific project evidence supports it.</p></div>
   <div class="approach">
    <div class="step"><small>01 / UNDERSTAND</small><h3>Frame the problem</h3><p>Understand the context, people, constraints and real task behind the request.</p></div>
    <div class="step"><small>02 / STRUCTURE</small><h3>Map the system</h3><p>Connect journeys, information, roles, edge cases and interaction points.</p></div>
@@ -1561,17 +1551,46 @@ body.light-theme .footer-row{border-color:rgba(255,255,255,.3)}
  </div>
 </section>
 
-<section class="band section" id="capabilities"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">Capabilities</div><h2>Where I contribute.</h2></div><p class="section-intro">A focused selection aligned with the supplied resume and brand strategy. Final public skills list must match the approved latest resume.</p></div>
+<section class="band section" id="skills"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">03 / Skills</div><h2>Skills &amp; capabilities.</h2></div><p class="section-intro">A practical toolkit spanning product thinking, research, interaction design, design systems and prototyping.</p></div>
   <div class="cap-grid">
    <div class="cap"><h3>Product & workflow design</h3><p>Healthcare UX · HealthTech · Enterprise SaaS · Complex workflows · Product strategy · Interaction design</p></div>
-   <div class="cap"><h3>Research & structure</h3><p>User research · Usability testing · Information architecture · Journey mapping · User flows · Prototyping</p></div>
-   <div class="cap"><h3>Systems & delivery</h3><p>Design systems · Responsive design · Accessibility awareness · Cross-functional collaboration · Developer handoff</p></div>
-   <div class="cap"><h3>Tools</h3><p>Figma · Adobe Photoshop · Illustrator · Adobe XD · Sketch · AI-assisted design workflows</p></div>
+   <div class="cap"><h3>Research & structure</h3><p>User research · Usability testing · Information architecture · Journey mapping · Wireframing · User flows · Prototyping</p></div>
+   <div class="cap"><h3>Systems & delivery</h3><p>Design systems · Responsive / mobile-first design · WCAG 2.1 accessibility · Micro-interactions · Cross-functional collaboration · Developer handoff</p></div>
+   <div class="cap"><h3>Tools</h3><p>Figma · Adobe XD · Sketch · Photoshop · Illustrator · After Effects · Framer · FigJam</p></div>
   </div>
  </div>
 </section>
 
+<section class="band section" id="personal">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">04 / About</div><h2>The person behind<br>the product thinking.</h2></div><p class="section-intro">A career shaped by creativity, learning and the steady shift from making interfaces to understanding the systems and people behind them.</p></div>
+  <div class="personal-grid">
+   <div><div class="big-quote">“Good design helps people understand what matters—and what to do next.”</div><div class="traits"><span class="tag">Minimal</span><span class="tag">Human-centred</span><span class="tag">Strategic</span></div><figure class="personal-photo"><img src="/images/navrang-personal-moment.webp" alt="Navrang Panchal wearing glasses and a dark graphic T-shirt in a hotel lobby" width="420" height="315" loading="lazy"><figcaption>A personal moment, beyond the interface.</figcaption></figure></div>
+   <div class="story">
+    <p>My journey began in an educational-institution environment, where I was also learning design. That experience led me into web and graphic design, and over time into UI/UX and product design across service and product environments.</p>
+    <p>Today, I’m focused on healthcare and HealthTech, enterprise SaaS and complex workflows. I look beyond the screen—at the user’s context, the information they need, the decisions they make and the system behaviour that shapes the experience.</p>
+    <p>Creativity is what drew me into design. Solving real problems is what keeps the work meaningful.</p>
+    <div class="timeline">
+     <div class="timeline-row"><strong>Foundation</strong><span>Educational-institution experience and learning design</span></div>
+     <div class="timeline-row"><strong>Craft</strong><span>Web and graphic design across service and product environments</span></div>
+     <div class="timeline-row"><strong>Now</strong><span>Senior Product Design direction · Healthcare / HealthTech · Enterprise SaaS</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="passion">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">About / Outside the interface</div><h2>Curiosity outside<br>the interface.</h2></div><p class="section-intro">The Codex records three personal interests. This section stays intentionally simple until authentic stories and approved photographs are added.</p></div>
+  <div class="passion-grid">
+   <article class="passion"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20l4.5-1 10.2-10.2a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m13 7 4 4"/></svg></div><div><h3>Sketching</h3><p>Personal interest · story and artwork pending</p></div></article>
+   <article class="passion"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div><div><h3>Travel</h3><p>Personal interest · photographs and stories pending</p></div></article>
+   <article class="passion"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 3.8 5.2l-1.1 3.6a2 2 0 0 1-3.2 1l-2.3-1.8H8.8l-2.3 1.8a2 2 0 0 1-3.2-1l-1.1-3.6A4 4 0 0 1 6 9Z"/><path d="M8 12v4M6 14h4M16 13h.01M18 15h.01"/></svg></div><div><h3>Gaming</h3><p>Personal interest · examples and stories pending</p></div></article>
+  </div>
+ </div>
+</section>
 </main>
 
 <footer class="brand-footer" id="contact">
