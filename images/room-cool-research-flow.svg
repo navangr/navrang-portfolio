@@ -4,7 +4,7 @@
 <title id="title">Room Cool — research flow</title>
 <desc id="desc">An illustrative six-step room observation sequence: Enter, Set, Cool, Occupy, Sleep or Dwell, Review. The experiment logic is baseline, change one variable, and compare conditions. Validation is pending.</desc>
 <defs>
-  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0A174E"/><stop offset="1" stop-color="#081447"/></linearGradient>
+  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#050914"/><stop offset="1" stop-color="#081447"/></linearGradient>
   <linearGradient id="card" x2="0" y2="1"><stop stop-color="#10265C"/><stop offset="1" stop-color="#081333"/></linearGradient>
   <linearGradient id="accent" x2="1" y2="0"><stop stop-color="#DFED78"/><stop offset="1" stop-color="#FFE28A"/></linearGradient>
   <radialGradient id="glow"><stop stop-color="#2779C6" stop-opacity=".25"/><stop offset="1" stop-color="#2779C6" stop-opacity="0"/></radialGradient>
