@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<style>@import url('https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&amp;display=swap'); text{font-family:'Oxygen',sans-serif}</style>
 <title id="title">Room Cool — research flow</title>
 <desc id="desc">An illustrative six-step room observation sequence: Enter, Set, Cool, Occupy, Sleep or Dwell, Review. The experiment logic is baseline, change one variable, and compare conditions. Validation is pending.</desc>
 <defs>
@@ -12,7 +13,7 @@
 <text x="48" y="55" fill="#F5D042" font-size="18" font-weight="800" letter-spacing="2">03 / SUPPORTING · PRODUCT DESIGN RESEARCH</text>
 <text x="48" y="122" fill="#F8F7F3" font-size="58" font-weight="800" letter-spacing="-2">Research Flow</text>
 <text x="49" y="160" fill="#C5CAE0" font-size="19">An illustrative room observation and experimentation sequence.</text>
-<g font-family="Arial, sans-serif">
+<g font-family="Oxygen, sans-serif">
   <g transform="translate(42 205)">
     <rect width="172" height="244" rx="18" fill="url(#card)" stroke="#039FBE" stroke-width="2"/>
     <path d="M58 38H112V102H58Z" fill="none" stroke="#F8F7F3" stroke-width="5" stroke-linejoin="round"/><path d="M90 38V102" stroke="#F5D042" stroke-width="5"/><path d="M90 65L105 71L90 77" fill="none" stroke="#F5D042" stroke-width="4"/>
@@ -58,7 +59,7 @@
 <rect x="42" y="484" width="1116" height="94" rx="18" fill="#0D1B4A" stroke="#294A85" stroke-width="2"/>
 <rect x="58" y="501" width="190" height="60" rx="13" fill="url(#accent)"/>
 <text x="153" y="538" fill="#111A43" font-size="20" font-weight="800" text-anchor="middle">EXPERIMENT LOGIC</text>
-<g font-family="Arial, sans-serif">
+<g font-family="Oxygen, sans-serif">
   <text x="285" y="520" fill="#F8F7F3" font-size="17" font-weight="800">BASELINE</text><text x="285" y="546" fill="#C5CAE0" font-size="14">Start with a default condition.</text>
   <path d="M474 531h35l-8-7m8 7-8 7" stroke="#F5D042" stroke-width="3" fill="none"/>
   <text x="535" y="520" fill="#F5D042" font-size="17" font-weight="800">CHANGE ONE VARIABLE</text><text x="535" y="546" fill="#C5CAE0" font-size="14">Adjust one factor at a time.</text>
