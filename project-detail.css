@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{--dark-bg:#0A174E;--dark-bg-2:#101D52;--dark-card:#17265D;--dark-fg:#F0EDCC;--dark-muted:#AAB8D5;--dark-line:#2C467B;--lime:#DFED78;--electric:#7CFF3A;--teal:#039FBE;--bg:var(--dark-bg);--surface:var(--dark-bg-2);--surface-2:var(--dark-card);--ink:var(--dark-fg);--muted:#D4DCEE;--soft:var(--dark-muted);--line:var(--dark-line);--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px;background:var(--bg)}body{margin:0;background:radial-gradient(ellipse 55% 28% at 9% 0%,rgba(124,255,58,.045),transparent 72%),radial-gradient(ellipse 52% 30% at 96% 5%,rgba(3,159,190,.08),transparent 72%),var(--bg);color:var(--ink);font:16px/1.65"SF Pro Text", -apple-system, BlinkMacSystemFont, "SF Pro", "Segoe UI", sans-serif,sans-serif}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
@@ -87,3 +86,45 @@ footer{padding:27px 0;border-top:1px solid var(--line);color:var(--soft);font-si
  .topbar .navlinks.open a{padding:10px 0;font-size:14px}
 }
 @media(max-width:420px){.topbar .talk-cta{padding:9px 12px;font-size:11px}.topbar .brand{width:138px}}
+
+/* Unified project case-study layout and strict 14px minimum for every readable text element. */
+body:has(main.project-detail) { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro","Segoe UI",sans-serif; }
+main.project-detail { --case-gap:clamp(20px,3vw,34px); }
+main.project-detail :where(p,li,dd,dt,figcaption,small,label,summary,caption,.case-eyebrow,.eyebrow,.kicker,.label,.index-label,.section-index,.breadcrumb,.case-nav a,.case-meta span,.meta-card small,.meta-card b,.case-stat b,.case-stat span,.case-panel .label,.evidence-box,.image-note,.notice,.data-table,.timeline-item,.source-links a,.related small,.related span,.gallery figcaption,.phone-gallery figcaption,.pill,.btn,.actions a,.navlinks a,footer,.footer-row,.social a,.tag,.case-caption,.project-note,.eyebrow-note) { font-size:max(14px, 1em) !important; }
+main.project-detail :where(p,li,dd,dt,figcaption,small,label,summary,.case-meta span,.case-stat span,.case-panel p,.case-panel li,.panel p,.panel li,.timeline-item p,.evidence-box,.image-note,.notice,.data-table,.gallery figcaption,.phone-gallery figcaption) { line-height:1.7; }
+main.project-detail :where(.hero,.case-hero) { max-width:none; }
+main.project-detail .case-hero { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:var(--case-gap);align-items:center;padding:42px 0 36px; }
+main.project-detail .hero { padding:42px 0 30px;max-width:920px; }
+main.project-detail :where(.hero h1,.case-title) { font-size:clamp(40px,6vw,76px);line-height:1.03;letter-spacing:-.055em; }
+main.project-detail :where(.hero-visual,.case-cover) { margin:18px 0 34px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 24px 64px rgba(0,0,0,.2); }
+main.project-detail :where(.hero-visual>img,.case-cover img) { width:100%;aspect-ratio:16/9;object-fit:cover; }
+main.project-detail :where(.meta-grid,.case-stats) { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 54px; }
+main.project-detail :where(.case-section) { margin:0;padding:46px 0;border-bottom:1px solid var(--line); }
+main.project-detail :where(.case-head,.case-section-head) { max-width:900px;margin:0 0 26px; }
+main.project-detail :where(.case-head h2,.case-section-head h2) { font-size:clamp(26px,3.6vw,40px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 14px; }
+main.project-detail :where(.grid-2,.case-grid-2) { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }
+main.project-detail :where(.grid-3,.case-grid-3) { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+main.project-detail :where(.panel,.case-panel,.meta-card,.meta-stat,.star-card) { background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0; }
+main.project-detail :where(.panel h3,.case-panel h3) { font-size:18px;line-height:1.3;margin:0 0 10px; }
+main.project-detail :where(.gallery,.telehealth-gallery,.phone-gallery,.room-gallery-new) { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0; }
+main.project-detail :where(.gallery figure,.telehealth-gallery figure,.phone-gallery figure,.room-gallery-new figure) { margin:0;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden; }
+main.project-detail :where(.gallery img,.telehealth-gallery img,.room-gallery-new img) { display:block;width:100%;max-height:780px;object-fit:contain;border-radius:12px;background:var(--surface-2); }
+main.project-detail :where(.gallery figcaption,.telehealth-gallery figcaption,.room-gallery-new figcaption) { padding:12px 5px 4px;color:var(--muted); }
+main.project-detail :where(.source-links,.actions,.pills) { display:flex;flex-wrap:wrap;gap:12px; }
+main.project-detail :where(.case-nav) { position:sticky;top:74px;z-index:40;background:rgba(10,23,78,.96);backdrop-filter:blur(16px);border-block:1px solid var(--line); }
+main.project-detail :where(.case-nav .wrap) { display:flex;gap:22px;overflow:auto;white-space:nowrap;padding-block:13px; }
+main.project-detail :where(.case-prose,.case-copy) { max-width:920px; }
+main.project-detail :where(footer) { margin-top:12px; }
+@media(max-width:900px) {
+ main.project-detail :where(.case-hero) { grid-template-columns:1fr; }
+ main.project-detail :where(.meta-grid,.case-stats) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ main.project-detail :where(.grid-3,.case-grid-3) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:680px) {
+ main.project-detail :where(.hero,.case-hero) { padding:28px 0 24px; }
+ main.project-detail :where(.grid-2,.grid-3,.case-grid-2,.case-grid-3,.gallery,.telehealth-gallery,.room-gallery-new,.star-grid,.related) { grid-template-columns:1fr; }
+ main.project-detail :where(.phone-gallery) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ main.project-detail :where(.case-section) { padding:32px 0; }
+ main.project-detail :where(.case-nav) { top:66px; }
+ main.project-detail :where(.case-title,.hero h1) { font-size:clamp(38px,11vw,48px); }
+}
