@@ -1,58 +1,38 @@
-# Screenshot-led portfolio theme decision
-**Owner:** Navrang Panchal  
-**Updated:** 30 November 2026  
-**Applies to:** independent GitHub/Vercel portfolio, branch `project/personal-brand-website-workspace`
+# P09 · Colour Decision
+**Owner:** Navrang Panchal
+**Confirmed:** 28 November 2026
+**Website:** https://navrang-portfolio-preview.vercel.app/
 
-## Current approved direction
-The latest visual direction is a **light editorial portfolio by default**, based on the user-supplied 30 November 2026 reference screenshot. The palette uses a cool blue-to-mint background, charcoal typography, muted grey supporting text, a dark primary action, a white secondary action, and a minimal outlined crescent theme control.
+## Final direction
+**Dark Navy Blue background — #00022E.** This is the latest explicit direction and supersedes the earlier light ivory canvas. The page uses a dark editorial background with clear contrast, softly differentiated navy surfaces, warm yellow accents and pale sapphire text/link accents.
 
-This 30 November decision supersedes the earlier P09 dark-navy / lime default recorded on 28 November. Dark mode remains available as an explicit user preference; it is not the default.
-
-## Light theme tokens
-| Token | Value | Use |
+## Core palette
+| Token | Hex | Application |
 |---|---|---|
-| Canvas | `#EAF0F8` | Base canvas |
-| Background glow | `rgba(216,231,248,.85)` | Cool blue upper-left atmosphere |
-| Background glow | `rgba(220,243,236,.76)` | Soft mint upper-right atmosphere |
-| Surface | `#F9FBFD` | Cards and content surfaces |
-| Secondary surface | `#DDE8F0` | Secondary surfaces |
-| Primary text | `#18181B` | Headlines and primary UI text |
-| Supporting text | `#52525B` | Paragraphs and descriptions |
-| Muted text | `#71717A` | Eyebrows, captions and metadata |
-| Border | `#D7E0E7` | Subtle dividers and borders |
-| Primary button | `#18181B` / `#FAFAFA` | Charcoal fill / white label |
-| Secondary button | `#FFFFFF` / `#18181B` | White surface / charcoal label |
+| Dark navy canvas | #00022E | Main website background |
+| Deep navy surface | #080B3A | Cards and reading surfaces |
+| Layered navy | #10164E | Secondary panels |
+| Warm yellow | #F2C94C | Brand marker, highlights and selected accents |
+| Pale sapphire | #AFC4FF | Links, headings and interactive emphasis |
+| Sapphire | #1646A0 | Button fills and selected action surfaces |
+| Primary text | #F8F7F3 | Main text on dark surfaces |
+| Secondary text | #C5CAE0 | Paragraphs and supporting text |
+| Subtle text | #98A2C5 | Captions and metadata |
+| Divider | #252C5D | Borders and separators |
 
-## Dark theme tokens
-| Token | Value | Use |
-|---|---|---|
-| Canvas | `#09090B` | Dark canvas |
-| Surface | `#18181B` | Cards and controls |
-| Secondary surface | `#27272A` | Secondary panels |
-| Primary text | `#F4F4F5` | Headlines and primary text |
-| Supporting text | `#A1A1AA` | Paragraphs and descriptions |
-| Muted text | `#71717A` | Captions and metadata |
-| Border | `#3F3F46` | Borders and dividers |
-| Primary button | `#F4F4F5` / `#18181B` | Pale fill / charcoal label |
+## Usage rules
+- Keep the canvas consistently #00022E.
+- Use navy-on-navy surfaces with subtle separation; avoid large pure-white panels.
+- Use yellow as an accent, not as small text on light backgrounds.
+- Use pale sapphire for links and functional emphasis so it remains legible on the dark canvas.
+- Keep project UI mockups/screens visually lighter where that improves comprehension.
+- Maintain accessible text contrast and visible keyboard focus.
 
-## Typography
-- Display headings: **DM Serif Display**, with Georgia/serif fallback, used for the main hero and case-study hero titles.
-- Body and interface: **Manrope**, with system sans-serif fallbacks.
-- Preserve the existing type scale, spacing, responsive layout and content hierarchy.
-
-## Theme control behaviour
-- Light mode shows a fine outlined crescent moon.
-- Dark mode shows a sun symbol.
-- The control is circular, understated and keyboard-focusable.
-- Theme choice persists with local-storage key `navrang-theme`.
-- The document theme-colour meta tag updates to match the selected theme.
-- Light mode is the default when no saved preference exists.
-
-## Reference and reuse boundary
-The supplied screenshot is the primary visual reference for palette, contrast, button treatment, editorial display type and moon icon. The supplied URL `https://divyanshgupta.net/` is for visual inspection only. Do not copy the reference person's identity, name, biography, writing, project content or proprietary assets.
-
-## Asset and privacy boundary
-This styling decision does not grant new permission for personal photography, project screenshots, client materials or employer assets. Keep the existing asset and permission register authoritative.
+## Photography / permission
+- User supplied two personal photographs for inclusion in the independent portfolio on 28 November 2026.
+- White collared knit shirt portrait is used as the primary homepage portrait.
+- Dark graphic T-shirt landscape portrait is used in the Personal section.
+- Images are embedded locally in the site HTML; no external image host is called.
 
 ## Deployment boundary
-This decision applies only to the independent GitHub/Vercel portfolio. Do not connect, modify, upload to, hotlink, or send requests to `navrangpanchal.com` as part of this change.
+This update applies only to the independent GitHub/Vercel portfolio. Do not connect, modify, upload to, hotlink, or send requests to navrangpanchal.com.
