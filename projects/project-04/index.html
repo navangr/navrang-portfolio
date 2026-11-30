@@ -70,7 +70,6 @@ const moon='<path d="M20.1 15.3A8.5 8.5 0 0 1 8.7 3.9 8.5 8.5 0 1 0 20.1 15.3Z" 
 const sun='<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 const render=()=>{const light=document.body.classList.contains('light-theme');t.setAttribute('aria-pressed',String(light));t.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');t.title=light?'Switch to dark theme':'Switch to light theme';t.querySelector('svg').innerHTML=light?sun:moon;};
 t.addEventListener('click',()=>{document.body.classList.toggle('light-theme');render();});render();
-const m=document.getElementById('menu'),n=document.getElementById('navlinks');if(m&&n){m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',String(o));});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');m.setAttribute('aria-expanded','false');}));}
 })();
 </script>
 </body></html>
