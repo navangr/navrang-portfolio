@@ -147,3 +147,5 @@ html{background:#F5F5F7!important}body{background:#F5F5F7!important;color:#1D1D1
 footer,.footer-row{color:#6E6E73!important;border-color:#D2D2D7!important}
 .related a:hover{border-color:#0071E3!important}
 @media(max-width:700px){.topbar .navlinks.open{background:#fff!important;border-color:#D2D2D7!important}.topbar .navlinks.open a{color:#1D1D1F!important}}
+
+/* The global light/dark reference design tokens are applied in each HTML document. */
