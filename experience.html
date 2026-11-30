@@ -1313,6 +1313,18 @@ body.light-theme .experience-main li,body.light-theme .experience-hero-copy>p{co
 @media(max-width:850px){.experience-hero{grid-template-columns:1fr!important;gap:25px!important;padding-top:48px!important}.experience-hero-content{position:relative;top:auto;min-height:0}.experience-hero-content h1{max-width:780px}.experience-entry,.earlier-item,.education-card,.exposure-card{filter:none;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){.experience-entry,.earlier-item,.education-card,.exposure-card{opacity:1;transform:none;filter:none;transition:none}.experience-entry:after{display:none}}
 
+
+/* Professional experience: remove individual card/box treatment */
+#experience .experience-timeline{gap:0}
+#experience .experience-entry{
+ background:transparent;border:0;border-bottom:1px solid rgba(197,202,224,.18);
+ border-radius:0;padding:30px 0;box-shadow:none
+}
+#experience .experience-entry:first-child{padding-top:8px}
+#experience .experience-entry:last-child{border-bottom:0}
+#experience .experience-entry:before{display:none}
+#experience .experience-entry:hover{translate:0 0;border-color:rgba(197,202,224,.28);box-shadow:none}
+
 </style>
 </head>
 <body class="experience-page">
