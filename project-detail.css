@@ -128,3 +128,22 @@ main.project-detail :where(footer) { margin-top:12px; }
  main.project-detail :where(.case-nav) { top:66px; }
  main.project-detail :where(.case-title,.hero h1) { font-size:clamp(38px,11vw,48px); }
 }
+
+/* NAVRANG LIGHT EDITORIAL SYSTEM — shared detail pages */
+:root{--dark-bg:#F5F5F7;--dark-bg-2:#FFFFFF;--dark-card:#EDEEF2;--dark-fg:#1D1D1F;--dark-muted:#6E6E73;--dark-line:#D2D2D7;--lime:#0071E3;--electric:#0071E3;--teal:#0071E3;--bg:#F5F5F7;--surface:#FFFFFF;--surface-2:#EDEEF2;--ink:#1D1D1F;--muted:#6E6E73;--soft:#86868B;--line:#D2D2D7}
+html{background:#F5F5F7!important}body{background:#F5F5F7!important;color:#1D1D1F!important}
+.topbar{background:rgba(255,255,255,.9)!important;border-color:rgba(210,210,215,.8)!important}
+.navlinks,.navlinks a{color:#515154!important}.navlinks a:hover,.navlinks a.active{color:#0071E3!important}
+.theme-toggle,.topbar .theme-toggle{background:#F5F5F7!important;color:#1D1D1F!important;border-color:#D2D2D7!important}
+.topbar .menu{background:#fff!important;color:#1D1D1F!important;border-color:#D2D2D7!important}
+.topbar .talk-cta,.btn.primary,.nav-cta{background:#0071E3!important;border-color:#0071E3!important;color:#fff!important}
+.hero h1 em,.eyebrow,.kicker,.section-index,.breadcrumb a,.case-head .kicker{color:#0071E3!important}
+.panel,.meta-card,.case-stat,.star-card,.related a,.callout,.case-nav,.source-box,.case-panel,.gallery-card{background:#fff!important;border-color:#D2D2D7!important;color:#1D1D1F!important;box-shadow:0 8px 26px rgba(0,0,0,.035)}
+.hero-visual{background:linear-gradient(135deg,#E8F2FF,#F5F5F7)!important;color:#1D1D1F!important}
+.pill{background:#F5F5F7!important;color:#6E6E73!important;border-color:#D2D2D7!important}
+.case-section{border-color:#D2D2D7!important}
+.case-section :where(p,li,dd,dt,figcaption,small){color:#6E6E73}
+.case-section h2,.case-section h3,.meta-card b,.star-card b{color:#1D1D1F!important}
+footer,.footer-row{color:#6E6E73!important;border-color:#D2D2D7!important}
+.related a:hover{border-color:#0071E3!important}
+@media(max-width:700px){.topbar .navlinks.open{background:#fff!important;border-color:#D2D2D7!important}.topbar .navlinks.open a{color:#1D1D1F!important}}
