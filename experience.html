@@ -1278,17 +1278,41 @@ body.light-theme .section-intro,body.light-theme .project-copy p,body.light-them
 body.light-theme .step p,body.light-theme .cap p,body.light-theme .video-slot p,body.light-theme .experience-main p,
 body.light-theme .experience-main li,body.light-theme .experience-hero-copy>p{color:var(--ink-soft)}
 
+
+/* Experience-page navigation parity with homepage: keep exact home sizing and alignment. */
+.experience-page .topbar .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.experience-page .topbar .navlinks{display:flex;align-items:center;gap:28px;font-size:13px}
+.experience-page .topbar .navlinks a{padding:8px 0}
+.experience-page .topbar .navright{display:flex;gap:12px;align-items:center}
+.experience-page .topbar .brand img{display:block;width:140px;height:auto;max-height:34px;object-fit:contain}
+.experience-page .topbar .theme-toggle{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink)}
+.experience-page .topbar .theme-toggle svg{width:17px;height:17px}
+@media(max-width:620px){
+ .experience-page .topbar .nav{height:66px}
+ .experience-page .topbar .navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--canvas);padding:16px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:8px}
+ .experience-page .topbar .navlinks.open{display:flex}
+ .experience-page .topbar .navright .pill{display:inline-flex}
+ .experience-page .topbar .menu{display:block}
+ .experience-page .topbar .brand img{width:124px}
+}
+
 </style>
 </head>
 <body class="experience-page">
 <div class="micro-progress" id="microProgress" aria-hidden="true"></div>
 <header class="topbar">
  <div class="wrap nav">
-  <a class="brand" href="/" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="280" height="64"></a>
+  <a class="brand" href="#top" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="280" height="64"></a>
   <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
-   <a href="/#personal">Personal</a><a href="/#passion">Passion</a><a href="/#portfolio" class="active" aria-current="page">Portfolio</a><a href="/experience.html">Experience</a><a href="/#contact">Contact</a>
+   <a href="/#personal">Personal</a><a href="/#passion">Passion</a><a href="/#portfolio">Portfolio</a><a href="/experience.html" class="active" aria-current="page">Experience</a><a href="/#contact">Contact</a>
   </nav>
-  <div class="navright"><a class="pill primary talk-cta" href="/#contact">Let's talk <span aria-hidden="true">↗</span></a><button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+  <div class="navright">
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
+    <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.3A8.5 8.5 0 0 1 8.7 3.9 8.5 8.5 0 1 0 20.1 15.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </button>
+   <a class="pill primary talk-cta" data-magnetic href="/#contact">Let's talk <span aria-hidden="true">↗</span></a>
+   <button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
  </div>
 </header>
 
