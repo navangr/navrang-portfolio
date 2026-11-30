@@ -1039,6 +1039,52 @@ body.light-theme .experience-main li,body.light-theme .experience-hero-copy>p{co
 .home-project-meta i{font-style:normal;font-size:10px;color:#AAB8D5}
 @media(max-width:1000px){.home-project-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.home-project-index{gap:9px;margin:22px 0 28px}.home-project-meta{padding:11px}.home-project-meta b{font-size:13px}.home-project-meta i{font-size:9px}}
+
+/* NAVRANG LIGHT EDITORIAL SYSTEM — Apple's restraint as visual reference, not branding */
+:root{
+ --canvas:#F5F5F7;--surface:#FFFFFF;--surface2:#EDEEF2;--ink:#1D1D1F;--muted:#6E6E73;
+ --subtle:#86868B;--sapphire:#0071E3;--blue:#0071E3;--blue-soft:#E8F2FF;
+ --yellow:#0071E3;--yellow-soft:#E8F2FF;--line:#D2D2D7;
+ --green:#0071E3;--radius:22px;--max:1200px;--shadow:0 18px 50px rgba(0,0,0,.06);
+}
+body{background:var(--canvas)!important;color:var(--ink)!important}
+.topbar,.topbar .navlinks.open{background:rgba(255,255,255,.9)!important;border-color:rgba(210,210,215,.8)!important}
+.topbar .navlinks,.topbar .navlinks a{color:#515154!important}
+.topbar .navlinks a:hover,.topbar .navlinks a.active{color:#0071E3!important;border-bottom-color:#0071E3!important}
+.topbar .theme-toggle{background:#F5F5F7!important;color:#1D1D1F!important;border-color:#D2D2D7!important}
+.topbar .theme-toggle:hover{background:#E8F2FF!important;border-color:#0071E3!important}
+.topbar .menu{background:#fff!important;color:#1D1D1F!important;border-color:#D2D2D7!important}
+.topbar .talk-cta,.pill.primary,.btn.primary{background:#0071E3!important;border-color:#0071E3!important;color:#fff!important}
+.eyebrow,.kicker,.project-index,.textlink,.step small,.star b,.room-cover-kicker{color:#0071E3!important}
+h1 em,.big-quote,.passion .symbol{color:#0071E3!important}
+.hero-art,.video-section{background:linear-gradient(135deg,#F5F5F7,#E8F2FF)!important}
+.art-tile{background:#fff!important;color:#1D1D1F!important;border:1px solid #D2D2D7}
+.art-tile.large{background:#0071E3!important;color:#fff!important}
+.art-num{color:#fff!important}
+.signal{background:#E8ECF2!important}
+.band{background:#EDEEF2!important;border-color:#D2D2D7!important}
+.tag,.meta span{background:#F5F5F7!important;color:#6E6E73!important;border-color:#D2D2D7!important}
+.project,.passion,.cap,.video-slot{background:#fff!important;border-color:#D2D2D7!important;box-shadow:0 8px 30px rgba(0,0,0,.035)!important}
+.project-visual{background:#EDEEF2!important}
+.project-visual.glucose,.project-visual.room{background:linear-gradient(135deg,#E8F2FF,#F5F5F7)!important}
+.mock-window{border-color:#D2D2D7!important}
+.mock-side,.mock-box{background:#EDEEF2!important}.mock-box.blue{background:#D8E9FF!important}
+.star div{background:#F5F5F7!important}
+.contact{background:#EDEEF2!important;color:#1D1D1F!important}
+.contact p,.notice{color:#6E6E73!important}
+.contact .btn{background:#0071E3!important;color:#fff!important;border-color:#0071E3!important}
+footer{color:#6E6E73!important}.footer-row{border-color:#D2D2D7!important}
+.social a:hover{color:#0071E3!important}
+.toast{background:#1D1D1F!important;color:#fff!important}
+.room-cover-graphic{background:linear-gradient(140deg,#E8F2FF,#fff)!important}
+.room-cover-panel{background:rgba(255,255,255,.96)!important;border-color:#D2D2D7!important}
+.room-cover-panel strong{color:#1D1D1F!important}
+.room-cover-zones i{background:#E8F2FF!important;color:#1D1D1F!important}
+.room-gallery-card{background:#F5F5F7!important;border-color:#D2D2D7!important}
+.room-gallery-card b{color:#1D1D1F!important}.room-gallery-card span{color:#0071E3!important}
+.room-gallery-card.dashboard,.room-gallery-card.thermal,.room-gallery-card.floorplan,.room-gallery-card.experiment{background:#F5F5F7!important}
+@media(max-width:620px){.navlinks.open{background:#fff!important}.navlinks.open a{color:#1D1D1F!important}}
+
 </style>
 </head>
 <body>
@@ -1047,7 +1093,7 @@ body.light-theme .experience-main li,body.light-theme .experience-hero-copy>p{co
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="Navrang Panchal home"><img src="/images/navrang-gradient-logo.webp" alt="Navrang Panchal" width="280" height="64"></a>
   <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
-   <a href="#personal">Personal</a><a href="#passion">Passion</a><a href="#portfolio">Portfolio</a><a href="/experience.html">Experience</a><a href="#contact">Contact</a>
+   <a href="#personal">Personal</a><a href="#passion">Passion</a><a href="#portfolio">Portfolio</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </nav>
   <div class="navright">
    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch theme">
@@ -1260,6 +1306,11 @@ body.light-theme .experience-main li,body.light-theme .experience-hero-copy>p{co
  </div>
 </section>
 
+<section class="wrap section" id="experience" aria-labelledby="experience-heading">
+ <div class="section-head"><div><div class="kicker">Experience</div><h2 id="experience-heading">A career shaped by complex digital products.</h2></div><p class="section-intro">Explore the roles, collaborations and design practice behind the work.</p></div>
+ <div class="cap-grid"><div class="cap"><h3>18+ years in digital design</h3><p>Healthcare · HealthTech · Enterprise SaaS · Telecom · Fintech</p></div><div class="cap"><h3>Professional journey</h3><p>Selected roles, earlier experience, education and client exposure.</p><a class="textlink" href="/experience.html">View full experience ↗</a></div></div>
+ <div class="hero-actions"><a class="btn primary" href="/experience.html">Explore experience ↗</a></div>
+</section>
 <section class="wrap section" id="contact">
  <div class="contact">
   <div><div class="kicker">Start a conversation</div><h2>Have a complex product problem worth making clearer?</h2><p>I'm open to relevant Senior Product Designer / Lead Product Designer conversations across healthcare, HealthTech and enterprise SaaS.</p></div>
