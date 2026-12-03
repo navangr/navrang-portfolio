@@ -5,27 +5,31 @@ An independent healthcare/research-operations product design concept based on th
 ## Live prototype
 
 - **Participant prototype:** https://skin-photo-collection.vercel.app
-- **Deployment status at last inspection:** READY (production deployment)
+- **Reviewer form:** available from the “Reviewer form” tab in the same prototype.
+- **Deployment status at last verified commit:** production deployment status will be recorded after this commit completes.
 - **Vercel project:** `skin-photo-collection`
-- **Deployment commit:** the latest verified deployment was built from `navangr/navrang-portfolio` branch `main`.
 - **SSO:** Vercel Authentication is enabled for default Vercel domains. Public visitor access has not been confirmed.
 
 ## Project contents
 
-- `README.md` — project overview, source requirements, current implementation and production-readiness boundary.
-- `participant-flow.html` — participant-facing interactive prototype.
-- `index.html` — same participant prototype entry point for the Vercel deployment.
-- `case-study.md` — UX/product case study and implementation considerations.
+- `README.md` — overview, source requirements, implementation boundaries and privacy requirements.
+- `participant-flow.html` — participant intake and submission prototype.
+- `index.html` — deployed participant and reviewer form experience.
+- `case-study.md` — product case study and implementation considerations.
+
+## Included form architecture
+
+1. **Eligibility form:** age and current-condition eligibility check.
+2. **Identity hand-off:** demo acknowledgement only; no identity documents are collected.
+3. **Consent and privacy form:** source invitation information, prohibited-content guidance and consent acknowledgement.
+4. **Condition selection:** one of the 15 conditions listed in the source invitation.
+5. **Media submission form:** four image inputs and one video input with accepted file types and capture guidance.
+6. **Submission review:** participant confirmation before simulated submission.
+7. **Reviewer decision form:** accept, request retake or reject; reason, optional deadline and reviewer notes.
 
 ## Prototype flow
 
-1. Eligibility (age 18–65; India; current listed condition).
-2. Identity-verification hand-off (demo only; no real identity verification).
-3. Consent and privacy information.
-4. Selection from 15 conditions in the source invitation.
-5. Selection of four image files and one short video (local browser demo only).
-6. Submission review and participant confirmation.
-7. Simulated submission receipt and synthetic reviewer actions.
+The participant flow uses seven steps: eligibility, identity-verification hand-off, consent, condition selection, media selection, review and simulated receipt. A separate Reviewer form tab supports structured decision capture. Selected files stay in browser memory and are not transmitted.
 
 ## Source-derived requirements
 
@@ -58,7 +62,7 @@ An independent healthcare/research-operations product design concept based on th
 
 ## Important implementation boundary
 
-This repository folder is an independent design concept derived from the invitation. It is not affiliated with or endorsed by Mindrift. The deployed prototype is a front-end demonstration, not a production data-collection service. Selected files remain in local browser memory only; nothing is uploaded or saved. It does not implement identity verification, backend storage, metadata stripping, encryption, deletion, clinical assessment, real reviewer operations, or payment processing. No participant research, clinical validation, production readiness, or outcome metrics are claimed.
+This repository folder is an independent design concept derived from the invitation. It is not affiliated with or endorsed by Mindrift. The deployed prototype is a front-end demonstration, not a production data-collection service. Selected files remain in local browser memory only; nothing is uploaded or saved. It does not implement identity verification, backend storage, metadata stripping, encryption, deletion, clinical assessment, real reviewer operations, notifications, or payment processing. Reviewer decisions are local demo state only. No participant research, clinical validation, production readiness, or outcome metrics are claimed.
 
 ## Privacy and safety
 
