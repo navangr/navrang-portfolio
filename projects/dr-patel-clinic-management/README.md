@@ -1,18 +1,23 @@
 # Dr. Patel Clinic Management
 
-This folder is the deployment root reserved for the Dr. Patel Clinic Management project.
+The project now contains a Vercel-hosted frontend and a separate PHP + MySQL backend implementation.
 
-## Current status
-This is a deployment-root placeholder and product implementation workspace, not a completed clinic application. The detailed product discovery, requirements, MySQL logical schema, implementation roadmap and synthetic sample data currently live in the sibling folder:
+## Project components
 
-- `../dr-patel-patient-management/README.md`
-- `../dr-patel-patient-management/PRODUCT_REQUIREMENTS.md`
-- `../dr-patel-patient-management/DATABASE_SCHEMA.md`
-- `../dr-patel-patient-management/IMPLEMENTATION_PLAN.md`
-- `../dr-patel-patient-management/sample-data/patients.csv`
+- `index.html` — responsive clinic application frontend.
+- `api-config.js` — API origin configuration. Set `window.CLINIC_API_BASE` to the HTTPS PHP API origin before connecting a live database.
+- `backend/database/schema.sql` — MySQL schema. Creates clinic and Main Branch only; no patient records.
+- `backend/public/index.php` — PHP JSON API for authentication, branches, patients, visits, treatments, prescriptions, payments, follow-ups and dashboard.
+- `backend/README.md` — deployment and provisioning guide.
 
-## Deployment note
-The Vercel project `dr-patel-clinic-management` points to this directory. A real application entry point and supported runtime must be added before the project can produce a working application. The original implementation requirement is PHP + MySQL; traditional PHP hosting is generally a better fit than Vercel for a full PHP/MySQL application.
+## Deployment architecture
 
-## Privacy
-Do not commit real patient records, prescriptions, phone numbers, addresses, credentials, secrets or other personal health information. Only synthetic sample data belongs in this public repository.
+The frontend remains on Vercel. The PHP API and MySQL database must be hosted on a separate PHP 8.2+/MySQL 8 provider. Configure the API CORS origin to the exact Vercel production URL, configure `api-config.js` with the API HTTPS origin, and redeploy the frontend.
+
+## Current connection status
+
+The frontend has API integration points, and the backend/schema are committed. A live database is **not yet connected**: no PHP host, database instance, server credentials, or API domain have been provisioned in this project. The app will intentionally refuse demo credentials; create the first doctor account using the CLI script described in `backend/README.md`.
+
+## Safety
+
+No real patient data or production credentials are stored in this repository. Do not import identifiable health information until HTTPS, least-privilege database access, tested backups, authentication controls, access logging and applicable privacy requirements have been verified.
