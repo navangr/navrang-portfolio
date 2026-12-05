@@ -90,7 +90,58 @@ html[data-theme="dark"] .auth-box-v2 .auth-symbol,html[data-theme="dark"] .auth-
 @media(max-width:900px){.auth-v2{grid-template-columns:minmax(320px,.85fr) minmax(400px,1.15fr)}.auth-v2 .auth-visual{padding:28px 28px 20px}.auth-visual-content h1{font-size:39px}.auth-dashboard-preview{margin-top:25px}}
 @media(max-width:700px){.auth-v2{grid-template-columns:1fr}.auth-v2 .auth-visual{min-height:auto;padding:18px 20px 22px}.auth-brand-top{align-items:center}.auth-secure,.auth-brand-bottom,.auth-dashboard-preview,.auth-benefits,.auth-visual-content>p{display:none}.auth-visual-content{padding:22px 0 3px;margin:0}.auth-visual-content h1{font-size:25px;letter-spacing:-.7px;margin:8px 0 0}.auth-eyebrow{font-size:8px}.auth-panel-v2{min-height:calc(100vh - 135px);padding:15px 22px 18px}.auth-panel-top{justify-content:flex-end}.auth-mobile-brand{display:flex;margin-right:auto}.auth-box-v2{padding:30px 0;margin:auto}.auth-box-v2 h2{font-size:27px}.auth-panel-bottom{font-size:9px}}
 @media(max-width:380px){.auth-controls>span{display:none}.auth-panel-v2{padding-inline:17px}.auth-box-v2{padding-block:23px}}
-\n</style></head>
+\n
+/* Minimal centered sign-in refresh */
+.auth-shell.auth-v2{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh;background:#f5f6f2}
+.auth-v2 .auth-visual{display:none}
+.auth-v2 .auth-panel-v2{min-height:100vh;width:100%;padding:26px clamp(20px,5vw,64px) 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#f5f6f2}
+.auth-v2 .auth-panel-top,.auth-v2 .auth-panel-bottom{width:min(100%,1080px);flex-shrink:0}
+.auth-v2 .auth-mobile-brand{display:flex;color:#263d30;font-size:14px;letter-spacing:-.2px}
+.auth-v2 .auth-mobile-brand .mark{width:32px;height:32px;border-radius:10px;background:#345b43;color:#fff;font-size:16px}
+.auth-v2 .auth-controls{gap:14px}
+.auth-v2 .auth-theme-toggle{background:transparent;border-color:#e1e6df;color:#536157}
+.auth-v2 .auth-box-v2{width:min(100%,390px);padding:0;margin:auto}
+.auth-v2 .auth-box-v2 .auth-symbol{width:42px;height:42px;margin:0 auto 25px;border-radius:13px;background:#e8eee7;color:#41664c;font-size:19px}
+.auth-v2 .auth-box-v2 .auth-step{text-align:center;color:#6d8872;font-size:9px;letter-spacing:1.7px;margin-bottom:12px}
+.auth-v2 .auth-box-v2 h2{text-align:center;font-size:32px;line-height:1.18;letter-spacing:-1.15px;font-weight:650;color:#26332a;margin-bottom:8px}
+.auth-v2 .auth-box-v2 .intro{text-align:center;font-size:13px;color:#7b857c;margin:0 0 31px}
+.auth-v2 .auth-box-v2 .field{gap:8px;margin-bottom:19px}
+.auth-v2 .auth-box-v2 .field label{font-size:12px;font-weight:600;color:#465349}
+.auth-v2 .auth-box-v2 .field input{height:49px;border:1px solid #dfe5de;border-radius:9px;background:#fff;padding:0 14px;color:#27332a;font-size:13px;box-shadow:none}
+.auth-v2 .auth-box-v2 .field input::placeholder{color:#a3aca4}
+.auth-v2 .auth-box-v2 .field input:focus{border-color:#78927b;box-shadow:0 0 0 3px #78927b18}
+.auth-v2 .auth-label-row .auth-link{font-size:11px;color:#52775a}
+.auth-v2 .auth-box-v2 .password-wrap button{color:#52775a}
+.auth-v2 .auth-box-v2 .auth-meta{margin:1px 0 23px}
+.auth-v2 .auth-box-v2 .checkrow{font-size:11px;color:#778278}
+.auth-v2 .auth-lock{font-size:10px;color:#89948a}
+.auth-v2 .auth-box-v2 .auth-submit{height:49px;min-height:49px;border:0;border-radius:9px;background:#365d43;color:#fff;box-shadow:none;font-size:13px;font-weight:650;transition:background .18s ease}
+.auth-v2 .auth-box-v2 .auth-submit:hover{background:#2c4f38}
+.auth-v2 .auth-help{display:none}
+.auth-v2 .auth-box-v2 .auth-footer{max-width:340px;margin:23px auto 0;color:#89938a;font-size:10px;line-height:1.65;text-align:center}
+.auth-v2 .auth-panel-bottom{padding-top:15px;border-top:1px solid #e5e9e3;color:#929b92;font-size:10px}
+.auth-v2 .auth-box-v2 .auth-back{color:#52775a}
+html[data-theme="dark"] .auth-shell.auth-v2,html[data-theme="dark"] .auth-v2 .auth-panel-v2{background:#171e19}
+html[data-theme="dark"] .auth-v2 .auth-mobile-brand{color:#e7eee8}
+html[data-theme="dark"] .auth-v2 .auth-mobile-brand .mark{background:#456d50;color:#fff}
+html[data-theme="dark"] .auth-v2 .auth-theme-toggle{background:transparent;border-color:#354239;color:#dce6dd}
+html[data-theme="dark"] .auth-v2 .auth-box-v2 h2{color:#edf2ed}
+html[data-theme="dark"] .auth-v2 .auth-box-v2 .intro{color:#a3afa5}
+html[data-theme="dark"] .auth-v2 .auth-box-v2 .field label{color:#d5dfd6}
+html[data-theme="dark"] .auth-v2 .auth-box-v2 .field input{background:#202923;color:#edf2ed;border-color:#354239}
+html[data-theme="dark"] .auth-v2 .auth-box-v2 .auth-symbol{background:#293b30;color:#b7d7bf}
+html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#89978d}
+@media(max-width:700px){
+ .auth-v2 .auth-panel-v2{min-height:100vh;padding:19px 20px 16px}
+ .auth-v2 .auth-panel-top{justify-content:space-between}
+ .auth-v2 .auth-mobile-brand{display:flex;margin:0}
+ .auth-v2 .auth-box-v2{padding:0}
+ .auth-v2 .auth-box-v2 h2{font-size:29px}
+ .auth-v2 .auth-panel-bottom{font-size:9px}
+}
+@media(max-width:380px){.auth-v2 .auth-controls>span{display:none}.auth-v2 .auth-panel-v2{padding-inline:16px}}
+
+</style></head>
 <body>
 <div id="authShell" class="auth-shell auth-v2">
  <section class="auth-brand-panel auth-visual">
@@ -112,14 +163,14 @@ html[data-theme="dark"] .auth-box-v2 .auth-symbol,html[data-theme="dark"] .auth-
   <div class="auth-panel-top"><span class="auth-mobile-brand"><span class="mark">✚</span> Dr. Patel Clinic</span><div class="auth-controls"><span>English / ગુજરાતી</span><button type="button" class="theme-toggle auth-theme-toggle" id="authThemeToggle" aria-label="Switch to dark mode" aria-pressed="false" onclick="toggleTheme()"><span class="theme-icon" id="authThemeIcon">☾</span><span class="theme-label" id="authThemeLabel">Dark mode</span></button></div></div>
   <div class="auth-box auth-box-v2">
    <div class="auth-screen active" id="authLogin">
-    <div class="auth-symbol">✚</div><div class="auth-step">DOCTOR & AUTHORISED STAFF ACCESS</div>
-    <h2>Welcome back</h2><p class="intro">Sign in to access your clinic workspace.</p>
+    <div class="auth-symbol">✚</div><div class="auth-step">DOCTOR ACCESS</div>
+    <h2>Welcome back</h2><p class="intro">Sign in to manage your clinic.</p>
     <div class="auth-error" id="loginError" role="alert">Enter a valid email address and password to continue.</div>
     <form id="loginForm">
      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@yourclinic.com" required></div>
      <div class="field"><div class="auth-label-row"><label for="loginPassword">Password</label><button class="auth-link" type="button" onclick="showAuth('authForgot')">Forgot password?</button></div><div class="password-wrap"><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6"><button type="button" onclick="togglePassword('loginPassword',this)">Show</button></div></div>
      <div class="auth-meta"><label class="checkrow"><input type="checkbox" id="rememberMe"> Keep me signed in</label><span class="auth-lock">🔒 Secure access</span></div>
-     <button class="btn primary auth-submit" type="submit">Sign in to workspace <span>→</span></button>
+     <button class="btn primary auth-submit" type="submit">Sign in <span>→</span></button>
     </form>
     <div class="auth-help"><span class="auth-help-icon">?</span><span><b>Need an account?</b><small>Contact your clinic administrator to request access.</small></span></div>
     <div class="auth-footer">By continuing, you agree to follow your clinic’s privacy and data-handling policies.</div>
