@@ -33,6 +33,8 @@ All endpoints except `GET /health` and `POST /auth/login` require `Authorization
 | GET/POST | `/branches` | List/create clinic branches |
 | GET/POST | `/patients` | Search/list and register patients |
 | GET | `/patients/{id}` | Read a patient record |
+| PUT | `/patients/{id}` | Update a patient record |
+| GET | `/patients/{id}/history` | Unified cross-branch visits, prescriptions, payments and follow-ups |
 | GET/POST | `/treatments` | List/create treatment catalogue entries |
 | GET/POST | `/visits` | List/create consultation visits |
 | POST | `/prescriptions` | Save doctor-entered prescription |
