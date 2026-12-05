@@ -193,7 +193,7 @@ if ($path === '/patients' && $method === 'POST') {
     if($existing)respond(409,['error'=>'A patient with this mobile number already exists.','existing_patient'=>$existing]);
     $stmt=$pdo->prepare('INSERT INTO patients (clinic_id,registration_branch_id,patient_number,full_name,preferred_name,dob,age,gender,preferred_language,mobile,alternate_mobile,address,city,pincode,referrer,notes,created_by)
         VALUES (?,?,?, ?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-    $stmt->execute([$clinicId,$branch,'PENDING',$name,optionalString($d,'preferred_name'),$d['dob']?:null,($d['age']??'')!==''?(int)$d['age']:null,optionalString($d,'gender',32),optionalString($d,'language',16),$mobile,optionalString($d,'alternate_mobile',32),optionalString($d,'address'),optionalString($d,'city',100),optionalString($d,'pincode',12),optionalString($d,'referrer'),optionalString($d,'notes'),$userId]);
+    $stmt->execute([$clinicId,$branch,'PENDING',$name,optionalString($d,'preferred_name'),(($d['dob']??'')!==''?$d['dob']:null),($d['age']??'')!==''?(int)$d['age']:null,optionalString($d,'gender',32),optionalString($d,'language',16),$mobile,optionalString($d,'alternate_mobile',32),optionalString($d,'address'),optionalString($d,'city',100),optionalString($d,'pincode',12),optionalString($d,'referrer'),optionalString($d,'notes'),$userId]);
     $id=(int)$pdo->lastInsertId();$number='PT-'.str_pad((string)$id,6,'0',STR_PAD_LEFT);
     $pdo->prepare('UPDATE patients SET patient_number=? WHERE id=?')->execute([$number,$id]);
     audit($pdo,$user,'create','patient',$id);respond(201,['id'=>$id,'patient_number'=>$number,'message'=>'Patient saved.']);
@@ -223,8 +223,8 @@ if ($path === '/visits' && $method === 'GET') {
 if ($path === '/visits' && $method === 'POST') {
     $d=body();$pid=patientId($pdo,$clinicId,requiredString($d,'patient_lookup',64));$branch=branchId($pdo,$clinicId,$d['branch']??null,(int)($user['default_branch_id']??0) ?: null);
     $stmt=$pdo->prepare('INSERT INTO visits (clinic_id,branch_id,patient_id,visit_number,visit_date,visit_type,previous_visit_date,complaint,clinical_notes,blood_pressure,pulse,temperature,weight,treatment_name,charged_amount,created_by)
-      VALUES (?,?,?,"PENDING",?,?,?,?,?,?,?,?,?,?,?,?,?)');
-    $stmt->execute([$clinicId,$branch,$pid,$d['visit_date']??date('Y-m-d'),$d['visit_type']??'Consultation',$d['previous_date']?:null,requiredString($d,'complaint'),optionalString($d,'clinical_notes'),optionalString($d,'bp',32),optionalString($d,'pulse',32),optionalString($d,'temperature',32),optionalString($d,'weight',32),optionalString($d,'treatment',190),(float)($d['fee']??0),$userId]);
+      VALUES (?,?,?,"PENDING",?,?,?,?,?,?,?,?,?,?,?,?)');
+    $stmt->execute([$clinicId,$branch,$pid,$d['visit_date']??date('Y-m-d'),$d['visit_type']??'Consultation',(($d['previous_date']??'')!==''?$d['previous_date']:null),requiredString($d,'complaint'),optionalString($d,'clinical_notes'),optionalString($d,'bp',32),optionalString($d,'pulse',32),optionalString($d,'temperature',32),optionalString($d,'weight',32),optionalString($d,'treatment',190),(float)($d['fee']??0),$userId]);
     $id=(int)$pdo->lastInsertId();$number='VIS-'.str_pad((string)$id,6,'0',STR_PAD_LEFT);$pdo->prepare('UPDATE visits SET visit_number=? WHERE id=?')->execute([$number,$id]);
     audit($pdo,$user,'create','visit',$id);respond(201,['id'=>$id,'visit_number'=>$number,'message'=>'Visit saved.']);
 }
@@ -234,7 +234,7 @@ if ($path === '/prescriptions' && $method === 'POST') {
     $stmt=$pdo->prepare('SELECT id FROM visits WHERE id=? AND patient_id=?');$stmt->execute([$vid,$pid]);if(!$stmt->fetchColumn())respond(422,['error'=>'The visit does not belong to this patient.']);
     $status=($d['status']??'Draft')==='Doctor approved'?'Doctor approved':'Draft';
     $stmt=$pdo->prepare('INSERT INTO prescriptions (clinic_id,patient_id,visit_id,prescription_date,doctor_name,assessment,advice,medicine,strength,dosage,route,frequency,duration,instructions,review_date,status,created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-    $stmt->execute([$clinicId,$pid,$vid,$d['prescription_date']??date('Y-m-d'),optionalString($d,'doctor',190)??$user['full_name'],optionalString($d,'assessment'),optionalString($d,'advice'),optionalString($d,'medicine',190),optionalString($d,'strength',80),optionalString($d,'dosage',120),optionalString($d,'route',50),optionalString($d,'frequency',120),optionalString($d,'duration',80),optionalString($d,'instructions'),$d['review_date']?:null,$status,$userId]);
+    $stmt->execute([$clinicId,$pid,$vid,$d['prescription_date']??date('Y-m-d'),optionalString($d,'doctor',190)??$user['full_name'],optionalString($d,'assessment'),optionalString($d,'advice'),optionalString($d,'medicine',190),optionalString($d,'strength',80),optionalString($d,'dosage',120),optionalString($d,'route',50),optionalString($d,'frequency',120),optionalString($d,'duration',80),optionalString($d,'instructions'),(($d['review_date']??'')!==''?$d['review_date']:null),$status,$userId]);
     $id=(int)$pdo->lastInsertId();audit($pdo,$user,'create','prescription',$id);respond(201,['id'=>$id,'message'=>'Prescription saved. Doctor approval is recorded as entered.']);
 }
 
@@ -267,7 +267,7 @@ if ($path === '/followups' && $method === 'POST') {
     $d=body();$pid=patientId($pdo,$clinicId,requiredString($d,'patient',64));$branch=branchId($pdo,$clinicId,$d['branch']??null,(int)($user['default_branch_id']??0) ?: null);
     $visit=visitId($pdo,$clinicId,optionalString($d,'visit',32));
     $stmt=$pdo->prepare('INSERT INTO followups (clinic_id,branch_id,patient_id,visit_id,followup_date,followup_time,followup_type,status,reminder_preference,notes,created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
-    $stmt->execute([$clinicId,$branch,$pid,$visit,requiredString($d,'followup_date',10),$d['followup_time']?:null,$d['type']??'Routine review',$d['status']??'Scheduled',optionalString($d,'reminder',80),optionalString($d,'notes'),$userId]);
+    $stmt->execute([$clinicId,$branch,$pid,$visit,requiredString($d,'followup_date',10),(($d['followup_time']??'')!==''?$d['followup_time']:null),$d['type']??'Routine review',$d['status']??'Scheduled',optionalString($d,'reminder',80),optionalString($d,'notes'),$userId]);
     $id=(int)$pdo->lastInsertId();audit($pdo,$user,'create','followup',$id);respond(201,['id'=>$id,'message'=>'Follow-up saved.']);
 }
 
