@@ -7,5 +7,5 @@ return [
     'db_user' => 'REPLACE_WITH_DATABASE_USER',
     'db_password' => 'REPLACE_WITH_STRONG_DATABASE_PASSWORD',
     // Exact browser origin. Example: https://dr-patel-clinic-management.vercel.app
-    'app_origin' => 'https://YOUR-VERCEL-DOMAIN.vercel.app',
+    'app_origin' => 'https://dr-patel-clinic-management.vercel.app',
 ];
