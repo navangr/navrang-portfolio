@@ -28,7 +28,8 @@ html[data-theme="dark"] .mark{color:#fff}
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:650}
 .theme-toggle .theme-icon{font-size:15px}
 @media(max-width:560px){.theme-toggle{padding:7px 9px}.theme-toggle .theme-label{display:none}}
-\n
+
+
 /* Authentication flow screens */
 .auth-shell{min-height:100vh;display:grid;grid-template-columns:minmax(320px,1fr) minmax(420px,1fr);background:var(--bg)}
 .auth-brand-panel{background:#263d30;color:#f3f6f1;padding:48px clamp(24px,6vw,88px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
@@ -38,7 +39,8 @@ html[data-theme="dark"] .mark{color:#fff}
 .auth-panel{display:grid;place-items:center;padding:35px 22px;background:var(--bg)}.auth-box{width:min(100%,420px)}.auth-box h2{font-size:26px;letter-spacing:-.5px;margin:0 0 6px}.auth-box .intro{color:var(--muted);margin:0 0 25px}.auth-box .field{margin-bottom:15px}.auth-box .field input{padding:12px}.auth-link{border:0;background:none;color:var(--green);font-weight:650;padding:0;cursor:pointer}.auth-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 20px}.auth-submit{width:100%;padding:12px}.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;margin:20px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.auth-screen{display:none}.auth-screen.active{display:block}.auth-footer{color:var(--muted);font-size:11px;text-align:center;margin-top:28px}.auth-error{display:none;padding:10px 12px;border-radius:8px;background:var(--red);color:#a14e43;font-size:12px;margin:0 0 14px}.otp-input{letter-spacing:9px;text-align:center;font-size:22px;font-weight:700}.password-wrap{position:relative}.password-wrap input{padding-right:65px!important}.password-wrap button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--green);font-size:11px;font-weight:650}.auth-back{margin-bottom:20px}.auth-success{padding:12px;background:var(--pale);border-radius:8px;color:var(--green);font-size:12px;margin-bottom:14px}
 @media(max-width:800px){.auth-shell{grid-template-columns:1fr}.auth-brand-panel{min-height:230px;padding:25px 24px}.auth-promo{margin-top:35px}.auth-promo h1{font-size:30px}.auth-feature{display:none}.auth-panel{padding:30px 20px}.auth-brand-panel:after{width:260px;height:260px;right:-120px;bottom:-170px}}
 html[data-theme="dark"] .auth-panel{background:var(--bg)}html[data-theme="dark"] .auth-box .field input{background:#18211b;color:var(--ink);border-color:var(--line)}
-\n
+
+
 /* Refined authentication visual system */
 .auth-v2{min-height:100vh;grid-template-columns:minmax(420px,1.02fr) minmax(460px,.98fr);background:var(--bg)}
 .auth-v2 .auth-visual{background:radial-gradient(ellipse at 15% 15%,#52745b 0%,transparent 43%),linear-gradient(145deg,#263d30 0%,#1d3025 65%,#192a20 100%);padding:34px clamp(28px,5vw,76px) 24px;min-height:100vh}
@@ -90,7 +92,8 @@ html[data-theme="dark"] .auth-box-v2 .auth-symbol,html[data-theme="dark"] .auth-
 @media(max-width:900px){.auth-v2{grid-template-columns:minmax(320px,.85fr) minmax(400px,1.15fr)}.auth-v2 .auth-visual{padding:28px 28px 20px}.auth-visual-content h1{font-size:39px}.auth-dashboard-preview{margin-top:25px}}
 @media(max-width:700px){.auth-v2{grid-template-columns:1fr}.auth-v2 .auth-visual{min-height:auto;padding:18px 20px 22px}.auth-brand-top{align-items:center}.auth-secure,.auth-brand-bottom,.auth-dashboard-preview,.auth-benefits,.auth-visual-content>p{display:none}.auth-visual-content{padding:22px 0 3px;margin:0}.auth-visual-content h1{font-size:25px;letter-spacing:-.7px;margin:8px 0 0}.auth-eyebrow{font-size:8px}.auth-panel-v2{min-height:calc(100vh - 135px);padding:15px 22px 18px}.auth-panel-top{justify-content:flex-end}.auth-mobile-brand{display:flex;margin-right:auto}.auth-box-v2{padding:30px 0;margin:auto}.auth-box-v2 h2{font-size:27px}.auth-panel-bottom{font-size:9px}}
 @media(max-width:380px){.auth-controls>span{display:none}.auth-panel-v2{padding-inline:17px}.auth-box-v2{padding-block:23px}}
-\n
+
+
 /* Minimal centered sign-in refresh */
 .auth-shell.auth-v2{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh;background:#f5f6f2}
 .auth-v2 .auth-visual{display:none}
@@ -172,18 +175,18 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
      <div class="auth-meta"><label class="checkrow"><input type="checkbox" id="rememberMe"> Keep me signed in</label><span class="auth-lock">🔒 Secure access</span></div>
      <button class="btn primary auth-submit" type="submit">Sign in <span>→</span></button>
     </form>
-    <div class="auth-help"><span class="auth-help-icon">?</span><span><b>Need an account?</b><small>Contact your clinic administrator to request access.</small></span></div>
+    <div class="auth-help"><span class="auth-help-icon">i</span><span><b>Demo access credentials</b><small>Email: doctor@drpatelclinic.com<br>Password: DrPatel@2026</small></span></div>
     <div class="auth-footer">By continuing, you agree to follow your clinic’s privacy and data-handling policies.</div>
    </div>
    <div class="auth-screen" id="authForgot">
     <button class="auth-link auth-back" type="button" onclick="showAuth('authLogin')">← Back to sign in</button><div class="auth-symbol">↗</div><div class="auth-step">ACCOUNT RECOVERY</div><h2>Forgot your password?</h2><p class="intro">Enter the email address linked to your clinic account. We’ll guide you through verification.</p>
     <div class="auth-error" id="forgotError" role="alert">Enter a valid email address.</div>
     <form id="forgotForm"><div class="field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" placeholder="you@yourclinic.com" required></div><button class="btn primary auth-submit">Continue <span>→</span></button></form>
-    <div class="auth-footer">Password recovery in this prototype is a UI demonstration only.</div>
+    <div class="auth-footer">Demo recovery: use the verification code shown on the next step. No email is sent.</div>
    </div>
    <div class="auth-screen" id="authOtp">
     <button class="auth-link auth-back" type="button" onclick="showAuth('authForgot')">← Change email</button><div class="auth-symbol">✉</div><div class="auth-step">EMAIL VERIFICATION</div><h2>Check your inbox</h2><p class="intro">Enter the 6-digit verification code for the email address below.</p>
-    <div class="auth-success" id="otpSent">Verification step ready for <b id="otpEmail"></b>.</div><div class="auth-error" id="otpError" role="alert">Enter a 6-digit code to continue.</div>
+    <div class="auth-success" id="otpSent">Demo verification code: <b>246810</b><br>Account: <b id="otpEmail"></b>. This code is for this browser demo only.</div><div class="auth-error" id="otpError" role="alert">Enter a 6-digit code to continue.</div>
     <form id="otpForm"><div class="field"><label for="otpCode">Verification code</label><input id="otpCode" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div><button class="btn primary auth-submit">Verify code <span>→</span></button></form>
     <div class="auth-footer">No code received? <button class="auth-link" type="button" onclick="showToast('Demo only: resend is not connected to an email service.')">Resend code</button></div>
    </div>
@@ -351,67 +354,62 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
 </div></div><div class="notice warn">Production requirements: role-based access, encrypted transport, secure authentication, audit history, scheduled backups, tested restoration and controlled export permissions. This prototype does not implement these controls.</div><div class="actions"><button type="reset" class="btn">Reset</button><button class="btn primary">Preview settings</button></div></form></section>
 <div class="footer">Dr. Patel Clinic Management · Forms prototype · No patient data stored or transmitted</div>
 </div></main></div><div class="toast" id="toast" role="status"></div>
-<script>\n
-/* Demo authentication navigation. Production authentication must be server-side. */
-let recoveryEmail = '';
-function showAuth(id){
- document.querySelectorAll('.auth-screen').forEach(s=>s.classList.toggle('active',s.id===id));
- ['loginError','forgotError','otpError','resetError'].forEach(x=>{const el=document.getElementById(x);if(el)el.style.display='none'});
+<sc<script>
+/* Browser-only demo authentication. Never use this in production. */
+const DEMO_EMAIL='doctor@drpatelclinic.com',DEMO_DEFAULT_PASSWORD='DrPatel@2026',DEMO_OTP='246810';
+const ACCOUNT_KEY='dr-patel-demo-account',SESSION_KEY='dr-patel-demo-session';
+let recoveryEmail='';
+function getDemoAccount(){
+ try{const saved=localStorage.getItem(ACCOUNT_KEY);if(saved)return JSON.parse(saved);const initial={email:DEMO_EMAIL,password:DEMO_DEFAULT_PASSWORD};localStorage.setItem(ACCOUNT_KEY,JSON.stringify(initial));return initial}
+ catch(error){return {email:DEMO_EMAIL,password:DEMO_DEFAULT_PASSWORD}}
 }
-function togglePassword(id,button){const input=document.getElementById(id);const reveal=input.type==='password';input.type=reveal?'text':'password';button.textContent=reveal?'Hide':'Show'}
-function enterClinic(){document.getElementById('authShell').style.display='none';document.getElementById('clinicApp').style.display='grid';}
-function exitClinic(){document.getElementById('clinicApp').style.display='none';document.getElementById('authShell').style.display='grid';showAuth('authLogin');try{sessionStorage.removeItem('dr-patel-demo-session')}catch(e){}}
-document.getElementById('loginForm').addEventListener('submit',e=>{
- e.preventDefault();const email=document.getElementById('loginEmail').value.trim();const password=document.getElementById('loginPassword').value;
- if(!email||password.length<6){document.getElementById('loginError').style.display='block';return}
- try{sessionStorage.setItem('dr-patel-demo-session','active')}catch(e){}
- enterClinic();showToast('Demo sign-in successful. No credentials were verified.');
+function saveDemoAccount(account){try{localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));return true}catch(error){return false}}
+function showAuth(id){document.querySelectorAll('.auth-screen').forEach(screen=>screen.classList.toggle('active',screen.id===id));['loginError','forgotError','otpError','resetError'].forEach(key=>{const el=document.getElementById(key);if(el)el.style.display='none'})}
+function showAuthError(id,message){const el=document.getElementById(id);if(el){el.textContent=message;el.style.display='block'}}
+function togglePassword(id,button){const input=document.getElementById(id),reveal=input.type==='password';input.type=reveal?'text':'password';button.textContent=reveal?'Hide':'Show'}
+function enterClinic(){document.getElementById('authShell').style.display='none';document.getElementById('clinicApp').style.display='grid';const account=getDemoAccount(),name=document.querySelector('.profile .who');if(name)name.textContent=account.email}
+function exitClinic(){document.getElementById('clinicApp').style.display='none';document.getElementById('authShell').style.display='grid';try{sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem(SESSION_KEY)}catch(error){}document.getElementById('loginPassword').value='';showAuth('authLogin')}
+document.getElementById('loginForm').addEventListener('submit',event=>{
+ event.preventDefault();const email=document.getElementById('loginEmail').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,account=getDemoAccount();
+ if(email!==account.email.toLowerCase()||password!==account.password){showAuthError('loginError','Email or password is incorrect. Use the demo credentials below, or reset the demo password.');return}
+ try{if(document.getElementById('rememberMe').checked){localStorage.setItem(SESSION_KEY,'active');sessionStorage.removeItem(SESSION_KEY)}else{sessionStorage.setItem(SESSION_KEY,'active');localStorage.removeItem(SESSION_KEY)}}catch(error){}
+ enterClinic();showToast('Demo sign-in successful. This is browser-only authentication.');
 });
-document.getElementById('forgotForm').addEventListener('submit',e=>{
- e.preventDefault();recoveryEmail=document.getElementById('forgotEmail').value.trim();
- if(!recoveryEmail){document.getElementById('forgotError').style.display='block';return}
- document.getElementById('otpEmail').textContent=recoveryEmail;showAuth('authOtp');
+document.getElementById('forgotForm').addEventListener('submit',event=>{
+ event.preventDefault();recoveryEmail=document.getElementById('forgotEmail').value.trim().toLowerCase();const account=getDemoAccount();
+ if(!recoveryEmail||recoveryEmail!==account.email.toLowerCase()){showAuthError('forgotError','No demo account matches that email address.');return}
+ document.getElementById('otpEmail').textContent=recoveryEmail;document.getElementById('otpCode').value='';showAuth('authOtp');
 });
-document.getElementById('otpForm').addEventListener('submit',e=>{
- e.preventDefault();const code=document.getElementById('otpCode').value;
- if(!/^[0-9]{6}$/.test(code)){document.getElementById('otpError').style.display='block';return}
- showAuth('authReset');
+document.getElementById('otpForm').addEventListener('submit',event=>{event.preventDefault();if(document.getElementById('otpCode').value.trim()!==DEMO_OTP){showAuthError('otpError','That code is incorrect. Enter the demo code 246810.');return}showAuth('authReset')});
+document.getElementById('resetForm').addEventListener('submit',event=>{
+ event.preventDefault();const password=document.getElementById('newPassword').value,confirmation=document.getElementById('confirmPassword').value;
+ if(password.length<8||password!==confirmation){showAuthError('resetError','Passwords must match and contain at least 8 characters.');return}
+ const account=getDemoAccount();account.password=password;
+ if(!saveDemoAccount(account)){showAuthError('resetError','This browser could not save the demo password. Check browser storage settings.');return}
+ document.getElementById('loginEmail').value=account.email;document.getElementById('loginPassword').value='';document.getElementById('newPassword').value='';document.getElementById('confirmPassword').value='';showAuth('authComplete');
 });
-document.getElementById('resetForm').addEventListener('submit',e=>{
- e.preventDefault();const a=document.getElementById('newPassword').value,b=document.getElementById('confirmPassword').value;
- if(a.length<8||a!==b){document.getElementById('resetError').style.display='block';return}
- showAuth('authComplete');
-});
-(function initDemoSession(){
- let active=false;try{active=sessionStorage.getItem('dr-patel-demo-session')==='active'}catch(e){}
- if(active)enterClinic();
-})();
-\n
-function applyTheme(mode){
-  const dark = mode === 'dark';
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.querySelectorAll('#themeToggle,#authThemeToggle').forEach(button=>{button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')});
-  document.querySelectorAll('#themeIcon,#authThemeIcon').forEach(icon=>icon.textContent=dark?'☀':'☾');
-  document.querySelectorAll('#themeLabel,#authThemeLabel').forEach(label=>label.textContent=dark?'Light mode':'Dark mode');
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content',dark?'#151b17':'#f4f6f2');
-}
-function toggleTheme(){
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  try{localStorage.setItem('dr-patel-theme',next)}catch(e){}
-  applyTheme(next);
-}
-(function initTheme(){
-  let saved = 'light';
-  try{saved = localStorage.getItem('dr-patel-theme') || 'light'}catch(e){}
-  applyTheme(saved === 'dark' ? 'dark' : 'light');
-})();
+(function initDemoSession(){let active=false;try{active=sessionStorage.getItem(SESSION_KEY)==='active'||localStorage.getItem(SESSION_KEY)==='active'}catch(error){}if(active)enterClinic()})();
 
-const labels={dashboard:"Dashboard","patient-form":"Patient registration","visit-form":"Daily visit entry","treatment-form":"Treatment catalogue","prescription-form":"Digital prescription","payment-form":"Payment entry","followup-form":"Follow-up scheduling","branch-form":"Branch setup","import-form":"Excel import",reports:"Reports","settings-form":"Clinic settings"};
-function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.view===id));document.getElementById('breadcrumb').textContent=labels[id]||'Dashboard';location.hash=id;window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.view)}));
+function applyTheme(mode){
+ const dark=mode==='dark';document.documentElement.dataset.theme=dark?'dark':'light';
+ document.querySelectorAll('#themeToggle,#authThemeToggle').forEach(button=>{button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')});
+ document.querySelectorAll('#themeIcon,#authThemeIcon').forEach(icon=>icon.textContent=dark?'☀':'☾');
+ document.querySelectorAll('#themeLabel,#authThemeLabel').forEach(label=>label.textContent=dark?'Light mode':'Dark mode');
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#151b17':'#f4f6f2');
+}
+function toggleTheme(){const next=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('dr-patel-theme',next)}catch(error){}applyTheme(next)}
+(function initTheme(){let saved='light';try{saved=localStorage.getItem('dr-patel-theme')||'light'}catch(error){}applyTheme(saved==='dark'?'dark':'light')})();
+
+const labels={dashboard:'Dashboard','patient-form':'Patient registration','visit-form':'Daily visit entry','treatment-form':'Treatment catalogue','prescription-form':'Digital prescription','payment-form':'Payment entry','followup-form':'Follow-up scheduling','branch-form':'Branch setup','import-form':'Excel import',reports:'Reports','settings-form':'Clinic settings'};
+function go(id){document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id===id));document.querySelectorAll('.nav a').forEach(link=>link.classList.toggle('active',link.dataset.view===id));const breadcrumb=document.getElementById('breadcrumb');if(breadcrumb)breadcrumb.textContent=labels[id]||'Dashboard';location.hash=id;window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();go(link.dataset.view)}));
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(labels[id])go(id)});
-document.querySelectorAll('.demo-form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries());const summary=Object.entries(data).filter(([k,v])=>v && !(v instanceof File)).slice(0,6).map(([k,v])=>k.replaceAll('_',' ')+': '+v).join('\n');showToast(form.dataset.name+' preview prepared. No data was saved.');alert(form.dataset.name+' — preview only\n\n'+(summary||'Form fields are ready.')+'\n\nConnect a secure backend to validate and persist records.')}));
-function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
-function filterPatients(){const q=document.getElementById('patientSearch').value.toLowerCase();document.querySelectorAll('#patientRows tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
-</script></body></html>
+document.querySelectorAll('.demo-form').forEach(form=>form.addEventListener('submit',event=>{
+ event.preventDefault();const data=Object.fromEntries(new FormData(form).entries());
+ const summary=Object.entries(data).filter(([key,value])=>value&&!(value instanceof File)).slice(0,6).map(([key,value])=>key.replaceAll('_',' ')+': '+value).join(String.fromCharCode(10));
+ showToast(form.dataset.name+' preview prepared. No data was saved.');
+ alert(form.dataset.name+' — preview only'+String.fromCharCode(10,10)+(summary||'Form fields are ready.')+String.fromCharCode(10,10)+'Connect a secure backend to validate and persist records.');
+}));
+function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.style.display='block';setTimeout(()=>toast.style.display='none',3200)}
+function filterPatients(){const input=document.getElementById('patientSearch');if(!input)return;const query=input.value.toLowerCase();document.querySelectorAll('#patientRows tr').forEach(row=>row.style.display=row.innerText.toLowerCase().includes(query)?'':'none')}
+</script>
