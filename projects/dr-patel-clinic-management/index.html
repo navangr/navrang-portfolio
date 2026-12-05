@@ -8,7 +8,27 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}.side{background:#fff;border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:10px;align-items:center;padding:0 9px 24px}.mark{width:37px;height:37px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px}.brand b{display:block}.brand small,.muted{color:var(--muted);font-size:12px}.navlabel{font-size:10px;letter-spacing:1.2px;color:#9aa39b;padding:13px 11px 6px}.nav a{display:flex;gap:11px;padding:10px 11px;margin:2px 0;color:#59645c;text-decoration:none;border-radius:8px}.nav a.active,.nav a:hover{background:var(--pale);color:var(--green);font-weight:650}.ico{width:18px;text-align:center}.sidefoot{position:absolute;bottom:18px;padding:0 10px;color:#89938b;font-size:11px}.main{min-width:0}.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.profile{display:flex;gap:10px;align-items:center}.avatar{width:33px;height:33px;border-radius:50%;background:#e7eee8;color:var(--green);display:grid;place-items:center;font-weight:700}.content{max-width:1440px;margin:auto;padding:26px 30px 48px}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}.heading h1{font-size:25px;letter-spacing:-.5px;margin:0 0 4px}.sub{color:var(--muted)}.btn{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:#fff;color:var(--ink)}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.ghost{background:transparent}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:17px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:var(--shadow);min-width:0}.statlabel{color:var(--muted);font-size:12px}.statvalue{font-size:25px;font-weight:720;margin:8px 0 1px}.statnote{font-size:11px;color:var(--green)}.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:14px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.sectionhead h2{font-size:16px;margin:0}.filters{display:flex;gap:8px;margin-bottom:12px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:12px;font-weight:650;color:#4e5b52}.field small,.hint{color:var(--muted);font-size:11px}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;border:1px solid #dce3dc;border-radius:8px;background:#fff;padding:10px 11px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #456b5514}.field textarea{min-height:84px;resize:vertical}.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.span2{grid-column:span 2}.span3{grid-column:span 3}.formcard{max-width:980px}.formsection{padding:15px 0;border-top:1px solid var(--line)}.formsection:first-of-type{border-top:0;padding-top:0}.formsection h3{font-size:13px;margin:0 0 12px}.actions{display:flex;justify-content:flex-end;gap:8px;padding-top:16px;border-top:1px solid var(--line);margin-top:14px}.required{color:#b45d4f}.pill{font-size:11px;padding:4px 8px;border-radius:30px;background:var(--pale);color:var(--green)}.pill.pending{background:var(--amber);color:#8a6b25}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#879188;font-size:11px;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #eff2ee}tr:last-child td{border:0}.patient{font-weight:650}.notice{padding:12px 14px;background:#eff3ef;border-radius:9px;color:#637066;font-size:12px;margin-top:16px}.notice.warn{background:#fbf4e6;color:#806b3e}.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick button{text-align:left;padding:12px;border:1px solid var(--line);background:white;border-radius:8px}.quick span{display:block;font-size:18px;margin-bottom:4px}.view{display:none}.view.active{display:block}.crumb{font-size:12px;color:var(--muted)}.toast{position:fixed;right:20px;bottom:20px;background:#253b2d;color:white;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:5}.toolbar{display:flex;flex-wrap:wrap;gap:8px}.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.checkrow{display:flex;align-items:center;gap:8px;font-size:12px}.checkrow input{width:auto}.money{font-weight:700}.empty{padding:28px;text-align:center;color:var(--muted)}.footer{margin-top:22px;color:#98a198;font-size:11px;text-align:center}
 @media(max-width:900px){.app{grid-template-columns:68px 1fr}.side{padding:16px 7px}.brand{padding:0 6px 20px}.brandtext,.navlabel,.nav .txt,.sidefoot{display:none}.nav a{justify-content:center;padding:11px 4px}.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.top{padding:0 18px}.content{padding:22px 18px}}
 @media(max-width:560px){.app{grid-template-columns:1fr}.side{position:sticky;height:auto;z-index:3;padding:6px;border:0;border-bottom:1px solid var(--line)}.brand{display:none}.nav{display:flex;overflow:auto}.nav a{flex:1;min-width:42px;margin:0}.top{height:55px;padding:0 13px}.content{padding:18px 12px}.heading h1{font-size:21px}.stats{gap:8px}.card{padding:13px}.grid2,.grid3{grid-template-columns:1fr}.span2,.span3{grid-column:auto}.actions .btn{flex:1}.profile .who{display:none}.formcard{padding:14px}}
-</style></head>
+
+/* Theme mode tokens and component surfaces */
+:root{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark;--bg:#151b17;--surface:#202923;--ink:#edf2ed;--muted:#a3afa5;--line:#354239;--green:#91b99b;--pale:#293b30;--amber:#493d25;--red:#482d2a;--shadow:0 8px 26px #00000025}
+html[data-theme="dark"] .side,html[data-theme="dark"] .top,html[data-theme="dark"] .card{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .nav a{color:#c0cbc2}
+html[data-theme="dark"] .nav a.active,html[data-theme="dark"] .nav a:hover{background:var(--pale);color:var(--green)}
+html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea,html[data-theme="dark"] .filters input,html[data-theme="dark"] .filters select,html[data-theme="dark"] .btn,html[data-theme="dark"] .quick button{background:#18211b;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .btn.primary{background:#527b5e;color:#fff;border-color:#527b5e}
+html[data-theme="dark"] th{color:#a7b3a9;border-color:var(--line)}
+html[data-theme="dark"] td{border-color:#303c33}
+html[data-theme="dark"] .notice{background:#29372d;color:#c2d0c4}
+html[data-theme="dark"] .notice.warn{background:#403722;color:#e3d3a9}
+html[data-theme="dark"] .pill{background:#294333;color:#b7d7bf}
+html[data-theme="dark"] .pill.pending{background:#493d25;color:#e7d19a}
+html[data-theme="dark"] .avatar{background:#314638;color:#c2e0c9}
+html[data-theme="dark"] .mark{color:#fff}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:650}
+.theme-toggle .theme-icon{font-size:15px}
+@media(max-width:560px){.theme-toggle{padding:7px 9px}.theme-toggle .theme-label{display:none}}
+\n</style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><div class="mark">✚</div><div class="brandtext"><b>Dr. Patel Clinic</b><small>Patient management</small></div></div><nav class="nav">
 <div class="navlabel">WORKSPACE</div>
@@ -25,7 +45,7 @@
 <a href="#reports" data-view="reports"><span class="ico">▥</span><span class="txt">Reports</span></a>
 <a href="#settings-form" data-view="settings-form"><span class="ico">⚙</span><span class="txt">Settings</span></a>
 </nav><div class="sidefoot">Prototype · Synthetic data only</div></aside>
-<main class="main"><header class="top"><div class="crumb">Clinic workspace / <b id="breadcrumb">Dashboard</b></div><div class="profile"><span class="muted">English / ગુજરાતી</span><div class="avatar">DP</div><div class="who"><b>Dr. Patel</b><div class="muted">Doctor workspace</div></div></div></header>
+<main class="main"><header class="top"><div class="crumb">Clinic workspace / <b id="breadcrumb">Dashboard</b></div><div class="inline"><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false" onclick="toggleTheme()"><span class="theme-icon" id="themeIcon">☾</span><span class="theme-label" id="themeLabel">Dark mode</span></button><div class="profile"><span class="muted">English / ગુજરાતી</span><div class="avatar">DP</div><div class="who"><b>Dr. Patel</b><div class="muted">Doctor workspace</div></div></div></div></header>
 <div class="content">
 <section class="view active" id="dashboard"><div class="heading"><div><h1>Clinic overview</h1><div class="sub">Daily operations · 5 December 2026 · All branches</div></div><button class="btn primary" onclick="go('patient-form')">＋ Register patient</button></div>
 <div class="stats"><div class="card"><div class="statlabel">Patients today</div><div class="statvalue">48</div><div class="statnote">Across sample branches</div></div><div class="card"><div class="statlabel">New registrations</div><div class="statvalue">12</div><div class="statnote">Today’s sample activity</div></div><div class="card"><div class="statlabel">Collected today</div><div class="statvalue">₹18,450</div><div class="statnote">Recorded payments</div></div><div class="card"><div class="statlabel">Outstanding balance</div><div class="statvalue">₹6,200</div><div class="statnote" style="color:#987a38">Pending collection</div></div></div>
@@ -162,7 +182,30 @@
 </div></div><div class="notice warn">Production requirements: role-based access, encrypted transport, secure authentication, audit history, scheduled backups, tested restoration and controlled export permissions. This prototype does not implement these controls.</div><div class="actions"><button type="reset" class="btn">Reset</button><button class="btn primary">Preview settings</button></div></form></section>
 <div class="footer">Dr. Patel Clinic Management · Forms prototype · No patient data stored or transmitted</div>
 </div></main></div><div class="toast" id="toast" role="status"></div>
-<script>
+<script>\n
+function applyTheme(mode){
+  const dark = mode === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const button = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if(button){button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
+  if(icon) icon.textContent = dark ? '☀' : '☾';
+  if(label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content',dark?'#151b17':'#f4f6f2');
+}
+function toggleTheme(){
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try{localStorage.setItem('dr-patel-theme',next)}catch(e){}
+  applyTheme(next);
+}
+(function initTheme(){
+  let saved = 'light';
+  try{saved = localStorage.getItem('dr-patel-theme') || 'light'}catch(e){}
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+})();
+
 const labels={dashboard:"Dashboard","patient-form":"Patient registration","visit-form":"Daily visit entry","treatment-form":"Treatment catalogue","prescription-form":"Digital prescription","payment-form":"Payment entry","followup-form":"Follow-up scheduling","branch-form":"Branch setup","import-form":"Excel import",reports:"Reports","settings-form":"Clinic settings"};
 function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.view===id));document.getElementById('breadcrumb').textContent=labels[id]||'Dashboard';location.hash=id;window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.view)}));
