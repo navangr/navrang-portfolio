@@ -203,6 +203,28 @@ if (count($parts)===2 && $parts[0]==='patients' && ctype_digit($parts[1]) && $me
     $row=$stmt->fetch();if(!$row)respond(404,['error'=>'Patient not found.']);respond(200,['data'=>$row]);
 }
 
+if (count($parts)===3 && $parts[0]==='patients' && ctype_digit($parts[1]) && $parts[2]==='history' && $method==='GET') {
+    $patient=(int)$parts[1];
+    $stmt=$pdo->prepare('SELECT id,patient_number,full_name,mobile,age,gender,address,city FROM patients WHERE id=? AND clinic_id=?');
+    $stmt->execute([$patient,$clinicId]);$record=$stmt->fetch();if(!$record)respond(404,['error'=>'Patient not found.']);
+    $stmt=$pdo->prepare('SELECT v.id,v.visit_number,v.visit_date,v.visit_type,v.complaint,v.clinical_notes,v.treatment_name,v.charged_amount,b.name AS branch FROM visits v JOIN branches b ON b.id=v.branch_id WHERE v.patient_id=? AND v.clinic_id=? ORDER BY v.visit_date DESC,v.id DESC');
+    $stmt->execute([$patient,$clinicId]);$visits=$stmt->fetchAll();
+    $stmt=$pdo->prepare('SELECT id,visit_id,prescription_date,doctor_name,assessment,advice,medicine,strength,dosage,route,frequency,duration,instructions,review_date,status FROM prescriptions WHERE patient_id=? AND clinic_id=? ORDER BY prescription_date DESC,id DESC');
+    $stmt->execute([$patient,$clinicId]);$prescriptions=$stmt->fetchAll();
+    $stmt=$pdo->prepare('SELECT id,receipt_number,transaction_date,transaction_type,amount,payment_method,payment_status,reference_number FROM payments WHERE patient_id=? AND clinic_id=? ORDER BY transaction_date DESC,id DESC');
+    $stmt->execute([$patient,$clinicId]);$payments=$stmt->fetchAll();
+    $stmt=$pdo->prepare('SELECT id,followup_date,followup_time,followup_type,status,reminder_preference,notes FROM followups WHERE patient_id=? AND clinic_id=? ORDER BY followup_date DESC,id DESC');
+    $stmt->execute([$patient,$clinicId]);$followups=$stmt->fetchAll();
+    respond(200,['patient'=>$record,'visits'=>$visits,'prescriptions'=>$prescriptions,'payments'=>$payments,'followups'=>$followups]);
+}
+if (count($parts)===2 && $parts[0]==='patients' && ctype_digit($parts[1]) && $method==='PUT') {
+    $id=(int)$parts[1];$d=body();
+    $check=$pdo->prepare('SELECT id FROM patients WHERE id=? AND clinic_id=?');$check->execute([$id,$clinicId]);if(!$check->fetchColumn())respond(404,['error'=>'Patient not found.']);
+    $stmt=$pdo->prepare('UPDATE patients SET full_name=?,preferred_name=?,dob=?,age=?,gender=?,preferred_language=?,mobile=?,alternate_mobile=?,address=?,city=?,pincode=?,referrer=?,notes=? WHERE id=? AND clinic_id=?');
+    $stmt->execute([requiredString($d,'full_name'),optionalString($d,'preferred_name'),(($d['dob']??'')!==''?$d['dob']:null),($d['age']??'')!==''?(int)$d['age']:null,optionalString($d,'gender',32),optionalString($d,'language',16),requiredString($d,'mobile',32),optionalString($d,'alternate_mobile',32),optionalString($d,'address'),optionalString($d,'city',100),optionalString($d,'pincode',12),optionalString($d,'referrer'),optionalString($d,'notes'),$id,$clinicId]);
+    audit($pdo,$user,'update','patient',$id);respond(200,['message'=>'Patient updated.']);
+}
+
 if ($path === '/treatments' && $method === 'GET') {
     $stmt=$pdo->prepare('SELECT id,code,treatment_name,category,description,duration_minutes,current_price,tax_percent,is_active FROM treatments WHERE clinic_id=? ORDER BY treatment_name');
     $stmt->execute([$clinicId]);respond(200,['data'=>$stmt->fetchAll()]);
