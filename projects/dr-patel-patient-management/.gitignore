@@ -1,0 +1,29 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+/config/secrets.php
+
+# Patient/clinic uploads and generated files
+/storage/*
+!/storage/.gitkeep
+/uploads/*
+!/uploads/.gitkeep
+/imports/*
+!/imports/.gitkeep
+*.sql
+*.sqlite
+*.db
+*.xlsx
+*.xls
+*.csv
+!sample-data/*.csv
+
+# Runtime and dependencies
+/vendor/
+/node_modules/
+/cache/
+/logs/
+*.log
+.DS_Store
+Thumbs.db
