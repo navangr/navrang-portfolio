@@ -28,8 +28,62 @@ html[data-theme="dark"] .mark{color:#fff}
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:650}
 .theme-toggle .theme-icon{font-size:15px}
 @media(max-width:560px){.theme-toggle{padding:7px 9px}.theme-toggle .theme-label{display:none}}
+\n
+/* Authentication flow screens */
+.auth-shell{min-height:100vh;display:grid;grid-template-columns:minmax(320px,1fr) minmax(420px,1fr);background:var(--bg)}
+.auth-brand-panel{background:#263d30;color:#f3f6f1;padding:48px clamp(24px,6vw,88px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.auth-brand-panel:after{content:"";position:absolute;width:460px;height:460px;border:1px solid #ffffff18;border-radius:50%;right:-170px;bottom:-170px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}
+.auth-logo{display:flex;align-items:center;gap:12px;font-weight:750;font-size:16px}.auth-logo .mark{background:#f4f6f2;color:#345640}
+.auth-promo{max-width:520px;position:relative;z-index:1}.auth-promo h1{font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-1.6px;margin:0 0 18px}.auth-promo p{color:#c5d2c7;font-size:15px;max-width:430px}.auth-feature{display:flex;gap:12px;align-items:center;margin-top:28px;color:#d7e2d8;font-size:13px}.auth-feature span{width:30px;height:30px;border:1px solid #ffffff40;border-radius:9px;display:grid;place-items:center}
+.auth-panel{display:grid;place-items:center;padding:35px 22px;background:var(--bg)}.auth-box{width:min(100%,420px)}.auth-box h2{font-size:26px;letter-spacing:-.5px;margin:0 0 6px}.auth-box .intro{color:var(--muted);margin:0 0 25px}.auth-box .field{margin-bottom:15px}.auth-box .field input{padding:12px}.auth-link{border:0;background:none;color:var(--green);font-weight:650;padding:0;cursor:pointer}.auth-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 20px}.auth-submit{width:100%;padding:12px}.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;margin:20px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.auth-screen{display:none}.auth-screen.active{display:block}.auth-footer{color:var(--muted);font-size:11px;text-align:center;margin-top:28px}.auth-error{display:none;padding:10px 12px;border-radius:8px;background:var(--red);color:#a14e43;font-size:12px;margin:0 0 14px}.otp-input{letter-spacing:9px;text-align:center;font-size:22px;font-weight:700}.password-wrap{position:relative}.password-wrap input{padding-right:65px!important}.password-wrap button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--green);font-size:11px;font-weight:650}.auth-back{margin-bottom:20px}.auth-success{padding:12px;background:var(--pale);border-radius:8px;color:var(--green);font-size:12px;margin-bottom:14px}
+@media(max-width:800px){.auth-shell{grid-template-columns:1fr}.auth-brand-panel{min-height:230px;padding:25px 24px}.auth-promo{margin-top:35px}.auth-promo h1{font-size:30px}.auth-feature{display:none}.auth-panel{padding:30px 20px}.auth-brand-panel:after{width:260px;height:260px;right:-120px;bottom:-170px}}
+html[data-theme="dark"] .auth-panel{background:var(--bg)}html[data-theme="dark"] .auth-box .field input{background:#18211b;color:var(--ink);border-color:var(--line)}
 \n</style></head>
-<body><div class="app">
+<body>
+<div id="authShell" class="auth-shell">
+ <section class="auth-brand-panel">
+  <div class="auth-logo"><div class="mark">✚</div><div>Dr. Patel Clinic<small style="display:block;font-size:11px;font-weight:400;color:#c5d2c7">Patient management workspace</small></div></div>
+  <div class="auth-promo"><div class="pill" style="background:#ffffff1a;color:#e0ebe2;border:1px solid #ffffff20">CLINIC WORKSPACE</div><h1>Better organised care starts here.</h1><p>One secure workspace for patient records, consultations, prescriptions and clinic operations across branches.</p><div class="auth-feature"><span>✓</span> Unified patient history across clinic locations</div><div class="auth-feature"><span>✓</span> Simple daily visits and payment tracking</div><div class="auth-feature"><span>✓</span> English and Gujarati-ready experience</div></div>
+  <div style="font-size:11px;color:#b8c8bb">© 2026 Dr. Patel Clinic · Healthcare management</div>
+ </section>
+ <section class="auth-panel"><div class="auth-box">
+  <div class="auth-screen active" id="authLogin">
+   <h2>Welcome back</h2><p class="intro">Sign in to continue to your clinic workspace.</p>
+   <div class="auth-error" id="loginError" role="alert">Enter a valid email and password to preview the sign-in flow.</div>
+   <form id="loginForm">
+    <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="doctor@clinic.com" required></div>
+    <div class="field"><label for="loginPassword">Password</label><div class="password-wrap"><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6"><button type="button" onclick="togglePassword('loginPassword',this)">Show</button></div></div>
+    <div class="auth-meta"><label class="checkrow"><input type="checkbox" id="rememberMe"> Remember me</label><button class="auth-link" type="button" onclick="showAuth('authForgot')">Forgot password?</button></div>
+    <button class="btn primary auth-submit" type="submit">Sign in →</button>
+   </form>
+   <div class="auth-divider">SECURE CLINIC ACCESS</div><div class="muted" style="text-align:center">Need access? Contact your clinic administrator.</div>
+  </div>
+  <div class="auth-screen" id="authForgot">
+   <button class="auth-link auth-back" type="button" onclick="showAuth('authLogin')">← Back to sign in</button><h2>Reset your password</h2><p class="intro">Enter the email address associated with your clinic account. We’ll show the next verification step in this prototype.</p>
+   <div class="auth-error" id="forgotError" role="alert">Enter a valid email address.</div>
+   <form id="forgotForm"><div class="field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" placeholder="doctor@clinic.com" required></div><button class="btn primary auth-submit">Continue</button></form>
+   <div class="auth-footer">For a live system, password recovery must use a time-limited, single-use server token.</div>
+  </div>
+  <div class="auth-screen" id="authOtp">
+   <button class="auth-link auth-back" type="button" onclick="showAuth('authForgot')">← Change email</button><h2>Verify your email</h2><p class="intro">Enter the 6-digit verification code. This is a visual demo; no email or OTP is sent.</p>
+   <div class="auth-success" id="otpSent">Verification step ready for <b id="otpEmail"></b>.</div>
+   <div class="auth-error" id="otpError" role="alert">Enter a 6-digit code to continue.</div>
+   <form id="otpForm"><div class="field"><label for="otpCode">Verification code</label><input id="otpCode" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div><button class="btn primary auth-submit">Verify code</button></form>
+   <div class="auth-footer">Didn't receive a code? <button class="auth-link" type="button" onclick="showToast('Demo only: resend is not connected to an email service.')">Resend code</button></div>
+  </div>
+  <div class="auth-screen" id="authReset">
+   <button class="auth-link auth-back" type="button" onclick="showAuth('authOtp')">← Back</button><h2>Create a new password</h2><p class="intro">Choose a strong password for your clinic account.</p>
+   <div class="auth-error" id="resetError" role="alert">Passwords must match and contain at least 8 characters.</div>
+   <form id="resetForm"><div class="field"><label for="newPassword">New password</label><div class="password-wrap"><input id="newPassword" type="password" minlength="8" required placeholder="At least 8 characters"><button type="button" onclick="togglePassword('newPassword',this)">Show</button></div></div><div class="field"><label for="confirmPassword">Confirm new password</label><div class="password-wrap"><input id="confirmPassword" type="password" minlength="8" required placeholder="Re-enter new password"><button type="button" onclick="togglePassword('confirmPassword',this)">Show</button></div></div><button class="btn primary auth-submit">Update password</button></form>
+   <div class="auth-footer">Password update is a UI demonstration only; no credentials are stored.</div>
+  </div>
+  <div class="auth-screen" id="authComplete">
+   <div class="auth-success" style="font-size:14px">✓ Password reset flow completed in prototype</div><h2>You’re all set</h2><p class="intro">Return to sign in. A production system must confirm the password change on the server.</p><button class="btn primary auth-submit" onclick="showAuth('authLogin')">Back to sign in</button>
+  </div>
+  <div class="auth-footer">Protected access · Do not share your login credentials</div>
+ </div></section>
+</div>
+\n<div class="app" id="clinicApp" style="display:none">
 <aside class="side"><div class="brand"><div class="mark">✚</div><div class="brandtext"><b>Dr. Patel Clinic</b><small>Patient management</small></div></div><nav class="nav">
 <div class="navlabel">WORKSPACE</div>
 <a href="#dashboard" data-view="dashboard" class="active"><span class="ico">▦</span><span class="txt">Dashboard</span></a>
@@ -45,7 +99,7 @@ html[data-theme="dark"] .mark{color:#fff}
 <a href="#reports" data-view="reports"><span class="ico">▥</span><span class="txt">Reports</span></a>
 <a href="#settings-form" data-view="settings-form"><span class="ico">⚙</span><span class="txt">Settings</span></a>
 </nav><div class="sidefoot">Prototype · Synthetic data only</div></aside>
-<main class="main"><header class="top"><div class="crumb">Clinic workspace / <b id="breadcrumb">Dashboard</b></div><div class="inline"><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false" onclick="toggleTheme()"><span class="theme-icon" id="themeIcon">☾</span><span class="theme-label" id="themeLabel">Dark mode</span></button><div class="profile"><span class="muted">English / ગુજરાતી</span><div class="avatar">DP</div><div class="who"><b>Dr. Patel</b><div class="muted">Doctor workspace</div></div></div></div></header>
+<main class="main"><header class="top"><div class="crumb">Clinic workspace / <b id="breadcrumb">Dashboard</b></div><div class="inline"><button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false" onclick="toggleTheme()"><span class="theme-icon" id="themeIcon">☾</span><span class="theme-label" id="themeLabel">Dark mode</span></button><div class="profile"><span class="muted">English / ગુજરાતી</span><div class="avatar">DP</div><div class="who"><b>Dr. Patel</b><div class="muted">Doctor workspace</div></div><button type="button" class="auth-link" onclick="exitClinic()" style="font-size:11px">Sign out</button></div></div></header>
 <div class="content">
 <section class="view active" id="dashboard"><div class="heading"><div><h1>Clinic overview</h1><div class="sub">Daily operations · 5 December 2026 · All branches</div></div><button class="btn primary" onclick="go('patient-form')">＋ Register patient</button></div>
 <div class="stats"><div class="card"><div class="statlabel">Patients today</div><div class="statvalue">48</div><div class="statnote">Across sample branches</div></div><div class="card"><div class="statlabel">New registrations</div><div class="statvalue">12</div><div class="statnote">Today’s sample activity</div></div><div class="card"><div class="statlabel">Collected today</div><div class="statvalue">₹18,450</div><div class="statnote">Recorded payments</div></div><div class="card"><div class="statlabel">Outstanding balance</div><div class="statvalue">₹6,200</div><div class="statnote" style="color:#987a38">Pending collection</div></div></div>
@@ -183,6 +237,41 @@ html[data-theme="dark"] .mark{color:#fff}
 <div class="footer">Dr. Patel Clinic Management · Forms prototype · No patient data stored or transmitted</div>
 </div></main></div><div class="toast" id="toast" role="status"></div>
 <script>\n
+/* Demo authentication navigation. Production authentication must be server-side. */
+let recoveryEmail = '';
+function showAuth(id){
+ document.querySelectorAll('.auth-screen').forEach(s=>s.classList.toggle('active',s.id===id));
+ ['loginError','forgotError','otpError','resetError'].forEach(x=>{const el=document.getElementById(x);if(el)el.style.display='none'});
+}
+function togglePassword(id,button){const input=document.getElementById(id);const reveal=input.type==='password';input.type=reveal?'text':'password';button.textContent=reveal?'Hide':'Show'}
+function enterClinic(){document.getElementById('authShell').style.display='none';document.getElementById('clinicApp').style.display='grid';}
+function exitClinic(){document.getElementById('clinicApp').style.display='none';document.getElementById('authShell').style.display='grid';showAuth('authLogin');try{sessionStorage.removeItem('dr-patel-demo-session')}catch(e){}}
+document.getElementById('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();const email=document.getElementById('loginEmail').value.trim();const password=document.getElementById('loginPassword').value;
+ if(!email||password.length<6){document.getElementById('loginError').style.display='block';return}
+ try{sessionStorage.setItem('dr-patel-demo-session','active')}catch(e){}
+ enterClinic();showToast('Demo sign-in successful. No credentials were verified.');
+});
+document.getElementById('forgotForm').addEventListener('submit',e=>{
+ e.preventDefault();recoveryEmail=document.getElementById('forgotEmail').value.trim();
+ if(!recoveryEmail){document.getElementById('forgotError').style.display='block';return}
+ document.getElementById('otpEmail').textContent=recoveryEmail;showAuth('authOtp');
+});
+document.getElementById('otpForm').addEventListener('submit',e=>{
+ e.preventDefault();const code=document.getElementById('otpCode').value;
+ if(!/^[0-9]{6}$/.test(code)){document.getElementById('otpError').style.display='block';return}
+ showAuth('authReset');
+});
+document.getElementById('resetForm').addEventListener('submit',e=>{
+ e.preventDefault();const a=document.getElementById('newPassword').value,b=document.getElementById('confirmPassword').value;
+ if(a.length<8||a!==b){document.getElementById('resetError').style.display='block';return}
+ showAuth('authComplete');
+});
+(function initDemoSession(){
+ let active=false;try{active=sessionStorage.getItem('dr-patel-demo-session')==='active'}catch(e){}
+ if(active)enterClinic();
+})();
+\n
 function applyTheme(mode){
   const dark = mode === 'dark';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
