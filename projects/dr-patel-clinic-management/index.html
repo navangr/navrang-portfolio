@@ -179,13 +179,13 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
     <div class="auth-footer">By continuing, you agree to follow your clinic’s privacy and data-handling policies.</div>
    </div>
    <div class="auth-screen" id="authForgot">
-    <button class="auth-link auth-back" type="button" onclick="showAuth('authLogin')">← Back to sign in</button><div class="auth-symbol">↗</div><div class="auth-step">ACCOUNT RECOVERY</div><h2>Forgot your password?</h2><p class="intro">Enter the email address linked to your clinic account. We’ll guide you through verification.</p>
+    <button class="auth-link auth-back" type="button" onclick="showAuth('authLogin')">← Back to sign in</button><div class="auth-symbol">↗</div><div class="auth-step">ACCOUNT RECOVERY</div><h2>Forgot your password?</h2><p class="intro">Password resets are currently handled by the clinic administrator. Enter your account email to request a reset.</p>
     <div class="auth-error" id="forgotError" role="alert">Enter a valid email address.</div>
     <form id="forgotForm"><div class="field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" placeholder="you@yourclinic.com" required></div><button class="btn primary auth-submit">Continue <span>→</span></button></form>
     <div class="auth-footer">Self-service recovery is disabled until a verified email service is configured.</div>
    </div>
    <div class="auth-screen" id="authOtp">
-    <button class="auth-link auth-back" type="button" onclick="showAuth('authForgot')">← Change email</button><div class="auth-symbol">✉</div><div class="auth-step">EMAIL VERIFICATION</div><h2>Check your inbox</h2><p class="intro">Enter the 6-digit verification code for the email address below.</p>
+    <button class="auth-link auth-back" type="button" onclick="showAuth('authForgot')">← Change email</button><div class="auth-symbol">✉</div><div class="auth-step">EMAIL VERIFICATION</div><h2>Email verification unavailable</h2><p class="intro">This server does not have an email delivery service configured. Contact the clinic administrator to reset your password.</p>
     <div class="auth-success" id="otpSent">Email verification is not configured on this deployment. Contact the clinic administrator.</div><div class="auth-error" id="otpError" role="alert">Enter a 6-digit code to continue.</div>
     <form id="otpForm"><div class="field"><label for="otpCode">Verification code</label><input id="otpCode" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div><button class="btn primary auth-submit">Verify code <span>→</span></button></form>
     <div class="auth-footer">No code received? <button class="auth-link" type="button" onclick="showToast('Demo only: resend is not connected to an email service.')">Resend code</button></div>
