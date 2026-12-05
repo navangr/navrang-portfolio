@@ -245,8 +245,8 @@ if ($path === '/visits' && $method === 'GET') {
 if ($path === '/visits' && $method === 'POST') {
     $d=body();$pid=patientId($pdo,$clinicId,requiredString($d,'patient_lookup',64));$branch=branchId($pdo,$clinicId,$d['branch']??null,(int)($user['default_branch_id']??0) ?: null);
     $stmt=$pdo->prepare('INSERT INTO visits (clinic_id,branch_id,patient_id,visit_number,visit_date,visit_type,previous_visit_date,complaint,clinical_notes,blood_pressure,pulse,temperature,weight,treatment_name,charged_amount,created_by)
-      VALUES (?,?,?,"PENDING",?,?,?,?,?,?,?,?,?,?,?,?)');
-    $stmt->execute([$clinicId,$branch,$pid,$d['visit_date']??date('Y-m-d'),$d['visit_type']??'Consultation',(($d['previous_date']??'')!==''?$d['previous_date']:null),requiredString($d,'complaint'),optionalString($d,'clinical_notes'),optionalString($d,'bp',32),optionalString($d,'pulse',32),optionalString($d,'temperature',32),optionalString($d,'weight',32),optionalString($d,'treatment',190),(float)($d['fee']??0),$userId]);
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    $stmt->execute([$clinicId,$branch,$pid,'PENDING',$d['visit_date']??date('Y-m-d'),$d['visit_type']??'Consultation',(($d['previous_date']??'')!==''?$d['previous_date']:null),requiredString($d,'complaint'),optionalString($d,'clinical_notes'),optionalString($d,'bp',32),optionalString($d,'pulse',32),optionalString($d,'temperature',32),optionalString($d,'weight',32),optionalString($d,'treatment',190),(float)($d['fee']??0),$userId]);
     $id=(int)$pdo->lastInsertId();$number='VIS-'.str_pad((string)$id,6,'0',STR_PAD_LEFT);$pdo->prepare('UPDATE visits SET visit_number=? WHERE id=?')->execute([$number,$id]);
     audit($pdo,$user,'create','visit',$id);respond(201,['id'=>$id,'visit_number'=>$number,'message'=>'Visit saved.']);
 }
@@ -274,8 +274,8 @@ if ($path === '/payments' && $method === 'POST') {
     if(!in_array($methodName,$allowed,true))respond(422,['error'=>'Select a supported payment method.']);
     $status=in_array($d['status']??'Completed',['Completed','Pending','Failed'],true)?$d['status']:'Completed';
     $stmt=$pdo->prepare('INSERT INTO payments (clinic_id,branch_id,patient_id,visit_id,receipt_number,transaction_date,transaction_type,amount,payment_method,reference_number,payment_status,notes,created_by)
-      VALUES (?,?,?,?, "PENDING",?,?,?,?,?,?,?,?)');
-    $stmt->execute([$clinicId,$branch,$pid,$visit,$d['transaction_date']??date('Y-m-d'),$type,$amount,$methodName,optionalString($d,'reference',120),$status,optionalString($d,'notes'),$userId]);
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    $stmt->execute([$clinicId,$branch,$pid,$visit,'PENDING',$d['transaction_date']??date('Y-m-d'),$type,$amount,$methodName,optionalString($d,'reference',120),$status,optionalString($d,'notes'),$userId]);
     $id=(int)$pdo->lastInsertId();$receipt='RCPT-'.str_pad((string)$id,7,'0',STR_PAD_LEFT);$pdo->prepare('UPDATE payments SET receipt_number=? WHERE id=?')->execute([$receipt,$id]);
     audit($pdo,$user,'create','payment',$id);respond(201,['id'=>$id,'receipt_number'=>$receipt,'message'=>'Payment saved.']);
 }
