@@ -175,18 +175,18 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
      <div class="auth-meta"><label class="checkrow"><input type="checkbox" id="rememberMe"> Keep me signed in</label><span class="auth-lock">🔒 Secure access</span></div>
      <button class="btn primary auth-submit" type="submit">Sign in <span>→</span></button>
     </form>
-    <div class="auth-help"><span class="auth-help-icon">i</span><span><b>Demo access credentials</b><small>Email: doctor@drpatelclinic.com<br>Password: DrPatel@2026</small></span></div>
+    <div class="auth-help"><span class="auth-help-icon">i</span><span><b>Clinic account required</b><small>Sign in with the doctor account created by your system administrator.</small></span></div>
     <div class="auth-footer">By continuing, you agree to follow your clinic’s privacy and data-handling policies.</div>
    </div>
    <div class="auth-screen" id="authForgot">
     <button class="auth-link auth-back" type="button" onclick="showAuth('authLogin')">← Back to sign in</button><div class="auth-symbol">↗</div><div class="auth-step">ACCOUNT RECOVERY</div><h2>Forgot your password?</h2><p class="intro">Enter the email address linked to your clinic account. We’ll guide you through verification.</p>
     <div class="auth-error" id="forgotError" role="alert">Enter a valid email address.</div>
     <form id="forgotForm"><div class="field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" placeholder="you@yourclinic.com" required></div><button class="btn primary auth-submit">Continue <span>→</span></button></form>
-    <div class="auth-footer">Demo recovery: use the verification code shown on the next step. No email is sent.</div>
+    <div class="auth-footer">Self-service recovery is disabled until a verified email service is configured.</div>
    </div>
    <div class="auth-screen" id="authOtp">
     <button class="auth-link auth-back" type="button" onclick="showAuth('authForgot')">← Change email</button><div class="auth-symbol">✉</div><div class="auth-step">EMAIL VERIFICATION</div><h2>Check your inbox</h2><p class="intro">Enter the 6-digit verification code for the email address below.</p>
-    <div class="auth-success" id="otpSent">Demo verification code: <b>246810</b><br>Account: <b id="otpEmail"></b>. This code is for this browser demo only.</div><div class="auth-error" id="otpError" role="alert">Enter a 6-digit code to continue.</div>
+    <div class="auth-success" id="otpSent">Email verification is not configured on this deployment. Contact the clinic administrator.</div><div class="auth-error" id="otpError" role="alert">Enter a 6-digit code to continue.</div>
     <form id="otpForm"><div class="field"><label for="otpCode">Verification code</label><input id="otpCode" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div><button class="btn primary auth-submit">Verify code <span>→</span></button></form>
     <div class="auth-footer">No code received? <button class="auth-link" type="button" onclick="showToast('Demo only: resend is not connected to an email service.')">Resend code</button></div>
    </div>
@@ -230,7 +230,7 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
 <div class="notice">Prototype workspace only. Dashboard figures and patient names are fictional. Form submissions demonstrate client-side interaction and do not persist to a server.</div></section>
 
 <section class="view" id="patient-form"><div class="heading"><div><h1>Patient registration</h1><div class="sub">Create a patient profile shared across all clinic branches.</div></div><span class="pill">Form 01</span></div>
-<form class="card formcard demo-form" data-name="Patient profile"><div class="formsection"><h3>Personal information</h3><div class="grid2">
+<form class="card formcard demo-form" data-name="Patient profile" data-api-resource="patients"><div class="formsection"><h3>Personal information</h3><div class="grid2">
 <div class="field"><label>Patient number</label><input name="patient_number" placeholder="Auto-generated on save" readonly></div>
 <div class="field"><label>Registration date <span class="required">*</span></label><input type="date" name="registration_date" required></div>
 <div class="field"><label>Full name <span class="required">*</span></label><input name="full_name" placeholder="Patient's full name" required></div>
@@ -247,7 +247,7 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
 </div></div><div class="formsection"><h3>Clinic record</h3><div class="grid2"><div class="field"><label>Default branch <span class="required">*</span></label><select name="branch" required><option value="">Select branch</option><option>Satellite</option><option>New Ranip</option><option>Ghatlodia</option><option>Navrangpura</option><option>Other branch</option></select></div><div class="field"><label>Referred by</label><input name="referrer"></div><div class="field span2"><label>Notes / known allergies (record as reported)</label><textarea name="notes"></textarea></div></div></div><div class="actions"><button type="reset" class="btn">Clear</button><button class="btn primary">Preview registration</button></div></form></section>
 
 <section class="view" id="visit-form"><div class="heading"><div><h1>Daily patient visit</h1><div class="sub">Capture a consultation against the patient’s unified history.</div></div><span class="pill">Form 02</span></div>
-<form class="card formcard demo-form" data-name="Patient visit"><div class="formsection"><h3>Visit details</h3><div class="grid2">
+<form class="card formcard demo-form" data-name="Patient visit" data-api-resource="visits"><div class="formsection"><h3>Visit details</h3><div class="grid2">
 <div class="field"><label>Visit date <span class="required">*</span></label><input type="date" name="visit_date" required></div>
 <div class="field"><label>Visit number</label><input placeholder="Auto-generated" readonly></div>
 <div class="field"><label>Patient number / mobile <span class="required">*</span></label><input name="patient_lookup" placeholder="Search patient ID or mobile" required></div>
@@ -270,7 +270,7 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
 </div></div><div class="actions"><button type="reset" class="btn">Clear</button><button class="btn primary">Preview visit</button></div></form></section>
 
 <section class="view" id="treatment-form"><div class="heading"><div><h1>Treatment catalogue</h1><div class="sub">Maintain reusable treatments, descriptions and current prices.</div></div><span class="pill">Form 03</span></div>
-<form class="card formcard demo-form" data-name="Treatment catalogue item"><div class="formsection"><h3>Treatment details</h3><div class="grid2">
+<form class="card formcard demo-form" data-name="Treatment catalogue item" data-api-resource="treatments"><div class="formsection"><h3>Treatment details</h3><div class="grid2">
 <div class="field"><label>Treatment code</label><input name="code" placeholder="Auto-generated"></div><div class="field"><label>Treatment name <span class="required">*</span></label><input name="treatment_name" required placeholder="e.g. General consultation"></div>
 <div class="field"><label>Category</label><select name="category"><option>Consultation</option><option>Procedure</option><option>Investigation</option><option>Other</option></select></div><div class="field"><label>Duration (minutes)</label><input type="number" min="0" name="duration"></div>
 <div class="field"><label>Default price (₹) <span class="required">*</span></label><input type="number" min="0" step=".01" name="price" required></div><div class="field"><label>Tax (%)</label><input type="number" min="0" step=".01" name="tax" value="0"></div>
@@ -279,7 +279,7 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
 <div class="card" style="margin-top:14px"><div class="sectionhead"><h2>Sample catalogue</h2><span class="muted">Fictional entries</span></div><table><thead><tr><th>CODE</th><th>TREATMENT</th><th>CATEGORY</th><th>PRICE</th><th>STATUS</th></tr></thead><tbody><tr><td>TR-001</td><td>General consultation</td><td>Consultation</td><td>₹500</td><td><span class="pill">Active</span></td></tr><tr><td>TR-002</td><td>Follow-up consultation</td><td>Consultation</td><td>₹300</td><td><span class="pill">Active</span></td></tr><tr><td>TR-003</td><td>Dressing</td><td>Procedure</td><td>₹250</td><td><span class="pill">Active</span></td></tr></tbody></table></div></section>
 
 <section class="view" id="prescription-form"><div class="heading"><div><h1>Digital prescription</h1><div class="sub">Enter doctor-approved prescription instructions for a recorded visit.</div></div><span class="pill">Form 04</span></div>
-<form class="card formcard demo-form" data-name="Prescription"><div class="formsection"><h3>Patient and consultation</h3><div class="grid2">
+<form class="card formcard demo-form" data-name="Prescription" data-api-resource="prescriptions"><div class="formsection"><h3>Patient and consultation</h3><div class="grid2">
 <div class="field"><label>Patient number <span class="required">*</span></label><input name="patient_id" required placeholder="PT-0000"></div><div class="field"><label>Visit reference <span class="required">*</span></label><input name="visit_id" required placeholder="VIS-0000"></div>
 <div class="field"><label>Prescription date <span class="required">*</span></label><input type="date" name="prescription_date" required></div><div class="field"><label>Prescribing doctor</label><input name="doctor" value="Dr. Dasharathbhai Patel"></div>
 </div></div><div class="formsection"><h3>Clinical notes</h3><div class="grid2">
@@ -291,7 +291,7 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
 <div class="field span2"><label>Additional instructions</label><textarea name="instructions"></textarea></div></div></div><div class="formsection"><h3>Follow-up</h3><div class="grid2"><div class="field"><label>Review date</label><input type="date" name="review_date"></div><div class="field"><label>Prescription status</label><select name="status"><option>Draft</option><option>Doctor approved</option></select></div></div></div><div class="notice warn">Medication and diagnosis fields are documentation inputs only. The system does not generate diagnoses or recommend medicines. The treating doctor must review and approve every prescription.</div><div class="actions"><button type="reset" class="btn">Clear</button><button class="btn primary">Preview prescription</button></div></form></section>
 
 <section class="view" id="payment-form"><div class="heading"><div><h1>Payment and transaction entry</h1><div class="sub">Record receipts against a patient visit and maintain the account ledger.</div></div><span class="pill">Form 05</span></div>
-<form class="card formcard demo-form" data-name="Payment transaction"><div class="formsection"><h3>Transaction details</h3><div class="grid2">
+<form class="card formcard demo-form" data-name="Payment transaction" data-api-resource="payments"><div class="formsection"><h3>Transaction details</h3><div class="grid2">
 <div class="field"><label>Transaction date <span class="required">*</span></label><input type="date" name="transaction_date" required></div><div class="field"><label>Receipt number</label><input placeholder="Auto-generated" readonly></div>
 <div class="field"><label>Patient ID / mobile <span class="required">*</span></label><input name="patient" required placeholder="Find patient"></div><div class="field"><label>Visit reference</label><input name="visit" placeholder="VIS-0000"></div>
 <div class="field"><label>Branch <span class="required">*</span></label><select name="branch" required><option value="">Select branch</option><option>Satellite</option><option>New Ranip</option><option>Ghatlodia</option><option>Navrangpura</option></select></div>
@@ -303,7 +303,7 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
 </div></div><div class="notice warn">Account balance must be calculated from the transaction ledger. Do not overwrite patient balances manually; retain an audit trail for refunds and adjustments.</div><div class="actions"><button type="reset" class="btn">Clear</button><button class="btn primary">Preview receipt</button></div></form></section>
 
 <section class="view" id="followup-form"><div class="heading"><div><h1>Follow-up scheduling</h1><div class="sub">Record next appointment details and follow-up status.</div></div><span class="pill">Form 06</span></div>
-<form class="card formcard demo-form" data-name="Follow-up"><div class="formsection"><h3>Appointment details</h3><div class="grid2">
+<form class="card formcard demo-form" data-name="Follow-up" data-api-resource="followups"><div class="formsection"><h3>Appointment details</h3><div class="grid2">
 <div class="field"><label>Patient ID / mobile <span class="required">*</span></label><input name="patient" required placeholder="Search patient"></div><div class="field"><label>Related visit ID</label><input name="visit"></div>
 <div class="field"><label>Follow-up date <span class="required">*</span></label><input type="date" name="followup_date" required></div><div class="field"><label>Preferred time</label><input type="time" name="followup_time"></div>
 <div class="field"><label>Branch <span class="required">*</span></label><select name="branch" required><option value="">Select branch</option><option>Satellite</option><option>New Ranip</option><option>Ghatlodia</option><option>Navrangpura</option></select></div><div class="field"><label>Follow-up type</label><select name="type"><option>Routine review</option><option>Investigations review</option><option>Treatment review</option><option>Other</option></select></div>
@@ -312,7 +312,7 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
 </div></div><div class="actions"><button type="reset" class="btn">Clear</button><button class="btn primary">Preview follow-up</button></div></form></section>
 
 <section class="view" id="branch-form"><div class="heading"><div><h1>Clinic branch setup</h1><div class="sub">Create branch records while keeping patient identity unified across locations.</div></div><span class="pill">Form 07</span></div>
-<form class="card formcard demo-form" data-name="Clinic branch"><div class="formsection"><h3>Branch information</h3><div class="grid2">
+<form class="card formcard demo-form" data-name="Clinic branch" data-api-resource="branches"><div class="formsection"><h3>Branch information</h3><div class="grid2">
 <div class="field"><label>Branch code</label><input name="branch_code" placeholder="BR-001"></div><div class="field"><label>Branch name <span class="required">*</span></label><input name="branch_name" required></div>
 <div class="field"><label>Contact number</label><input type="tel" name="phone"></div><div class="field"><label>Email</label><input type="email" name="email"></div>
 <div class="field span2"><label>Address <span class="required">*</span></label><textarea name="address" required></textarea></div>
@@ -354,42 +354,106 @@ html[data-theme="dark"] .auth-v2 .auth-panel-bottom{border-color:#354239;color:#
 </div></div><div class="notice warn">Production requirements: role-based access, encrypted transport, secure authentication, audit history, scheduled backups, tested restoration and controlled export permissions. This prototype does not implement these controls.</div><div class="actions"><button type="reset" class="btn">Reset</button><button class="btn primary">Preview settings</button></div></form></section>
 <div class="footer">Dr. Patel Clinic Management · Forms prototype · No patient data stored or transmitted</div>
 </div></main></div><div class="toast" id="toast" role="status"></div>
-<sc<script>
-/* Browser-only demo authentication. Never use this in production. */
-const DEMO_EMAIL='doctor@drpatelclinic.com',DEMO_DEFAULT_PASSWORD='DrPatel@2026',DEMO_OTP='246810';
-const ACCOUNT_KEY='dr-patel-demo-account',SESSION_KEY='dr-patel-demo-session';
-let recoveryEmail='';
-function getDemoAccount(){
- try{const saved=localStorage.getItem(ACCOUNT_KEY);if(saved)return JSON.parse(saved);const initial={email:DEMO_EMAIL,password:DEMO_DEFAULT_PASSWORD};localStorage.setItem(ACCOUNT_KEY,JSON.stringify(initial));return initial}
- catch(error){return {email:DEMO_EMAIL,password:DEMO_DEFAULT_PASSWORD}}
+<sc<script src="./api-config.js"></script>
+<script>
+/* Database-backed API client. No credentials are embedded in this frontend. */
+const API_BASE=(window.CLINIC_API_BASE||'').replace(/\/+$/,'');
+const TOKEN_KEY='dr-patel-api-token';
+function getApiToken(){try{return sessionStorage.getItem(TOKEN_KEY)||localStorage.getItem(TOKEN_KEY)||''}catch(error){return ''}}
+function storeApiToken(token,remember){try{sessionStorage.removeItem(TOKEN_KEY);localStorage.removeItem(TOKEN_KEY);(remember?localStorage:sessionStorage).setItem(TOKEN_KEY,token)}catch(error){}}
+function clearApiToken(){try{sessionStorage.removeItem(TOKEN_KEY);localStorage.removeItem(TOKEN_KEY)}catch(error){}}
+async function apiRequest(path,options={}){
+ if(!API_BASE)throw new Error('Database API is not configured. Set the HTTPS API address in api-config.js and redeploy the frontend.');
+ const headers={'Accept':'application/json',...(options.body?{'Content-Type':'application/json'}:{}),...(getApiToken()?{'Authorization':'Bearer '+getApiToken()}:{}),...(options.headers||{})};
+ const response=await fetch(API_BASE+path,{...options,headers,mode:'cors'});
+ let data={};try{data=await response.json()}catch(error){}
+ if(!response.ok)throw new Error(data.error||('API request failed ('+response.status+').'));
+ return data;
 }
-function saveDemoAccount(account){try{localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));return true}catch(error){return false}}
 function showAuth(id){document.querySelectorAll('.auth-screen').forEach(screen=>screen.classList.toggle('active',screen.id===id));['loginError','forgotError','otpError','resetError'].forEach(key=>{const el=document.getElementById(key);if(el)el.style.display='none'})}
 function showAuthError(id,message){const el=document.getElementById(id);if(el){el.textContent=message;el.style.display='block'}}
 function togglePassword(id,button){const input=document.getElementById(id),reveal=input.type==='password';input.type=reveal?'text':'password';button.textContent=reveal?'Hide':'Show'}
-function enterClinic(){document.getElementById('authShell').style.display='none';document.getElementById('clinicApp').style.display='grid';const account=getDemoAccount(),name=document.querySelector('.profile .who');if(name)name.textContent=account.email}
-function exitClinic(){document.getElementById('clinicApp').style.display='none';document.getElementById('authShell').style.display='grid';try{sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem(SESSION_KEY)}catch(error){}document.getElementById('loginPassword').value='';showAuth('authLogin')}
-document.getElementById('loginForm').addEventListener('submit',event=>{
- event.preventDefault();const email=document.getElementById('loginEmail').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,account=getDemoAccount();
- if(email!==account.email.toLowerCase()||password!==account.password){showAuthError('loginError','Email or password is incorrect. Use the demo credentials below, or reset the demo password.');return}
- try{if(document.getElementById('rememberMe').checked){localStorage.setItem(SESSION_KEY,'active');sessionStorage.removeItem(SESSION_KEY)}else{sessionStorage.setItem(SESSION_KEY,'active');localStorage.removeItem(SESSION_KEY)}}catch(error){}
- enterClinic();showToast('Demo sign-in successful. This is browser-only authentication.');
+function enterClinic(user){
+ document.getElementById('authShell').style.display='none';document.getElementById('clinicApp').style.display='grid';
+ const who=document.querySelector('.profile .who');if(who)who.innerHTML='<b></b><div class="muted">Authenticated workspace</div>';
+ const name=who?who.querySelector('b'):null;if(name)name.textContent=user?.full_name||'Doctor';
+ loadBranches();loadTreatments();loadPatients();loadDashboard();
+}
+async function exitClinic(){
+ const token=getApiToken();if(token){try{await apiRequest('/auth/logout',{method:'POST',body:'{}'})}catch(error){}}
+ clearApiToken();document.getElementById('clinicApp').style.display='none';document.getElementById('authShell').style.display='grid';
+ document.getElementById('loginPassword').value='';showAuth('authLogin');
+}
+document.getElementById('loginForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const button=event.currentTarget.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Signing in…';
+ try{
+  const result=await apiRequest('/auth/login',{method:'POST',body:JSON.stringify({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value})});
+  storeApiToken(result.token,document.getElementById('rememberMe').checked);
+  enterClinic(result.user);showToast('Signed in. Connected to the clinic database API.');
+ }catch(error){showAuthError('loginError',error.message)}
+ finally{button.disabled=false;button.innerHTML='Sign in <span>→</span>'}
 });
 document.getElementById('forgotForm').addEventListener('submit',event=>{
- event.preventDefault();recoveryEmail=document.getElementById('forgotEmail').value.trim().toLowerCase();const account=getDemoAccount();
- if(!recoveryEmail||recoveryEmail!==account.email.toLowerCase()){showAuthError('forgotError','No demo account matches that email address.');return}
- document.getElementById('otpEmail').textContent=recoveryEmail;document.getElementById('otpCode').value='';showAuth('authOtp');
+ event.preventDefault();showAuthError('forgotError','Email recovery is not configured. Contact the clinic administrator to reset your account securely.');
 });
-document.getElementById('otpForm').addEventListener('submit',event=>{event.preventDefault();if(document.getElementById('otpCode').value.trim()!==DEMO_OTP){showAuthError('otpError','That code is incorrect. Enter the demo code 246810.');return}showAuth('authReset')});
-document.getElementById('resetForm').addEventListener('submit',event=>{
- event.preventDefault();const password=document.getElementById('newPassword').value,confirmation=document.getElementById('confirmPassword').value;
- if(password.length<8||password!==confirmation){showAuthError('resetError','Passwords must match and contain at least 8 characters.');return}
- const account=getDemoAccount();account.password=password;
- if(!saveDemoAccount(account)){showAuthError('resetError','This browser could not save the demo password. Check browser storage settings.');return}
- document.getElementById('loginEmail').value=account.email;document.getElementById('loginPassword').value='';document.getElementById('newPassword').value='';document.getElementById('confirmPassword').value='';showAuth('authComplete');
-});
-(function initDemoSession(){let active=false;try{active=sessionStorage.getItem(SESSION_KEY)==='active'||localStorage.getItem(SESSION_KEY)==='active'}catch(error){}if(active)enterClinic()})();
+document.getElementById('otpForm').addEventListener('submit',event=>{event.preventDefault();showAuthError('otpError','Email OTP is not enabled on this server. Contact the clinic administrator.')});
+document.getElementById('resetForm').addEventListener('submit',event=>{event.preventDefault();showAuthError('resetError','Self-service password reset is not enabled. Ask the clinic administrator to reset your password.')});
+(async function restoreApiSession(){
+ const token=getApiToken();if(!token)return;
+ try{const result=await apiRequest('/auth/me');enterClinic(result.user)}
+ catch(error){clearApiToken();if(!/API is not configured/.test(error.message))showToast('Your session expired. Please sign in again.')}
+})();
 
+async function loadBranches(){
+ try{
+  const result=await apiRequest('/branches');const selects=document.querySelectorAll('select[name="branch"]');
+  selects.forEach(select=>{
+   const selected=select.value;select.innerHTML='<option value="">Select branch</option>';
+   result.data.forEach(branch=>{const option=document.createElement('option');option.value=branch.name;option.textContent=branch.name;select.appendChild(option)});
+   if([...select.options].some(option=>option.value===selected))select.value=selected;
+  });
+ }catch(error){showToast('Could not load branches: '+error.message)}
+}
+async function loadTreatments(){
+ try{
+  const result=await apiRequest('/treatments');const select=document.querySelector('#visit-form select[name="treatment"]');
+  if(!select)return;select.innerHTML='<option value="">Select treatment</option>';
+  result.data.filter(item=>Number(item.is_active)===1).forEach(item=>{const option=document.createElement('option');option.value=item.treatment_name;option.textContent=item.treatment_name+' — ₹'+item.current_price;select.appendChild(option)});
+ }catch(error){/* Treatment list is empty until catalogue entries are added. */}
+}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+async function loadPatients(query=''){
+ try{
+  const result=await apiRequest('/patients'+(query?'?q='+encodeURIComponent(query):''));const tbody=document.getElementById('patientRows');if(!tbody)return;
+  if(!result.data.length){tbody.innerHTML='<tr><td colspan="5" class="empty">No patients saved yet.</td></tr>';return}
+  tbody.innerHTML=result.data.map(patient=>'<tr><td><b>'+escapeHtml(patient.full_name)+'</b><div class="muted">'+escapeHtml(patient.age||'Age not recorded')+' · '+escapeHtml(patient.gender||'Not specified')+'</div></td><td>'+escapeHtml(patient.patient_number)+'</td><td>—</td><td><span class="pill">Registered</span></td><td>—</td></tr>').join('');
+ }catch(error){showToast('Could not load patients: '+error.message)}
+}
+async function loadDashboard(){
+ try{const result=await apiRequest('/dashboard');const values=document.querySelectorAll('#dashboard .stats .statvalue');if(values[0])values[0].textContent=result.data.visits_today;if(values[1])values[1].textContent=result.data.total_patients;if(values[2])values[2].textContent='₹'+Number(result.data.collections_today).toLocaleString('en-IN')}
+ catch(error){/* Dashboard remains available while no data exists. */}
+}
+function apiPayload(resource,data){
+ if(resource==='patients')return data;
+ if(resource==='visits')return data;
+ if(resource==='treatments')return data;
+ if(resource==='prescriptions')return data;
+ if(resource==='payments')return data;
+ if(resource==='followups')return data;
+ if(resource==='branches')return data;
+ return data;
+}
+async function saveDatabaseForm(form){
+ const resource=form.dataset.apiResource;const payload=Object.fromEntries(new FormData(form).entries());
+ const result=await apiRequest('/'+resource,{method:'POST',body:JSON.stringify(apiPayload(resource,payload))});
+ showToast(result.message||'Record saved to the database.');
+ form.reset();
+ if(resource==='patients'){await loadPatients();go('dashboard')}
+ if(resource==='branches')await loadBranches();
+ if(resource==='treatments')await loadTreatments();
+ if(resource==='visits'||resource==='payments')await loadDashboard();
+}
 function applyTheme(mode){
  const dark=mode==='dark';document.documentElement.dataset.theme=dark?'dark':'light';
  document.querySelectorAll('#themeToggle,#authThemeToggle').forEach(button=>{button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')});
@@ -404,12 +468,19 @@ const labels={dashboard:'Dashboard','patient-form':'Patient registration','visit
 function go(id){document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id===id));document.querySelectorAll('.nav a').forEach(link=>link.classList.toggle('active',link.dataset.view===id));const breadcrumb=document.getElementById('breadcrumb');if(breadcrumb)breadcrumb.textContent=labels[id]||'Dashboard';location.hash=id;window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.nav a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();go(link.dataset.view)}));
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(labels[id])go(id)});
-document.querySelectorAll('.demo-form').forEach(form=>form.addEventListener('submit',event=>{
- event.preventDefault();const data=Object.fromEntries(new FormData(form).entries());
+document.querySelectorAll('.demo-form').forEach(form=>form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(form.dataset.apiResource){
+  const submit=form.querySelector('button[type="submit"],button.primary');if(submit){submit.disabled=true;submit.textContent='Saving…'}
+  try{await saveDatabaseForm(form)}catch(error){showToast('Save failed: '+error.message)}
+  finally{if(submit){submit.disabled=false;submit.textContent='Save to database'}}
+  return;
+ }
+ const data=Object.fromEntries(new FormData(form).entries());
  const summary=Object.entries(data).filter(([key,value])=>value&&!(value instanceof File)).slice(0,6).map(([key,value])=>key.replaceAll('_',' ')+': '+value).join(String.fromCharCode(10));
- showToast(form.dataset.name+' preview prepared. No data was saved.');
- alert(form.dataset.name+' — preview only'+String.fromCharCode(10,10)+(summary||'Form fields are ready.')+String.fromCharCode(10,10)+'Connect a secure backend to validate and persist records.');
+ showToast(form.dataset.name+' preview prepared. This form is not connected to the database yet.');
+ alert(form.dataset.name+' — preview only'+String.fromCharCode(10,10)+(summary||'Form fields are ready.'));
 }));
 function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.style.display='block';setTimeout(()=>toast.style.display='none',3200)}
-function filterPatients(){const input=document.getElementById('patientSearch');if(!input)return;const query=input.value.toLowerCase();document.querySelectorAll('#patientRows tr').forEach(row=>row.style.display=row.innerText.toLowerCase().includes(query)?'':'none')}
+function filterPatients(){const input=document.getElementById("patientSearch");if(!input)return;loadPatients(input.value.trim())}
 </script>
