@@ -38,52 +38,116 @@ html[data-theme="dark"] .mark{color:#fff}
 .auth-panel{display:grid;place-items:center;padding:35px 22px;background:var(--bg)}.auth-box{width:min(100%,420px)}.auth-box h2{font-size:26px;letter-spacing:-.5px;margin:0 0 6px}.auth-box .intro{color:var(--muted);margin:0 0 25px}.auth-box .field{margin-bottom:15px}.auth-box .field input{padding:12px}.auth-link{border:0;background:none;color:var(--green);font-weight:650;padding:0;cursor:pointer}.auth-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 20px}.auth-submit{width:100%;padding:12px}.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;margin:20px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.auth-screen{display:none}.auth-screen.active{display:block}.auth-footer{color:var(--muted);font-size:11px;text-align:center;margin-top:28px}.auth-error{display:none;padding:10px 12px;border-radius:8px;background:var(--red);color:#a14e43;font-size:12px;margin:0 0 14px}.otp-input{letter-spacing:9px;text-align:center;font-size:22px;font-weight:700}.password-wrap{position:relative}.password-wrap input{padding-right:65px!important}.password-wrap button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--green);font-size:11px;font-weight:650}.auth-back{margin-bottom:20px}.auth-success{padding:12px;background:var(--pale);border-radius:8px;color:var(--green);font-size:12px;margin-bottom:14px}
 @media(max-width:800px){.auth-shell{grid-template-columns:1fr}.auth-brand-panel{min-height:230px;padding:25px 24px}.auth-promo{margin-top:35px}.auth-promo h1{font-size:30px}.auth-feature{display:none}.auth-panel{padding:30px 20px}.auth-brand-panel:after{width:260px;height:260px;right:-120px;bottom:-170px}}
 html[data-theme="dark"] .auth-panel{background:var(--bg)}html[data-theme="dark"] .auth-box .field input{background:#18211b;color:var(--ink);border-color:var(--line)}
+\n
+/* Refined authentication visual system */
+.auth-v2{min-height:100vh;grid-template-columns:minmax(420px,1.02fr) minmax(460px,.98fr);background:var(--bg)}
+.auth-v2 .auth-visual{background:radial-gradient(ellipse at 15% 15%,#52745b 0%,transparent 43%),linear-gradient(145deg,#263d30 0%,#1d3025 65%,#192a20 100%);padding:34px clamp(28px,5vw,76px) 24px;min-height:100vh}
+.auth-brand-top,.auth-brand-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:1}
+.auth-v2 .auth-logo{gap:12px}.auth-v2 .auth-logo .mark{width:42px;height:42px;border-radius:13px;font-size:21px}
+.auth-v2 .auth-logo strong{display:block;font-size:15px;letter-spacing:.1px}.auth-v2 .auth-logo small{display:block;color:#b9cabe;font-size:11px;font-weight:400;margin-top:2px}
+.auth-secure{font-size:9px;letter-spacing:1.1px;color:#c6d5c9;border:1px solid #ffffff2b;padding:8px 10px;border-radius:30px}.auth-secure span{color:#a9d4ad;margin-right:5px}
+.auth-visual-content{width:min(100%,570px);margin:auto;position:relative;z-index:1;padding:46px 0 38px}
+.auth-eyebrow,.auth-step{font-size:10px;letter-spacing:1.5px;font-weight:750;color:#93b99a}
+.auth-visual-content h1{font-size:clamp(34px,4.2vw,57px);line-height:1.08;letter-spacing:-2px;margin:16px 0 15px;color:#f5f7f3;font-weight:700}
+.auth-visual-content h1 em{font-style:normal;color:#b5d1b8}
+.auth-visual-content>p{max-width:455px;color:#c4d1c6;font-size:14px;line-height:1.75;margin:0}
+.auth-dashboard-preview{margin-top:34px;max-width:460px;background:#ffffff12;border:1px solid #ffffff25;border-radius:17px;padding:17px 18px;backdrop-filter:blur(10px);box-shadow:0 18px 55px #101b1450}
+.preview-top{display:flex;justify-content:space-between;color:#dbe6dc;font-size:11px;padding-bottom:13px;border-bottom:1px solid #ffffff20}.preview-top i{display:inline-block;width:7px;height:7px;background:#9bc7a2;border-radius:50%;margin-right:7px}.preview-top b{margin-left:5px;color:#b5d1b8}
+.preview-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0}.preview-metrics>div{background:#ffffff0b;border-radius:10px;padding:12px}.preview-metrics small,.preview-metrics span{display:block;color:#bdcdbf;font-size:10px}.preview-metrics strong{display:block;color:#fff;font-size:23px;margin:5px 0 2px;letter-spacing:-.5px}.preview-list{border-top:1px solid #ffffff20;padding-top:9px}.preview-list>div{display:flex;align-items:center;gap:9px;padding:7px 2px;color:#d6e0d7;font-size:11px}.preview-list b{margin-left:auto;color:#fff}.preview-dot{width:7px;height:7px;border-radius:50%;background:#a5c9ab}.preview-dot.sage{background:#8ca9b8}.preview-dot.gold{background:#d9bd80}
+.auth-benefits{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:22px;color:#d4e0d5;font-size:10px}.auth-brand-bottom{color:#aebfb1;font-size:10px}
+.auth-panel-v2{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:25px clamp(20px,4vw,58px) 22px;background:var(--bg)}
+.auth-panel-top,.auth-panel-bottom{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:11px}
+.auth-controls{display:flex;align-items:center;gap:15px}.auth-mobile-brand{display:none;align-items:center;gap:8px;font-weight:700;color:var(--ink)}.auth-mobile-brand .mark{width:29px;height:29px;border-radius:9px}
+.auth-theme-toggle{padding:7px 9px}.auth-box-v2{width:min(100%,400px);margin:auto;padding:36px 0 42px}
+.auth-box-v2 .auth-symbol{width:43px;height:43px;border-radius:13px;background:var(--pale);color:var(--green);display:grid;place-items:center;font-size:21px;margin-bottom:22px}
+.auth-box-v2 .auth-step{color:var(--green);font-size:9px;margin-bottom:10px}
+.auth-box-v2 h2{font-size:31px;line-height:1.2;letter-spacing:-.9px;margin:0 0 8px;color:var(--ink)}
+.auth-box-v2 .intro{font-size:13px;line-height:1.65;margin:0 0 27px;color:var(--muted)}
+.auth-box-v2 .field{margin-bottom:18px;gap:7px}
+.auth-box-v2 .field label{font-size:12px;color:var(--ink);font-weight:650}
+.auth-box-v2 .field input{height:46px;padding:0 13px;border-radius:9px;background:var(--surface);border:1px solid var(--line);font-size:13px}
+.auth-box-v2 .password-wrap input{padding-right:62px!important}
+.auth-box-v2 .password-wrap button{right:13px;font-size:11px}
+.auth-label-row{display:flex;justify-content:space-between;align-items:center}
+.auth-label-row .auth-link{font-size:11px}
+.auth-box-v2 .auth-meta{margin:3px 0 22px}
+.auth-box-v2 .checkrow{font-size:11px;color:var(--muted)}
+.auth-lock{font-size:10px;color:var(--muted)}
+.auth-box-v2 .auth-submit{min-height:47px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;font-size:13px;box-shadow:0 5px 14px #456b5525}
+.auth-box-v2 .auth-submit span{font-size:17px;line-height:1}
+.auth-help{display:flex;gap:11px;align-items:center;margin-top:25px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.auth-help-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:var(--pale);color:var(--green);font-weight:700}
+.auth-help b,.auth-help small{display:block}.auth-help b{font-size:11px}.auth-help small{font-size:10px;color:var(--muted);margin-top:2px}
+.auth-box-v2 .auth-footer{font-size:10px;line-height:1.6;margin-top:23px}
+.auth-panel-bottom{font-size:10px}
+.auth-box-v2 .auth-back{margin-bottom:26px;font-size:12px}
+.auth-box-v2 .auth-success{font-size:11px}
+.auth-complete-icon{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--green);font-size:25px;margin-bottom:22px}
+html[data-theme="dark"] .auth-v2 .auth-panel-v2{background:var(--bg)}
+html[data-theme="dark"] .auth-box-v2 .field input{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .auth-help{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .auth-box-v2 .auth-symbol,html[data-theme="dark"] .auth-complete-icon{background:#294333;color:#b7d7bf}
+@media(max-width:900px){.auth-v2{grid-template-columns:minmax(320px,.85fr) minmax(400px,1.15fr)}.auth-v2 .auth-visual{padding:28px 28px 20px}.auth-visual-content h1{font-size:39px}.auth-dashboard-preview{margin-top:25px}}
+@media(max-width:700px){.auth-v2{grid-template-columns:1fr}.auth-v2 .auth-visual{min-height:auto;padding:18px 20px 22px}.auth-brand-top{align-items:center}.auth-secure,.auth-brand-bottom,.auth-dashboard-preview,.auth-benefits,.auth-visual-content>p{display:none}.auth-visual-content{padding:22px 0 3px;margin:0}.auth-visual-content h1{font-size:25px;letter-spacing:-.7px;margin:8px 0 0}.auth-eyebrow{font-size:8px}.auth-panel-v2{min-height:calc(100vh - 135px);padding:15px 22px 18px}.auth-panel-top{justify-content:flex-end}.auth-mobile-brand{display:flex;margin-right:auto}.auth-box-v2{padding:30px 0;margin:auto}.auth-box-v2 h2{font-size:27px}.auth-panel-bottom{font-size:9px}}
+@media(max-width:380px){.auth-controls>span{display:none}.auth-panel-v2{padding-inline:17px}.auth-box-v2{padding-block:23px}}
 \n</style></head>
 <body>
-<div id="authShell" class="auth-shell">
- <section class="auth-brand-panel">
-  <div class="auth-logo"><div class="mark">✚</div><div>Dr. Patel Clinic<small style="display:block;font-size:11px;font-weight:400;color:#c5d2c7">Patient management workspace</small></div></div>
-  <div class="auth-promo"><div class="pill" style="background:#ffffff1a;color:#e0ebe2;border:1px solid #ffffff20">CLINIC WORKSPACE</div><h1>Better organised care starts here.</h1><p>One secure workspace for patient records, consultations, prescriptions and clinic operations across branches.</p><div class="auth-feature"><span>✓</span> Unified patient history across clinic locations</div><div class="auth-feature"><span>✓</span> Simple daily visits and payment tracking</div><div class="auth-feature"><span>✓</span> English and Gujarati-ready experience</div></div>
-  <div style="font-size:11px;color:#b8c8bb">© 2026 Dr. Patel Clinic · Healthcare management</div>
+<div id="authShell" class="auth-shell auth-v2">
+ <section class="auth-brand-panel auth-visual">
+  <div class="auth-brand-top"><div class="auth-logo"><div class="mark">✚</div><div><strong>Dr. Patel Clinic</strong><small>Patient management workspace</small></div></div><span class="auth-secure"><span>●</span> PRIVATE CLINIC PORTAL</span></div>
+  <div class="auth-visual-content">
+   <div class="auth-eyebrow">CLINIC OPERATIONS, SIMPLIFIED</div>
+   <h1>More time for care.<br><em>Less time on paperwork.</em></h1>
+   <p>Manage patient records, daily consultations, prescriptions and payments in one connected clinic workspace.</p>
+   <div class="auth-dashboard-preview">
+    <div class="preview-top"><span><i></i> Clinic overview</span><span>Today <b>↗</b></span></div>
+    <div class="preview-metrics"><div><small>Patients today</small><strong>48</strong><span>Across branches</span></div><div><small>Collected today</small><strong>₹18,450</strong><span>Sample activity</span></div></div>
+    <div class="preview-list"><div><span class="preview-dot"></span><span>Patient visits</span><b>24</b></div><div><span class="preview-dot sage"></span><span>Follow-ups scheduled</span><b>08</b></div><div><span class="preview-dot gold"></span><span>Payments pending</span><b>05</b></div></div>
+   </div>
+   <div class="auth-benefits"><span>✓ Unified patient history</span><span>✓ Multi-branch workspace</span><span>✓ English & Gujarati-ready</span></div>
+  </div>
+  <div class="auth-brand-bottom"><span>Designed for everyday clinic workflows</span><span>© 2026 Dr. Patel Clinic</span></div>
  </section>
- <section class="auth-panel"><div class="auth-box">
-  <div class="auth-screen active" id="authLogin">
-   <h2>Welcome back</h2><p class="intro">Sign in to continue to your clinic workspace.</p>
-   <div class="auth-error" id="loginError" role="alert">Enter a valid email and password to preview the sign-in flow.</div>
-   <form id="loginForm">
-    <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="doctor@clinic.com" required></div>
-    <div class="field"><label for="loginPassword">Password</label><div class="password-wrap"><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6"><button type="button" onclick="togglePassword('loginPassword',this)">Show</button></div></div>
-    <div class="auth-meta"><label class="checkrow"><input type="checkbox" id="rememberMe"> Remember me</label><button class="auth-link" type="button" onclick="showAuth('authForgot')">Forgot password?</button></div>
-    <button class="btn primary auth-submit" type="submit">Sign in →</button>
-   </form>
-   <div class="auth-divider">SECURE CLINIC ACCESS</div><div class="muted" style="text-align:center">Need access? Contact your clinic administrator.</div>
+ <section class="auth-panel auth-panel-v2">
+  <div class="auth-panel-top"><span class="auth-mobile-brand"><span class="mark">✚</span> Dr. Patel Clinic</span><div class="auth-controls"><span>English / ગુજરાતી</span><button type="button" class="theme-toggle auth-theme-toggle" id="authThemeToggle" aria-label="Switch to dark mode" aria-pressed="false" onclick="toggleTheme()"><span class="theme-icon" id="authThemeIcon">☾</span><span class="theme-label" id="authThemeLabel">Dark mode</span></button></div></div>
+  <div class="auth-box auth-box-v2">
+   <div class="auth-screen active" id="authLogin">
+    <div class="auth-symbol">✚</div><div class="auth-step">DOCTOR & AUTHORISED STAFF ACCESS</div>
+    <h2>Welcome back</h2><p class="intro">Sign in to access your clinic workspace.</p>
+    <div class="auth-error" id="loginError" role="alert">Enter a valid email address and password to continue.</div>
+    <form id="loginForm">
+     <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@yourclinic.com" required></div>
+     <div class="field"><div class="auth-label-row"><label for="loginPassword">Password</label><button class="auth-link" type="button" onclick="showAuth('authForgot')">Forgot password?</button></div><div class="password-wrap"><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6"><button type="button" onclick="togglePassword('loginPassword',this)">Show</button></div></div>
+     <div class="auth-meta"><label class="checkrow"><input type="checkbox" id="rememberMe"> Keep me signed in</label><span class="auth-lock">🔒 Secure access</span></div>
+     <button class="btn primary auth-submit" type="submit">Sign in to workspace <span>→</span></button>
+    </form>
+    <div class="auth-help"><span class="auth-help-icon">?</span><span><b>Need an account?</b><small>Contact your clinic administrator to request access.</small></span></div>
+    <div class="auth-footer">By continuing, you agree to follow your clinic’s privacy and data-handling policies.</div>
+   </div>
+   <div class="auth-screen" id="authForgot">
+    <button class="auth-link auth-back" type="button" onclick="showAuth('authLogin')">← Back to sign in</button><div class="auth-symbol">↗</div><div class="auth-step">ACCOUNT RECOVERY</div><h2>Forgot your password?</h2><p class="intro">Enter the email address linked to your clinic account. We’ll guide you through verification.</p>
+    <div class="auth-error" id="forgotError" role="alert">Enter a valid email address.</div>
+    <form id="forgotForm"><div class="field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" placeholder="you@yourclinic.com" required></div><button class="btn primary auth-submit">Continue <span>→</span></button></form>
+    <div class="auth-footer">Password recovery in this prototype is a UI demonstration only.</div>
+   </div>
+   <div class="auth-screen" id="authOtp">
+    <button class="auth-link auth-back" type="button" onclick="showAuth('authForgot')">← Change email</button><div class="auth-symbol">✉</div><div class="auth-step">EMAIL VERIFICATION</div><h2>Check your inbox</h2><p class="intro">Enter the 6-digit verification code for the email address below.</p>
+    <div class="auth-success" id="otpSent">Verification step ready for <b id="otpEmail"></b>.</div><div class="auth-error" id="otpError" role="alert">Enter a 6-digit code to continue.</div>
+    <form id="otpForm"><div class="field"><label for="otpCode">Verification code</label><input id="otpCode" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div><button class="btn primary auth-submit">Verify code <span>→</span></button></form>
+    <div class="auth-footer">No code received? <button class="auth-link" type="button" onclick="showToast('Demo only: resend is not connected to an email service.')">Resend code</button></div>
+   </div>
+   <div class="auth-screen" id="authReset">
+    <button class="auth-link auth-back" type="button" onclick="showAuth('authOtp')">← Back</button><div class="auth-symbol">✳</div><div class="auth-step">CREATE NEW PASSWORD</div><h2>Set a new password</h2><p class="intro">Choose a strong password you have not used for this account before.</p>
+    <div class="auth-error" id="resetError" role="alert">Passwords must match and contain at least 8 characters.</div>
+    <form id="resetForm"><div class="field"><label for="newPassword">New password</label><div class="password-wrap"><input id="newPassword" type="password" minlength="8" required placeholder="At least 8 characters"><button type="button" onclick="togglePassword('newPassword',this)">Show</button></div></div><div class="field"><label for="confirmPassword">Confirm new password</label><div class="password-wrap"><input id="confirmPassword" type="password" minlength="8" required placeholder="Re-enter new password"><button type="button" onclick="togglePassword('confirmPassword',this)">Show</button></div></div><button class="btn primary auth-submit">Update password <span>→</span></button></form>
+    <div class="auth-footer">No password is stored by this prototype.</div>
+   </div>
+   <div class="auth-screen" id="authComplete"><div class="auth-complete-icon">✓</div><div class="auth-step">PASSWORD RESET FLOW</div><h2>You’re all set</h2><p class="intro">The demonstration flow is complete. Return to sign in to continue.</p><button class="btn primary auth-submit" onclick="showAuth('authLogin')">Back to sign in <span>→</span></button></div>
   </div>
-  <div class="auth-screen" id="authForgot">
-   <button class="auth-link auth-back" type="button" onclick="showAuth('authLogin')">← Back to sign in</button><h2>Reset your password</h2><p class="intro">Enter the email address associated with your clinic account. We’ll show the next verification step in this prototype.</p>
-   <div class="auth-error" id="forgotError" role="alert">Enter a valid email address.</div>
-   <form id="forgotForm"><div class="field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" placeholder="doctor@clinic.com" required></div><button class="btn primary auth-submit">Continue</button></form>
-   <div class="auth-footer">For a live system, password recovery must use a time-limited, single-use server token.</div>
-  </div>
-  <div class="auth-screen" id="authOtp">
-   <button class="auth-link auth-back" type="button" onclick="showAuth('authForgot')">← Change email</button><h2>Verify your email</h2><p class="intro">Enter the 6-digit verification code. This is a visual demo; no email or OTP is sent.</p>
-   <div class="auth-success" id="otpSent">Verification step ready for <b id="otpEmail"></b>.</div>
-   <div class="auth-error" id="otpError" role="alert">Enter a 6-digit code to continue.</div>
-   <form id="otpForm"><div class="field"><label for="otpCode">Verification code</label><input id="otpCode" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div><button class="btn primary auth-submit">Verify code</button></form>
-   <div class="auth-footer">Didn't receive a code? <button class="auth-link" type="button" onclick="showToast('Demo only: resend is not connected to an email service.')">Resend code</button></div>
-  </div>
-  <div class="auth-screen" id="authReset">
-   <button class="auth-link auth-back" type="button" onclick="showAuth('authOtp')">← Back</button><h2>Create a new password</h2><p class="intro">Choose a strong password for your clinic account.</p>
-   <div class="auth-error" id="resetError" role="alert">Passwords must match and contain at least 8 characters.</div>
-   <form id="resetForm"><div class="field"><label for="newPassword">New password</label><div class="password-wrap"><input id="newPassword" type="password" minlength="8" required placeholder="At least 8 characters"><button type="button" onclick="togglePassword('newPassword',this)">Show</button></div></div><div class="field"><label for="confirmPassword">Confirm new password</label><div class="password-wrap"><input id="confirmPassword" type="password" minlength="8" required placeholder="Re-enter new password"><button type="button" onclick="togglePassword('confirmPassword',this)">Show</button></div></div><button class="btn primary auth-submit">Update password</button></form>
-   <div class="auth-footer">Password update is a UI demonstration only; no credentials are stored.</div>
-  </div>
-  <div class="auth-screen" id="authComplete">
-   <div class="auth-success" style="font-size:14px">✓ Password reset flow completed in prototype</div><h2>You’re all set</h2><p class="intro">Return to sign in. A production system must confirm the password change on the server.</p><button class="btn primary auth-submit" onclick="showAuth('authLogin')">Back to sign in</button>
-  </div>
-  <div class="auth-footer">Protected access · Do not share your login credentials</div>
- </div></section>
+  <div class="auth-panel-bottom"><span>Patient information is confidential.</span><span>Help & support</span></div>
+ </section>
 </div>
-\n<div class="app" id="clinicApp" style="display:none">
+<div class="app" id="clinicApp" style="display:none">
 <aside class="side"><div class="brand"><div class="mark">✚</div><div class="brandtext"><b>Dr. Patel Clinic</b><small>Patient management</small></div></div><nav class="nav">
 <div class="navlabel">WORKSPACE</div>
 <a href="#dashboard" data-view="dashboard" class="active"><span class="ico">▦</span><span class="txt">Dashboard</span></a>
@@ -275,12 +339,9 @@ document.getElementById('resetForm').addEventListener('submit',e=>{
 function applyTheme(mode){
   const dark = mode === 'dark';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  const button = document.getElementById('themeToggle');
-  const icon = document.getElementById('themeIcon');
-  const label = document.getElementById('themeLabel');
-  if(button){button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
-  if(icon) icon.textContent = dark ? '☀' : '☾';
-  if(label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+  document.querySelectorAll('#themeToggle,#authThemeToggle').forEach(button=>{button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')});
+  document.querySelectorAll('#themeIcon,#authThemeIcon').forEach(icon=>icon.textContent=dark?'☀':'☾');
+  document.querySelectorAll('#themeLabel,#authThemeLabel').forEach(label=>label.textContent=dark?'Light mode':'Dark mode');
   const meta = document.querySelector('meta[name="theme-color"]');
   if(meta) meta.setAttribute('content',dark?'#151b17':'#f4f6f2');
 }
