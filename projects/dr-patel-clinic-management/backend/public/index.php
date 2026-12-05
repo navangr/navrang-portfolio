@@ -273,9 +273,11 @@ if ($path === '/followups' && $method === 'POST') {
 
 if ($path === '/dashboard' && $method === 'GET') {
     $stmt=$pdo->prepare('SELECT COUNT(*) FROM patients WHERE clinic_id=?');$stmt->execute([$clinicId]);$patients=(int)$stmt->fetchColumn();
+    $stmt=$pdo->prepare('SELECT COUNT(*) FROM patients WHERE clinic_id=? AND DATE(created_at)=CURDATE()');$stmt->execute([$clinicId]);$newPatients=(int)$stmt->fetchColumn();
     $stmt=$pdo->prepare('SELECT COUNT(*) FROM visits WHERE clinic_id=? AND visit_date=CURDATE()');$stmt->execute([$clinicId]);$visits=(int)$stmt->fetchColumn();
     $stmt=$pdo->prepare("SELECT COALESCE(SUM(amount),0) FROM payments WHERE clinic_id=? AND transaction_date=CURDATE() AND payment_status='Completed' AND transaction_type='credit'");$stmt->execute([$clinicId]);$collections=(float)$stmt->fetchColumn();
-    respond(200,['data'=>['total_patients'=>$patients,'visits_today'=>$visits,'collections_today'=>$collections]]);
+    $stmt=$pdo->prepare("SELECT COALESCE((SELECT SUM(charged_amount) FROM visits WHERE clinic_id=?),0)-COALESCE((SELECT SUM(CASE WHEN transaction_type='credit' THEN amount ELSE -amount END) FROM payments WHERE clinic_id=? AND payment_status='Completed'),0)");$stmt->execute([$clinicId,$clinicId]);$outstanding=(float)$stmt->fetchColumn();
+    respond(200,['data'=>['total_patients'=>$patients,'new_patients_today'=>$newPatients,'visits_today'=>$visits,'collections_today'=>$collections,'outstanding_balance'=>$outstanding]]);
 }
 
 respond(404, ['error' => 'Endpoint not found.']);
