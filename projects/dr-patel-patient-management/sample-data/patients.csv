@@ -1,0 +1,6 @@
+patient_number,full_name,mobile,address,branch_code
+PT-0001,Sample Patient A,9000000001,Sample Address 1,BR-01
+PT-0002,Sample Patient B,9000000002,Sample Address 2,BR-02
+PT-0003,Sample Patient C,9000000003,Sample Address 3,BR-01
+PT-0004,Sample Patient D,9000000004,Sample Address 4,BR-03
+PT-0005,Sample Patient E,9000000005,Sample Address 5,BR-02
