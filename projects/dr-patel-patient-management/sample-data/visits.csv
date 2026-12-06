@@ -1,0 +1,6 @@
+visit_id,patient_number,visit_date,branch,treatment,amount,debit,credit,payment_method,next_follow_up,prescription_reference
+VIS-2001,DP-1001,2026-12-01,Satellite,General consultation,500,500,0,UPI,2026-12-15,RX-DEMO-2001
+VIS-2002,DP-1002,2026-12-01,Thaltej,General consultation,400,400,0,Cash,2026-12-10,RX-DEMO-2002
+VIS-2003,DP-1003,2026-12-02,Satellite,Fever follow-up,300,0,300,Card,2026-12-16,RX-DEMO-2003
+VIS-2004,DP-1004,2026-12-03,Navrangpura,General consultation,500,500,0,Bank transfer,2026-12-17,RX-DEMO-2004
+VIS-2005,DP-1005,2026-12-04,Thaltej,Preventive check-up,600,600,0,Cheque,2026-12-18,RX-DEMO-2005
