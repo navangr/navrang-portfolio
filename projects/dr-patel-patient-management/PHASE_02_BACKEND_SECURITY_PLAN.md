@@ -122,3 +122,15 @@ A successful deployment or an HTTP 200 response alone does not satisfy this gate
 - Any staff permissions beyond the doctor-only MVP.
 
 **Current operational status:** Static prototype only; no connected database, authenticated API or production security approval.
+
+
+## 9. Confirmed deployment decision
+
+The project owner has approved this split deployment approach:
+- Keep **Vercel** for the existing frontend prototype.
+- Host the **PHP + MySQL backend** on a PHP-compatible hosting provider.
+- Connect the frontend to the backend only after the API, authentication, authorization and secure configuration are implemented and tested.
+- Continue to display **synthetic sample data only** in the prototype and all demonstrations.
+- Do not collect, import, enter, or expose real patient information in the current prototype.
+
+This approval does not authorize provisioning paid hosting, purchasing a domain, creating a production database, or importing clinic records. Those actions require separate approval and a completed security release gate.
