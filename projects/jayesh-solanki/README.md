@@ -32,7 +32,8 @@ The content is based on information previously listed on the public website. Con
 ## Files
 - `index.html` — website content and structure
 - `styles.css` — responsive visual system
-- `script.js` — mobile navigation interaction
+- `script.js` — mobile navigation and contact-form submission/fallback interaction
+- `api/contact.js` — server-side contact validation and Resend email delivery
 
 ## Prototype
 MagicPath prototype: https://designs.magicpath.ai/v1/wise-ocean-7908
@@ -40,8 +41,7 @@ MagicPath prototype: https://designs.magicpath.ai/v1/wise-ocean-7908
 ## Source
 Public website: https://jayeshsolanki.in/
 
-No enquiry form is included in this first deployable version; connect a privacy-conscious form backend after requirements and data handling are agreed.
-
+The contact form is included. It sends through Resend when `RESEND_API_KEY` and a verified sender are configured. If email delivery is not configured, the form opens the visitor's email app with the message prefilled so the visitor can send it manually.
 
 ## Contact form configuration
 The contact form posts to `/api/contact` and validates the submitted fields on the server.
