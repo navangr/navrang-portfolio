@@ -42,8 +42,8 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
         if (response.status === 503) {
-          const mailSubject = encodeURIComponent(subject);
-          const mailBody = encodeURIComponent("Name: " + data.name + "\\nEmail: " + data.email + "\\n\\n" + data.message);
+          const mailSubject = encodeURIComponent(data.subject);
+          const mailBody = encodeURIComponent("Name: " + data.name + "\nEmail: " + data.email + "\n\n" + data.message);
           window.location.href = "mailto:solankijayesh@gmail.com?subject=" + mailSubject + "&body=" + mailBody;
           status.textContent = "Your email app has been opened with your message. Please press Send there to complete delivery.";
           status.className = "form-status";
