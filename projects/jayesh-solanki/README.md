@@ -41,3 +41,13 @@ MagicPath prototype: https://designs.magicpath.ai/v1/wise-ocean-7908
 Public website: https://jayeshsolanki.in/
 
 No enquiry form is included in this first deployable version; connect a privacy-conscious form backend after requirements and data handling are agreed.
+
+
+## Contact form configuration
+The contact form posts to `/api/contact` and validates the submitted fields on the server.
+To enable email delivery:
+1. Create/verify a sender identity or domain in Resend.
+2. Add `RESEND_API_KEY` as a **Production** environment variable in the Vercel project.
+3. Optionally set `CONTACT_FROM_EMAIL` to a verified sender, such as `Website Contact <contact@your-verified-domain>`.
+4. Redeploy production and test a real submission.
+Messages are addressed to `solankijayesh@gmail.com`; submitted email is used as Reply-To. The endpoint deliberately returns a service-unavailable response while the provider key is absent. Do not put provider credentials in client-side code or GitHub.
