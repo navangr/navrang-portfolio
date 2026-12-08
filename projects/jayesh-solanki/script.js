@@ -18,3 +18,37 @@
     });
   });
 })();
+
+// Contact form submission
+(() => {
+  const form = document.querySelector("#contact-form");
+  if (!form) return;
+  const status = document.querySelector("#form-status");
+  const button = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    status.textContent = "Sending your message…";
+    status.className = "form-status";
+    button.disabled = true;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Message could not be sent. Please email directly.");
+      form.reset();
+      status.textContent = result.message || "Thank you. Your message has been submitted.";
+      status.className = "form-status success";
+    } catch (error) {
+      status.textContent = error.message || "There was a problem sending your message. Please email solankijayesh@gmail.com directly.";
+      status.className = "form-status error";
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
