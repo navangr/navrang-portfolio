@@ -40,7 +40,17 @@
         body: JSON.stringify(data)
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Message could not be sent. Please email directly.");
+      if (!response.ok) {
+        if (response.status === 503) {
+          const mailSubject = encodeURIComponent(subject);
+          const mailBody = encodeURIComponent("Name: " + data.name + "\\nEmail: " + data.email + "\\n\\n" + data.message);
+          window.location.href = "mailto:solankijayesh@gmail.com?subject=" + mailSubject + "&body=" + mailBody;
+          status.textContent = "Your email app has been opened with your message. Please press Send there to complete delivery.";
+          status.className = "form-status";
+          return;
+        }
+        throw new Error(result.error || "Message could not be sent. Please email directly.");
+      }
       form.reset();
       status.textContent = result.message || "Thank you. Your message has been submitted.";
       status.className = "form-status success";
