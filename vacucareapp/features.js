@@ -34,4 +34,95 @@ function exportCSV(){const all=appointments(),keys=['id','name','phone','therapy
 $('#nearSearchV2').addEventListener('click',renderProviders);$('#v2Csv').addEventListener('click',exportCSV);
 const oldRender=window.renderAppointments;window.renderAppointments=function(){oldRender();const host=$('#appointmentList');if(!host)return;const filter=$('#appointmentTabs .tab.active')?.dataset.filter||'Pending',list=appointments().filter(a=>a.status===filter);if(!list.length)return;host.innerHTML=list.map(a=>'<article style="padding:12px 0;border-bottom:1px solid var(--line)"><h3>'+esc(a.therapy)+' <span class="tag">'+esc(a.status)+'</span></h3><p>'+esc(a.name)+' · '+esc(a.phone)+'</p><p>'+esc(a.date)+' · '+esc(a.time)+'</p>'+(a.demo?'<span class="pill">DEMO DATA</span>':'')+'<div class="actions">'+(a.status!=='Completed'?'<button data-change="Completed" data-id="'+esc(a.id)+'">Mark completed</button>':'')+(a.status!=='Cancelled'?'<button data-change="Cancelled" data-id="'+esc(a.id)+'">Cancel</button>':'')+'<button data-remove="'+esc(a.id)+'">Delete</button></div></article>').join('')+'<button class="btn btn-light" id="exportList">Export CSV</button>'};
 document.addEventListener('click',e=>{const change=e.target.closest('[data-change]'),remove=e.target.closest('[data-remove]');if(change||remove){let all=appointments(),target=all.find(x=>String(x.id)===(change||remove).dataset.id);if(!target)return;if(remove){if(!confirm('Delete this browser-local appointment?'))return;all=all.filter(x=>x!==target)}else target.status=change.dataset.change;write('vacucare-appointments',all);window.renderAppointments()}if(e.target.closest('#exportList'))exportCSV()});
+
+/* Additional mobile app screens based on the supplied reference captures.
+   Authentication actions are UI prototypes only; no auth service is configured. */
+const refStyle=document.createElement('style');
+refStyle.textContent=`
+#vacucareExtras .ref-top{background:#08083f;color:#fff;margin:-18px -16px 22px;padding:24px 20px;display:flex;align-items:center;gap:16px;min-height:76px}
+#vacucareExtras .ref-top h1{font:700 22px Arial,sans-serif;color:#fff;margin:0}
+#vacucareExtras .ref-back{border:0;background:transparent;color:#fff;font-size:30px;padding:0 4px}
+#vacucareExtras .ref-profile{background:#fff;border-radius:0;padding:0 0 26px}
+#vacucareExtras .ref-data{display:grid;grid-template-columns:42% 58%;gap:0;padding:12px 20px;font-size:16px}
+#vacucareExtras .ref-data b{color:#24242a}
+#vacucareExtras .ref-data span{overflow-wrap:anywhere;color:#444}
+#vacucareExtras .ref-wide{display:flex;width:calc(100% - 40px);margin:16px 20px 0;justify-content:center;padding:17px;border-radius:40px;border:0;background:#f6f1f8;color:#65528b;font-weight:700;box-shadow:0 2px 4px #0002}
+#vacucareExtras .ref-wide.danger{background:#f04438;color:#fff}
+#vacucareExtras .ref-wide.remove{background:#c92d2d;color:#fff}
+#vacucareExtras .ref-login{max-width:560px;margin:0 auto;padding:0 4px}
+#vacucareExtras .ref-logo{width:110px;height:110px;margin:28px auto 12px;border-radius:12px;background:#f0f0e8;display:grid;place-items:center;color:#24463d;font:700 54px Georgia,serif}
+#vacucareExtras .ref-login h2{text-align:center;color:#08083f;font:700 30px Arial,sans-serif;margin:12px 0}
+#vacucareExtras .ref-login .sub{text-align:center;color:#858585;margin-bottom:34px}
+#vacucareExtras .ref-input{width:100%;padding:18px 16px;border:1px solid #d8d8d8;border-radius:18px;background:#fff;margin:8px 0 18px;font-size:17px}
+#vacucareExtras .ref-login-btn{width:100%;padding:18px;background:#08083f;color:#fff;border:0;border-radius:18px;font-weight:700;margin-top:18px}
+#vacucareExtras .ref-link{border:0;background:transparent;color:#168ca4;font-weight:700;padding:12px}
+#vacucareExtras .ref-foot{text-align:center;color:#777;margin-top:24px}
+#vacucareExtras .ref-empty{min-height:54vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#10133d}
+#vacucareExtras .ref-empty .cal{font-size:72px;color:#a3a5b8}
+#vacucareExtras .provider-search{display:grid;gap:12px}
+#vacucareExtras .provider-card{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+#vacucareExtras .provider-card .provider-art{height:120px;border-radius:14px;background:#eff2ea;display:grid;place-items:center;color:#24463d;font-size:48px}
+#vacucareExtras .provider-card .provider-actions{display:grid;gap:8px;margin-top:auto}
+#vacucareExtras .provider-card .provider-actions button{padding:12px;border-radius:14px;border:1px solid #24463d;background:#fff;color:#24463d;font-weight:700}
+#vacucareExtras .provider-card .provider-actions button:first-child{background:#24463d;color:#fff}
+`;
+document.head.append(refStyle);
+root.insertAdjacentHTML('beforeend',`
+<section id="patientProfileRef" class="screen ref-profile">
+ <div class="ref-top"><button class="ref-back" data-ref-back="profile">‹</button><h1>My Profile</h1></div>
+ <div class="ref-data"><b>User ID</b><span id="refUserId"></span></div>
+ <div class="ref-data"><b>Username</b><span id="refUsername"></span></div>
+ <div class="ref-data"><b>Email</b><span id="refEmail"></span></div>
+ <div class="ref-data"><b>Phone</b><span id="refPhone"></span></div>
+ <button class="ref-wide" data-ref-action="password">▣　Change Password</button>
+ <button class="ref-wide danger" data-ref-action="logout">⇥　Logout</button>
+ <button class="ref-wide remove" data-ref-action="remove">▣　Remove Profile</button>
+ <p class="muted" style="padding:12px 22px;font-size:12px">Demo profile data is stored only in this browser. Password management and account deletion require a secure authentication backend.</p>
+</section>
+<section id="clinicLoginRef" class="screen">
+ <div class="ref-top"><button class="ref-back" data-ref-back="home">‹</button><h1>Clinic Login</h1></div>
+ <div class="ref-login"><div class="ref-logo">V</div><h2>V ACUCARE</h2><p class="sub">Clinic Portal</p>
+ <form id="clinicLoginForm"><input class="ref-input" type="text" placeholder="Email or Mobile Number" required><input class="ref-input" type="password" placeholder="Password" required><p style="text-align:right"><button type="button" class="ref-link" data-ref-action="forgot">Forgot Password?</button></p><label><input type="checkbox" required> I accept <u>Terms &amp; Conditions</u></label><button class="ref-login-btn">Login</button></form>
+ <p class="ref-foot">Don't have an account? <button class="ref-link" data-ref-action="register">Register Now</button></p><p class="ref-foot"><button class="ref-link" data-ref-back="home">⌂　Back to Home</button></p>
+ <p class="muted" style="font-size:11px;text-align:center">Demo interface only. Clinic authentication is not connected.</p></div>
+</section>
+<section id="patientLoginRef" class="screen">
+ <div class="ref-top"><button class="ref-back" data-ref-back="home">‹</button><h1>Patient Login</h1></div>
+ <div class="ref-login"><div class="ref-logo">V</div><h2>V ACUCARE</h2><p class="sub">Patient Portal</p>
+ <form id="patientLoginForm"><input class="ref-input" type="text" placeholder="Email or Mobile Number" required><input class="ref-input" type="password" placeholder="Password" required><p style="text-align:right"><button type="button" class="ref-link" data-ref-action="forgot">Forgot Password?</button></p><label><input type="checkbox" required> I accept <u>Terms &amp; Conditions</u></label><button class="ref-login-btn">Login</button></form>
+ <p class="ref-foot">Don't have an account? <button class="ref-link" data-ref-action="register">Register Now</button></p><p class="ref-foot"><button class="ref-link" data-ref-back="home">⌂　Back to Home</button></p>
+ <p class="muted" style="font-size:11px;text-align:center">Demo interface only. Patient authentication is not connected.</p></div>
+</section>
+<section id="appointmentsRef" class="screen">
+ <div class="ref-top"><h1>Appointments</h1><button class="ref-back" style="margin-left:auto" data-ref-screen="patientProfileRef">♙</button></div>
+ <div class="tabs" id="refAppointmentTabs"><button class="tab active" data-ref-filter="Pending">Pending</button><button class="tab" data-ref-filter="Completed">Completed</button><button class="tab" data-ref-filter="Cancelled">Cancelled</button></div>
+ <div class="ref-empty"><div class="cal">▣</div><h3>No appointments found</h3><p class="muted">Pull down to refresh</p></div>
+</section>
+<section id="nearbyReference" class="screen">
+ <h1 class="page-title">Nearby Acupuncturists</h1>
+ <div class="provider-search"><input id="refProviderLocation" class="ref-input" value="Chandlodia, Ahmedabad, Gujarat" aria-label="Location"><div style="display:flex;gap:8px"><input id="refProviderQuery" class="ref-input" style="margin:0;min-width:0" placeholder="Treatment or service, e.g. back pain"><button class="btn btn-primary" id="refProviderSearch">⌕</button></div></div>
+ <div id="refProviderResults"></div><p class="muted" style="font-size:12px">Provider listings are illustrative until a verified live directory and location service are connected.</p>
+</section>
+`);
+function refProfileData(){let p=read('vacucare-profile',{});if(!p.userId){p.userId='VC-'+String(Math.floor(100000+Math.random()*899999));write('vacucare-profile',p)}$('#refUserId').textContent=p.userId;$('#refUsername').textContent=p.username||p.name||'Guest';$('#refEmail').textContent=p.email||'Not provided';$('#refPhone').textContent=p.phone||'Not provided'}
+function refOpen(id){window.showScreen(id);if(id==='patientProfileRef')refProfileData()}
+document.addEventListener('click',e=>{
+ const back=e.target.closest('[data-ref-back]'),screen=e.target.closest('[data-ref-screen]'),act=e.target.closest('[data-ref-action]');
+ if(back){refOpen(back.dataset.refBack);return}if(screen){refOpen(screen.dataset.refScreen);return}
+ if(act){const a=act.dataset.refAction;
+  if(a==='password')alert('Password changes are unavailable until secure account authentication is connected.');
+  if(a==='forgot')alert('Password recovery is unavailable in this prototype. Contact the clinic administrator.');
+  if(a==='register')alert('Account registration will be enabled when the authentication service is connected.');
+  if(a==='logout'){if(confirm('Log out of this local demo profile?')){refOpen('home');alert('You have returned to the public home screen. Local appointment data has been retained.')}} 
+  if(a==='remove'){if(confirm('Remove this local profile and its saved appointments from this browser?')){localStorage.removeItem('vacucare-profile');localStorage.removeItem('vacucare-appointments');refOpen('home');alert('Local demo profile and appointment data cleared from this browser.')}} 
+ }
+});
+['clinicLoginForm','patientLoginForm'].forEach(id=>document.getElementById(id)?.addEventListener('submit',e=>{e.preventDefault();alert('Authentication is not connected. No login was performed.')}))
+$('#refProviderSearch').addEventListener('click',()=>{
+ const loc=$('#refProviderLocation').value.trim(),q=$('#refProviderQuery').value.trim();
+ $('#refProviderResults').innerHTML='<article class="card provider-card"><div class="provider-art">✺</div><b>V Acucare</b><span class="muted">Acupressure &amp; Reiki</span><p>80, Gopal Dham Society, opposite Arjun Ashram Road, Nirnay Nagar, Ahmedabad, Gujarat, India.</p><span class="pill">Clinic details supplied for this app</span><div class="provider-actions"><button onclick="showScreen(\'book\')">Book Appointment</button><button onclick="showScreen(\'locations\')">Explore</button></div></article><p class="muted" style="font-size:12px">Search: '+esc(q||'All services')+' · '+esc(loc||'Location not specified')+'. No live nearby provider results are available.</p>';
+});
+const profileCard=document.querySelector('#profile .card');if(profileCard){const b=document.createElement('button');b.className='btn btn-light';b.style.marginTop='10px';b.textContent='Open My Profile';b.onclick=()=>refOpen('patientProfileRef');profileCard.append(b)}
+const moreMenu=document.querySelector('#profile .card:last-child');if(moreMenu){const add=(label,id)=>{const b=document.createElement('button');b.className='extra-link';b.textContent=label;b.onclick=()=>refOpen(id);moreMenu.append(b)};add('Clinic Login　→','clinicLoginRef');add('Patient Login　→','patientLoginRef');add('Nearby Acupuncturists　→','nearbyReference');add('ACUVEER-style Assistant　→','assistantScreen');add('Appointment Tabs　→','appointmentsRef')}
+
 })();
