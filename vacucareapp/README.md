@@ -32,3 +32,49 @@ Mobile-first responsive PWA for V Acucare, based on the supplied December 2026 r
 Sample appointments are seeded once into localStorage and are marked DEMO. Appointment and profile data remain in this browser/device. No real authentication, server database, notifications, payment processing, location search, AI model/API or clinic synchronization is connected. Do not submit real patient information.
 
 The assistant is a scripted educational prototype, not a clinical decision tool. It does not diagnose or recommend stopping treatment. All privacy, terms, pricing and refund wording must be reviewed and approved by the clinic before production.
+
+## AcuFind-inspired practitioner workspace (V Acucare implementation)
+
+This workspace uses the public AcuFind Google Play listing as a feature benchmark. It does not reuse AcuFind's source code, branding, proprietary point content, diagrams, or other protected assets.
+
+Reference research:
+- Google Play: https://play.google.com/store/apps/details?id=com.acufind.android
+- AppBrain listing and release metadata: https://www.appbrain.com/app/acufind/com.acufind.android
+
+### Publicly described benchmark capabilities
+
+- Symptom Finder with meridian-based point matching and a separate electro-acupressure mode.
+- Common Problems reference catalogue.
+- Personal wellness plans: Today, Weekly and Chronic; day-wise plan tracking and morning/evening reminders.
+- Doctor / Patient Planner for patient records and assigned treatment plans.
+- Courses from BAYC instructors.
+- Book store with checkout and order tracking.
+- Premium membership for advanced finder, planners, patient management and reminders.
+- Account/profile, mobile OTP sign-in, orders, subscription and settings.
+
+### V Acucare prototype modules added
+
+- AcuFind-style practitioner dashboard and quick links.
+- Searchable Symptom Finder, Meridianology / Electro Acupressure tabs and selectable symptom chips.
+- Searchable Common Problems reference list.
+- Searchable All Points sample index.
+- Courses catalogue cards.
+- Book catalogue search and sample listings.
+- Personal Planner with Today / Weekly / Chronic plan type and morning/evening reminder-time fields; saved routines are browser-local.
+- Doctor / Patient Planner with local demo patient records.
+- Account & Membership preview with explicit placeholders for authentication, subscriptions and order history.
+
+### Implementation status and production requirements
+
+The added practitioner modules are a front-end prototype. Browser-local storage is not a secure patient record system. Real deployment requires:
+- Secure backend, database, encryption, role-based access and audit trail for patient data.
+- Verified acupressure content reviewed by qualified practitioners; point images and symptom-to-point mappings must be sourced and licensed.
+- Real OTP authentication and session management.
+- Server-backed personal and practitioner plans, scheduled notification service and progress tracking.
+- Course CMS / learning platform integration.
+- Product catalogue, payment gateway, order management and fulfilment integration.
+- Subscription billing, entitlements and account settings.
+- Privacy notice, consent, data-retention and deletion workflows reviewed for applicable Indian law.
+- Clinical safety review; educational content must not be represented as diagnosis, treatment efficacy, or emergency care.
+
+The Google Play listing currently describes the app as free to download with in-app purchases. Any third-party prices mentioned in research are not V Acucare prices and must not be reused without independently verifying current commercial terms.
