@@ -78,3 +78,6 @@ The added practitioner modules are a front-end prototype. Browser-local storage 
 - Clinical safety review; educational content must not be represented as diagnosis, treatment efficacy, or emergency care.
 
 The Google Play listing currently describes the app as free to download with in-app purchases. Any third-party prices mentioned in research are not V Acucare prices and must not be reused without independently verifying current commercial terms.
+
+## Deployment note
+This repository is maintained on GitHub. Vercel deployment status and account quota messages are operational platform details and are not part of the application's feature documentation.
