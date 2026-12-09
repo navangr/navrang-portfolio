@@ -1,4 +1,4 @@
-# V Acucare App — `vacucareapp`
+# V Acucare Web Application — `vacucareapp`
 
 Responsive, installable Progressive Web App (PWA) concept inspired by the supplied ACUVEER mobile screenshots. It carries forward V Acucare's verified service identity and content from https://v-acucare.vercel.app/.
 
@@ -22,3 +22,7 @@ Open `index.html` in a browser, or serve this directory with a static web server
 
 ## Prototype limitation
 This is a front-end prototype. Appointment and profile data are stored only in browser `localStorage` on the current device. There is no authentication, clinic dashboard, database, server-side booking, notification, payment or confirmation workflow. Do not collect real patient information until a secure backend, approved privacy policy and clinic operations are implemented.
+
+
+## GitHub
+This web application lives in the `vacucareapp/` project folder inside `navangr/navrang-portfolio` on the `main` branch.
