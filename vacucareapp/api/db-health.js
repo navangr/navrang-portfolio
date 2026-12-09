@@ -12,7 +12,7 @@ export default async function handler(request) {
 
   const { data: context, error: contextError } = await createSupabaseContext(
     request,
-    { auth: 'none' },
+    { auth: 'publishable' },
   );
 
   if (contextError || !context) {
