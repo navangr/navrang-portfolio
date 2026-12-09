@@ -167,6 +167,10 @@ body,.app{background:var(--paper);color:var(--ink)}
 </main>
 <div class="more-scrim" id="moreScrim" aria-hidden="true" onclick="if(event.target===this)closeMoreSheet()"><section class="more-sheet" role="dialog" aria-modal="true" aria-labelledby="moreTitle"><div class="more-handle"></div><div class="more-head"><h2 id="moreTitle">More</h2><button class="more-close" aria-label="Close menu" onclick="closeMoreSheet()">×</button></div><div class="more-links">
 <button class="more-link" onclick="openMoreDestination('profile')"><span class="more-icon">♙</span><span>Patient Profile</span></button>
+<button class="more-link" onclick="closeMoreSheet();showScreen('clinicLoginRef')"><span class="more-icon">▣</span><span>Clinic Login</span></button>
+<button class="more-link" onclick="closeMoreSheet();showScreen('patientLoginRef')"><span class="more-icon">♙</span><span>Patient Login</span></button>
+<button class="more-link" onclick="closeMoreSheet();showScreen('nearbyReference')"><span class="more-icon">⌖</span><span>Nearby Acupuncturists</span></button>
+<button class="more-link" onclick="closeMoreSheet();showScreen('assistantScreen')"><span class="more-icon">✦</span><span>V Acucare Assistant</span></button>
 <button class="more-link" onclick="openMoreDestination('privacy')"><span class="more-icon">⛨</span><span>Privacy Policy</span></button>
 <button class="more-link" onclick="openMoreDestination('terms')"><span class="more-icon">☷</span><span>Terms &amp; Conditions</span></button>
 <button class="more-link" onclick="openMoreDestination('pricing')"><span class="more-icon">₹</span><span>Pricing</span></button>
