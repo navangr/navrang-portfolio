@@ -185,7 +185,7 @@ body,.app{background:var(--paper);color:var(--ink)}
 <section id="acu-symptoms" class="screen"><div class="acu-screen">
 <div class="acu-screen-head"><button class="acu-back" onclick="showScreen('acufind')">‹</button><h1>Symptom Finder</h1><div class="acu-profile" style="margin-left:auto">👤</div></div>
 <div class="acu-tabs"><button id="meridianTab" class="active" onclick="setSymptomMode('Meridianology')">❧ Meridianology</button><button id="electroTab" onclick="setSymptomMode('Electro Acupressure')">ϟ Electro Acupres...</button></div>
-<input id="symptomSearch" class="acu-search" placeholder="⌕　Search symptoms" oninput="renderSymptoms" aria-label="Search symptoms">
+<input id="symptomSearch" class="acu-search" placeholder="⌕　Search symptoms" oninput="renderSymptoms()" aria-label="Search symptoms">
 <div id="symptomGrid" class="acu-symptom-grid"></div><button id="symptomSelectBtn" class="acu-select" disabled onclick="showSymptomSelection()">✧　Select Symptoms</button><div id="symptomSelection" hidden></div>
 <p class="acu-note">Symptom names are for reference only. This tool does not diagnose conditions or prescribe treatment. Seek urgent medical care for severe or sudden symptoms.</p></div></section>
 <section id="acu-diseases" class="screen"><div class="acu-screen"><div class="acu-screen-head"><button class="acu-back" onclick="showScreen('acufind')">‹</button><h1>Common Diseases</h1></div><div class="acu-quick"><button>Diabetes</button><button>Hypertension</button><button>Migraine</button><button>Asthma</button><button>Arthritis</button><button>Sinusitis</button></div><p class="acu-note">Reference index only; not a diagnostic tool.</p></div></section>
