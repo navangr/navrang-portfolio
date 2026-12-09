@@ -1,48 +1,22 @@
-# V Acucare Web Application — `vacucareapp`
+# V Acucare Patient App — Feature Expansion
 
-Mobile-first responsive Progressive Web App for V Acucare, guided by the live brand website: https://v-acucare.vercel.app/.
+Mobile-first responsive Progressive Web App for V Acucare, aligned with the warm ivory and forest-green brand identity.
 
-## Verified brand guidelines (scraped from live website)
-- Brand: V Acucare
-- Practitioner: Dr. Vikram Dabhi
-- Services: Acupressure and Reiki
-- Primary forest green: `#24463D`
-- Warm off-white background: `#F7F5EF`
-- Text colour: `#46554D`
-- Link / accent colour: `#24463D`
-- Body typography: Arial / Helvetica / sans-serif
-- Heading typography: Georgia / Times New Roman / serif
-- Reference typography sizes: H1 48px, H2 34px, body 18px
-- Base spacing unit: 4px
-- Card / component radius: 14px
-- Primary and secondary buttons: pill-shaped (999px), no shadow
-- Theme: light, restrained, warm natural palette
+## App modules
+- Patient home and Acupressure/Reiki information
+- Appointment requests with preferred date/time
+- Pending, Completed and Cancelled appointment management
+- Demo clinic login/register experience and a sample clinic dashboard
+- Patient profile and profile management
+- Nearby provider discovery with clearly marked sample data
+- Pricing enquiry, refund policy, privacy and terms pages
+- Compliance/safety information
+- Local demo data, CSV export and offline PWA support
 
-## Source brand language carried into the app
-- “A calmer path to holistic wellbeing.”
-- “Care that starts with a conversation.”
-- Therapy descriptions and complementary-care disclaimer follow the live website's wording and intent.
-- Clinic: 80, Gopal Dham Society, opposite Arjun Ashram Road, near Tulsi Residency, Nirnay Nagar, Ahmedabad – 382481, Gujarat, India.
-- Administrative office: F-75, Aryavilla Apartment, New Ranip, Ahmedabad, Gujarat – 382470, India. This is not listed as a clinic.
-- Contact: +91 63592 00048.
+## Demo data and prototype boundaries
+On first load, the app seeds three clearly labelled demonstration appointment records (one Pending, one Completed and one Cancelled). Data is stored in browser localStorage on the current device and can be cleared from the profile controls. Demo credentials and provider results are illustrative only.
 
-## Included app flows
-- Home and therapy discovery (Acupressure and Reiki)
-- Appointment request form with preferred date/time
-- Pending / Completed / Cancelled appointment tabs
-- Patient profile editing
-- Clinic information and map navigation
-- Privacy and terms information
-- Responsive navigation and PWA manifest/service worker
+This is a front-end prototype. It does not have a live database, real authentication, server-side appointment processing, payment gateway, SMS/email notifications, real-time provider search, or clinic synchronization. Do not enter real patient information. Connect a secure backend, configure roles and audit logging, and obtain clinic-approved legal/privacy content before production use.
 
-## Run locally
-Open `index.html` in a browser or serve this directory using a static web server. For PWA installation and offline caching, serve over HTTPS.
-
-## Prototype limitation
-This is a front-end prototype. Appointment and profile data are stored only in browser `localStorage` on the current device. There is no authentication, clinic dashboard, database, server-side booking, notification, payment or confirmation workflow. Do not collect real patient information until secure backend services, the clinic-approved privacy policy and clinic operations are implemented.
-
-## Deployment
-Vercel project: `vacucareapp`
-Repository: `navangr/navrang-portfolio`
-Project root directory: `vacucareapp/`
-Branch: `main`
+## Run
+Serve this directory over HTTPS for PWA installation and service-worker caching.
