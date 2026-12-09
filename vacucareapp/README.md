@@ -14,11 +14,15 @@ Open `index.html` in a browser, or serve this directory with a static web server
 - Privacy and terms information
 - Responsive navigation and PWA manifest/service worker
 
-## Design tokens
-- Navy: `#080942`
-- Blue: `#123B73`
-- Gold accent: `#E5AA22`
-- Background: `#F7F8FC`
+## Refreshed design system
+- Forest green: `#244B3E`
+- Deep sage: `#315B4C`
+- Muted sage: `#496B5A`
+- Warm ivory background: `#F5F3ED`
+- Soft sage surface: `#E9EADF`
+- Warm white cards: `#FFFDF8`
+
+The refreshed visual direction follows the supplied V Acucare mobile reference: warm ivory canvas, forest-green typography and actions, pale sage hero treatment, rounded cards and restrained natural contrast.
 
 ## Prototype limitation
 This is a front-end prototype. Appointment and profile data are stored only in browser `localStorage` on the current device. There is no authentication, clinic dashboard, database, server-side booking, notification, payment or confirmation workflow. Do not collect real patient information until a secure backend, approved privacy policy and clinic operations are implemented.
@@ -26,3 +30,7 @@ This is a front-end prototype. Appointment and profile data are stored only in b
 
 ## GitHub
 This web application lives in the `vacucareapp/` project folder inside `navangr/navrang-portfolio` on the `main` branch.
+
+
+## Brand refresh
+Updated the responsive app styles, browser theme colour, PWA icon and cache version to use the V Acucare warm ivory / forest green / sage palette.
