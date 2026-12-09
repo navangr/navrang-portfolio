@@ -29,7 +29,7 @@ Mobile-first responsive PWA for V Acucare, based on the supplied December 2026 r
 - PWA manifest and service worker
 
 ## Demo data and security boundary
-Sample appointments are seeded once into localStorage and are marked DEMO. Appointment and profile data remain in this browser/device. No real authentication, server database, notifications, payment processing, location search, AI model/API or clinic synchronization is connected. Do not submit real patient information.
+Sample appointments are seeded once into localStorage and are marked DEMO. Appointment and profile data in the current UI remain in this browser/device. A Supabase Edge API scaffold and database health endpoint now exist, but patient records, login, appointments, notifications, payment processing, location search, AI model/API and clinic synchronization are not yet connected to the UI. Do not submit real patient information.
 
 The assistant is a scripted educational prototype, not a clinical decision tool. It does not diagnose or recommend stopping treatment. All privacy, terms, pricing and refund wording must be reviewed and approved by the clinic before production.
 
