@@ -87,7 +87,7 @@ This repository is maintained on GitHub. Vercel deployment status and account qu
 The project now includes a Node/Vercel Edge API foundation for the existing Supabase project.
 
 - Dependency declared: `@supabase/server ^1.9.2` (Node.js 20+).
-- `api/db-health.js`: unauthenticated diagnostic endpoint that checks Data API access to the published-course catalogue and returns only service/database status. It does not read patient records.
+- `api/db-health.js`: publishable-key-protected diagnostic endpoint that checks Data API access to the published-course catalogue and returns only service/database status. It does not read patient records.
 - `.env.example`: variable names and placeholders only. Never put a secret key in this file.
 - `.gitignore`: excludes local environment files, `node_modules` and Vercel build metadata.
 
