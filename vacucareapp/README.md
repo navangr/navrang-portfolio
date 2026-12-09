@@ -81,3 +81,23 @@ The Google Play listing currently describes the app as free to download with in-
 
 ## Deployment note
 This repository is maintained on GitHub. Vercel deployment status and account quota messages are operational platform details and are not part of the application's feature documentation.
+
+## Supabase server foundation
+
+The project now includes a Node/Vercel Edge API foundation for the existing Supabase project.
+
+- Dependency declared: `@supabase/server ^1.9.2` (Node.js 20+).
+- `api/db-health.js`: unauthenticated diagnostic endpoint that checks Data API access to the published-course catalogue and returns only service/database status. It does not read patient records.
+- `.env.example`: variable names and placeholders only. Never put a secret key in this file.
+- `.gitignore`: excludes local environment files, `node_modules` and Vercel build metadata.
+
+Install dependencies locally from this folder with:
+
+```bash
+npm install
+```
+
+Configure these variables in the Vercel project's server environment: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, and `SUPABASE_JWKS_URL`. The secret key must be a newly rotated key and must remain server-side only; never prefix it with a public-client variable name or put it in browser code.
+
+This is a backend scaffold, not a completed app/database integration. Run the installation, verify `/api/db-health` after configuring Vercel environment variables, and complete the outstanding RLS/function-permission review before storing real patient data.
+
