@@ -1,1 +1,17 @@
-{"name":"V Acucare Patient App","short_name":"V Acucare","start_url":"/","display":"standalone","background_color":"#F7F5EF","theme_color":"#24463D","description":"V Acucare with Dr. Vikram Dabhi offers acupressure and Reiki therapy in Ahmedabad, Gujarat.","icons":[{"src":"/icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "V Acucare Patient App",
+  "short_name": "V Acucare",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5EF",
+  "theme_color": "#24463D",
+  "description": "V Acucare — acupressure and Reiki information and appointment requests in Ahmedabad.",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
