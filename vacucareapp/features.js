@@ -15,18 +15,58 @@ root.innerHTML='<style>#vacucareExtras .extra-link{display:flex;justify-content:
 '<section id="privacyV2" class="screen"><h1 class="page-title">Privacy Policy</h1><div class="card"><h3>Information in this demo</h3><p>Name, phone, service, date/time and notes entered here are held in this browser local storage. They are not sent to a clinic server by this prototype.</p><h3>Production requirements</h3><p>A live app must document collection purposes, consent, sharing, retention, deletion requests, security controls, incident handling and contact details. Do not enter sensitive health information into this demo.</p></div></section>'+
 '<section id="termsV2" class="screen"><h1 class="page-title">Terms & Conditions</h1><div class="card"><p>V Acucare is an informational and appointment-request prototype. Requests are not confirmed until the clinic responds.</p><p>Complementary therapies are not a substitute for professional medical advice, diagnosis or treatment. The clinic must approve its final terms before production release.</p></div></section>';
 document.querySelector('main.content')?.append(root);
-const langs=[['English','en'],['हिन्दी','hi'],['मराठी','mr'],['தமிழ்','ta'],['తెలుగు','te'],['ಕನ್ನಡ','kn'],['മലയാളം','ml'],['ગુજરાતી','gu']];
+const langs=[['English','en'],['हिन्दी','hi']];
+const languageCopy={
+en:{featuresTitle:'ACUVEER features included',membership:'Upgrade / update membership',membershipText:'One membership for complete clinic and practice growth tools.',appointment:'Appointments',points:'Acupressure Points',meridian:'Meridian Chart',tcm:'TCM Patterns',website:'Clinic Website',marketing:'Marketing',records:'Patient Records',casepaper:'Case Paper',training:'Free Training',membershipNote:'Membership plans and payment activation can be configured by the clinic.',language:'Language'},
+hi:{featuresTitle:'ACUVEER की सभी सुविधाएँ शामिल',membership:'सदस्यता अपग्रेड / अपडेट करें',membershipText:'क्लिनिक और प्रैक्टिस के सभी टूल्स के लिए एक सदस्यता।',appointment:'अपॉइंटमेंट',points:'एक्यूप्रेशर पॉइंट्स',meridian:'मेरिडियन चार्ट',tcm:'TCM पैटर्न',website:'क्लिनिक वेबसाइट',marketing:'मार्केटिंग',records:'रोगी रिकॉर्ड',casepaper:'केस पेपर',training:'निःशुल्क प्रशिक्षण',membershipNote:'सदस्यता प्लान और भुगतान सुविधा क्लिनिक द्वारा कॉन्फ़िगर की जा सकती है।',language:'भाषा'}
+};
+function applyLanguage(){
+ const code=langValue().code==='hi'?'hi':'en',t=languageCopy[code];
+ document.documentElement.lang=code;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});
+ document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(t[k])el.placeholder=t[k]});
+ const feature=document.getElementById('acuFeatureList');
+ if(feature){feature.innerHTML='<h2>'+t.featuresTitle+'</h2><div class="acu-membership"><div class="acu-membership-icon">✚</div><div><h3>'+t.membership+'</h3><p>'+t.membershipText+'</p></div></div><div class="acu-feature-grid">'+[['▦','appointment'],['⌖','points'],['♙','meridian'],['⚖','tcm'],['◎','website'],['↗','marketing'],['▣','records'],['▤','casepaper'],['▶','training']].map(([icon,key])=>'<div class="acu-feature-card"><span class="acu-feature-icon">'+icon+'</span><strong>'+t[key]+'</strong><span class="acu-feature-check">✓</span></div>').join('')+'</div><p class="acu-membership-note">'+t.membershipNote+'</p>'}
+ drawLanguages();
+}
+
 const langValue=()=>read('vacucare-language',{label:'English',code:'en'});
-function drawLanguages(){document.getElementById('languageOptions').innerHTML=langs.map(x=>'<button data-lang="'+x[1]+'">◎　'+x[0]+(langValue().code===x[1]?'　✓':'')+'</button>').join('')}
+function drawLanguages(){const host=document.getElementById('languageOptions');if(host)host.innerHTML=langs.map(x=>'<button data-lang="'+x[1]+'">◎　'+x[0]+(langValue().code===x[1]?'　✓':'')+'</button>').join('')}
 drawLanguages();
+applyLanguage();
 const profile=document.querySelector('#profile');if(profile){const menu=document.createElement('div');menu.className='card';menu.innerHTML='<h3>More</h3><button class="extra-link" data-screen-go="languageScreen">◎ Change Language　→</button><button class="extra-link" data-screen-go="assistantScreen">✦ V Acucare Assistant　→</button><button class="extra-link" data-screen-go="privacyV2">◈ Privacy Policy　→</button><button class="extra-link" data-screen-go="termsV2">☷ Terms & Conditions　→</button><button class="extra-link" data-screen-go="pricingV2">₹ Pricing　→</button><button class="extra-link" data-screen-go="refundV2">▤ Refund Policy　→</button><button class="extra-link" data-screen-go="clinicDashV2">▦ Clinic Dashboard (demo)　→</button><button class="extra-link" data-screen-go="nearbyV2">⌖ Nearby Providers (sample)　→</button>';profile.append(menu)}
 let selectedTime='09:00';const localToday=new Date(),dateString=new Date(localToday-localToday.getTimezoneOffset()*60000).toISOString().slice(0,10);$('#refDate').min=dateString;$('#refDate').value=dateString;
 const originalShow=window.showScreen;window.showScreen=function(id){originalShow(id);if(id==='clinicDashV2')renderDash();if(id==='nearbyV2')renderProviders()};
-document.addEventListener('click',e=>{const go=e.target.closest('[data-screen-go]');if(go){window.showScreen(go.dataset.screenGo);return}const s=e.target.closest('[data-ref-time]');if(s){selectedTime=s.dataset.refTime;document.querySelectorAll('[data-ref-time]').forEach(n=>n.classList.toggle('active',n===s));return}const l=e.target.closest('[data-lang]');if(l){const found=langs.find(n=>n[1]===l.dataset.lang);write('vacucare-language',{label:found[0],code:found[1]});drawLanguages();alert('Language preference saved. Some prototype content remains English-only.')}});
+document.addEventListener('click',e=>{const go=e.target.closest('[data-screen-go]');if(go){window.showScreen(go.dataset.screenGo);return}const s=e.target.closest('[data-ref-time]');if(s){selectedTime=s.dataset.refTime;document.querySelectorAll('[data-ref-time]').forEach(n=>n.classList.toggle('active',n===s));return}const l=e.target.closest('[data-lang]');if(l){const found=langs.find(n=>n[1]===l.dataset.lang);write('vacucare-language',{label:found[0],code:found[1]});applyLanguage();alert(found[1]==='hi'?'भाषा हिंदी में बदल दी गई है।':'Language changed to English.')}});
 $('#refConfirm').addEventListener('click',()=>{const date=$('#refDate').value,p=read('vacucare-profile',{});if(!date||date<dateString)return alert('Select a valid future date.');const rec={id:Date.now(),name:p.name||'Demo Patient',phone:p.phone||'Not supplied',therapy:'Consultation / therapy to confirm',date,time:selectedTime,notes:$('#refNotes').value.trim(),status:'Pending',demo:true};const all=read('vacucare-appointments',[]);all.unshift(rec);write('vacucare-appointments',all);alert('Appointment request saved locally. The clinic must confirm it.');window.showScreen('appointments')});
 function assistantAnswer(q){const t=q.toLowerCase();if(/emergency|chest pain|breath|stroke|unconscious|severe bleeding/.test(t))return'These symptoms may need urgent medical attention. Contact local emergency services or go to the nearest emergency department. Do not rely on complementary therapy for urgent care.';if(/needle|needling|puncture/.test(t))return'This assistant cannot guide self-needling. Never insert needles yourself. Consult an appropriately qualified and registered healthcare professional about clinical acupuncture.';if(/acupressure/.test(t))return'Acupressure is a complementary practice using pressure on selected body points. Evidence and suitability vary by condition. Discuss persistent symptoms with a qualified healthcare professional.';if(/reiki/.test(t))return'Reiki is a complementary relaxation practice. It should not replace assessment or treatment by a qualified medical professional.';if(/book|appointment|timing|time/.test(t))return'Open Book Appointment to submit a request. The request is not confirmed until V Acucare contacts you.';if(/price|fee|cost/.test(t))return'Call V Acucare at +91 63592 00048 to confirm current session fees and availability.';return'I can provide general education about acupressure, Reiki, appointment preparation and clinic services. I cannot diagnose conditions or recommend stopping treatment or medicines. Consult a qualified healthcare professional for personal medical advice.'}
 function addChat(q,a){const user=document.createElement('div');user.style.cssText='margin:12px 0;text-align:right;color:#e4d39a';user.textContent=q;const answer=document.createElement('div');answer.className='bubble';answer.textContent=a;$('#chatMessages').append(user,answer)}
 $('#chatSend').addEventListener('click',()=>{const q=$('#chatQuestion').value.trim();if(!q)return;addChat(q,assistantAnswer(q));$('#chatQuestion').value=''});$('#chatQuestion').addEventListener('keydown',e=>{if(e.key==='Enter')$('#chatSend').click()});
+
+/* Membership feature list and bilingual screen styling */
+const acuFeatureStyle=document.createElement('style');
+acuFeatureStyle.textContent=`
+#acuFeatureList{margin:24px 0;color:#182b25}
+#acuFeatureList h2{font:700 25px Arial,sans-serif;color:#183d33;margin:0 0 18px}
+#acuFeatureList .acu-membership{display:flex;gap:16px;align-items:center;padding:22px;border-radius:22px;background:linear-gradient(120deg,#123f72,#176aa6);color:#fff;margin-bottom:20px}
+#acuFeatureList .acu-membership-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#f5c64b;color:#183f71;font-size:29px;flex-shrink:0}
+#acuFeatureList .acu-membership h3{font:700 21px Arial,sans-serif;color:#fff;margin:0 0 8px}
+#acuFeatureList .acu-membership p{color:#e6eff7;margin:0;line-height:1.5}
+#acuFeatureList .acu-feature-grid{display:grid;gap:12px}
+#acuFeatureList .acu-feature-card{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:17px 20px;min-height:88px;box-shadow:0 7px 24px rgba(20,35,30,.055);font-size:18px}
+#acuFeatureList .acu-feature-icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:#edf3fa;color:#287ab5;font-size:26px;flex-shrink:0}
+#acuFeatureList .acu-feature-check{margin-left:auto;background:#31a66d;color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:900}
+#acuFeatureList .acu-membership-note{font-size:13px;color:#718078;margin-top:14px}
+`;
+document.head.append(acuFeatureStyle);
+const membershipHost=document.querySelector('main.content');
+if(membershipHost&&!document.getElementById('acuFeatureList')){
+ const section=document.createElement('section');section.id='acuFeatureList';
+ section.innerHTML='<h2>ACUVEER features included</h2>';
+ const profileScreen=document.getElementById('profile');
+ (profileScreen||membershipHost).append(section);
+}
+
 const appointments=()=>read('vacucare-appointments',[]);
 function renderDash(){const all=appointments();$('#v2Stats').innerHTML=['Pending','Completed','Cancelled'].map(s=>'<div class="stat"><b>'+all.filter(x=>x.status===s).length+'</b>'+s+'</div>').join('');$('#v2Queue').innerHTML=all.slice(0,20).map(x=>'<p><b>'+esc(x.name)+'</b> · '+esc(x.therapy)+' · '+esc(x.date)+' '+esc(x.time)+' · '+esc(x.status)+(x.demo?' <span class="pill">DEMO</span>':'')+'</p>').join('')}
 function renderProviders(){const items=[['V Acucare','80, Gopal Dham Society, opposite Arjun Ashram Road, Nirnay Nagar, Ahmedabad, Gujarat, India','Clinic address from supplied project details'],['Sample Acupressure Centre','Address not verified','Illustrative sample provider']];$('#nearCards').innerHTML=items.map(x=>'<div class="card" style="margin-top:12px"><span class="pill">SAMPLE / VERIFY</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><p class="muted">'+x[2]+'</p><button class="btn btn-light" onclick="showScreen(\'bookingRefined\')">Book request</button></div>').join('')}
