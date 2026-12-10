@@ -10,8 +10,7 @@ Mobile-first responsive PWA for V Acucare, based on the supplied December 2026 r
 - White surfaces: #FFFFFF
 - Text: #46554D; secondary text: #727D74
 - Restrained muted-gold accent: #D8C786
-- Display headings: Georgia / Times New Roman serif
-- Body: Arial / Helvetica sans-serif
+- Typography: Roboto only (all headings, body text, controls and dynamically injected UI)
 - Cards: 14px radius; pill buttons; 4px spacing scale
 - Mobile layout: compact header, full-width content, fixed bottom navigation
 - Dark assistant conversation area: forest/charcoal tint with gold send control
