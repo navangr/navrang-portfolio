@@ -1,10 +1,9 @@
 # GLOBAL_PERSONAL_BRAND.md
 # Global Personal Brand & Website Implementation Specification
 **Owner:** Navrang Panchal  
-**Version:** 1.0 — 28 November 2026  
-**Independent Vercel preview:** https://navrang-portfolio-preview.vercel.app/  
+**Version:** 1.1 — 12 December 2026ndependent Vercel preview:** https://navrang-portfolio-preview.vercel.app/  
 **Existing domain — excluded:** https://www.navrangpanchal.com/ (do not connect, modify, hotlink, upload to, or reference as an asset host).  
-**Status:** Active working specification — independent Vercel-hosted portfolio preview; existing domain remains excluded.
+**Status:** Active working specification — black-only monochrome visual system; Apple-style system sans; independent Vercel Preview only.ng specification — independent Vercel-hosted portfolio preview; existing domain remains excluded.
 
 ---
 
@@ -16,9 +15,9 @@ The website must communicate how Navrang thinks about complex product problems, 
 
 **Deployment boundary:** Navrang has authorized updates to the independent GitHub/Vercel portfolio at the `.vercel.app` address. Do not connect, modify, upload to, hotlink, or send portfolio visitor requests to `navrangpanchal.com`. A custom-domain connection, public contact form, or use of private assets requires separate explicit approval.
 
-Use the accompanying `PORTFOLIO_PREVIEW.html` as the visual prototype reference. It is a self-contained, responsive concept, not a production deployment.
+Use the accompanying `PORTFOLIO_PREVIEW.html` as the visual prototype reference. It is a self-contained, responsive concept, not a production deployment. The latest explicit user direction (12 December 2026) supersedes earlier colour and type recommendations: use a black-only monochrome palette and one Apple-style system sans-serif stack across every page.
 
-## 1. Source-of-truth and evidence policy
+## 1A. Current visual system — controlling decision (12 December 2026)\n\n- Canvas: `#050505`; elevated surfaces: `#101010` and `#181818`.\n- Primary text: `#F5F5F7`; supporting text: `#A1A1A6`; muted text: `#77777D`; borders: `#29292D`.\n- Actions and hover states use white, charcoal and greys only. No blue, mint, lime, yellow, teal, gradients or coloured accent system.\n- One font stack everywhere: `-apple-system, BlinkMacSystemFont, \\\"SF Pro Display\\\", \\\"SF Pro Text\\\", \\\"Helvetica Neue\\\", Arial, sans-serif`.\n- No externally loaded font services. Use local platform fonts and sensible fallbacks.\n- Keep responsive layout, content hierarchy, evidence limits, asset permissions and accessibility requirements.\n- Earlier palette/font decisions in this document and historical decision files are superseded by this section.\n\n## 1. Source-of-truth and evidence policy
 
 Use this hierarchy when sources conflict:
 1. Navrang's latest explicit correction or approval in this project.

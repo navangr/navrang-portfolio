@@ -1,58 +1,43 @@
-# Screenshot-led portfolio theme decision
+# Portfolio visual system decision
 **Owner:** Navrang Panchal  
-**Updated:** 30 November 2026  
+**Updated:** 12 December 2026  
 **Applies to:** independent GitHub/Vercel portfolio, branch `project/personal-brand-website-workspace`
 
 ## Current approved direction
-The latest visual direction is a **light editorial portfolio by default**, based on the user-supplied 30 November 2026 reference screenshot. The palette uses a cool blue-to-mint background, charcoal typography, muted grey supporting text, a dark primary action, a white secondary action, and a minimal outlined crescent theme control.
+The controlling direction is a **black-only monochrome theme** with a single Apple-style sans-serif font system across the complete website. This is the latest explicit user instruction and supersedes all earlier light editorial, blue/mint, navy/lime, serif/sans pairings and theme-toggle experiments.
 
-This 30 November decision supersedes the earlier P09 dark-navy / lime default recorded on 28 November. Dark mode remains available as an explicit user preference; it is not the default.
-
-## Light theme tokens
+## Colour tokens
 | Token | Value | Use |
 |---|---|---|
-| Canvas | `#EAF0F8` | Base canvas |
-| Background glow | `rgba(216,231,248,.85)` | Cool blue upper-left atmosphere |
-| Background glow | `rgba(220,243,236,.76)` | Soft mint upper-right atmosphere |
-| Surface | `#F9FBFD` | Cards and content surfaces |
-| Secondary surface | `#DDE8F0` | Secondary surfaces |
-| Primary text | `#18181B` | Headlines and primary UI text |
-| Supporting text | `#52525B` | Paragraphs and descriptions |
-| Muted text | `#71717A` | Eyebrows, captions and metadata |
-| Border | `#D7E0E7` | Subtle dividers and borders |
-| Primary button | `#18181B` / `#FAFAFA` | Charcoal fill / white label |
-| Secondary button | `#FFFFFF` / `#18181B` | White surface / charcoal label |
+| Canvas | `#050505` | Main page background |
+| Surface | `#101010` | Cards and content surfaces |
+| Raised surface | `#181818` | Secondary panels and controls |
+| Primary text | `#F5F5F7` | Headlines and primary UI text |
+| Supporting text | `#A1A1A6` | Paragraphs and descriptions |
+| Muted text | `#77777D` | Captions and metadata |
+| Border | `#29292D` | Dividers and borders |
+| Focus / high-contrast action | `#F5F5F7` | Visible keyboard focus and primary action |
 
-## Dark theme tokens
-| Token | Value | Use |
-|---|---|---|
-| Canvas | `#09090B` | Dark canvas |
-| Surface | `#18181B` | Cards and controls |
-| Secondary surface | `#27272A` | Secondary panels |
-| Primary text | `#F4F4F5` | Headlines and primary text |
-| Supporting text | `#A1A1AA` | Paragraphs and descriptions |
-| Muted text | `#71717A` | Captions and metadata |
-| Border | `#3F3F46` | Borders and dividers |
-| Primary button | `#F4F4F5` / `#18181B` | Pale fill / charcoal label |
+No chromatic accent colours, coloured gradients, blue/mint/lime/yellow/teal states or light-theme surfaces. Project photography and source artefacts remain authentic; the interface chrome and typography are monochrome.
 
 ## Typography
-- Display headings: **DM Serif Display**, with Georgia/serif fallback, used for the main hero and case-study hero titles.
-- Body and interface: **Manrope**, with system sans-serif fallbacks.
-- Preserve the existing type scale, spacing, responsive layout and content hierarchy.
+Use one system stack everywhere:
 
-## Theme control behaviour
-- Light mode shows a fine outlined crescent moon.
-- Dark mode shows a sun symbol.
-- The control is circular, understated and keyboard-focusable.
-- Theme choice persists with local-storage key `navrang-theme`.
-- The document theme-colour meta tag updates to match the selected theme.
-- Light mode is the default when no saved preference exists.
+```css
+font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+```
 
-## Reference and reuse boundary
-The supplied screenshot is the primary visual reference for palette, contrast, button treatment, editorial display type and moon icon. The supplied URL `https://divyanshgupta.net/` is for visual inspection only. Do not copy the reference person's identity, name, biography, writing, project content or proprietary assets.
+Do not load Google Fonts, Fontshare or other remote font files. Headings, body text, labels, controls and navigation all use the same stack; hierarchy comes from size, weight, spacing and line-height rather than a second typeface.
 
-## Asset and privacy boundary
-This styling decision does not grant new permission for personal photography, project screenshots, client materials or employer assets. Keep the existing asset and permission register authoritative.
+## Interaction and accessibility
+- Keep the theme permanently monochrome; do not offer a light/dark colour toggle.
+- Preserve keyboard-operable navigation and controls.
+- Maintain a high-contrast visible focus outline.
+- Respect `prefers-reduced-motion`.
+- Keep existing responsive behaviour and semantic structure.
 
-## Deployment boundary
-This decision applies only to the independent GitHub/Vercel portfolio. Do not connect, modify, upload to, hotlink, or send requests to `navrangpanchal.com` as part of this change.
+## Scope and deployment boundary
+This decision applies only to the independent GitHub/Vercel portfolio and its Preview deployment. Do not connect, modify, upload to, hotlink, or route requests to `navrangpanchal.com`. Do not deploy to Production.
+
+## Superseded decisions
+The 28 November navy/lime palette and 30 November light blue-to-mint editorial palette, including DM Serif Display/Manrope and any theme toggle, are historical and no longer controlling. This 12 December 2026 decision is the single source of truth for the visual system.
