@@ -499,3 +499,22 @@ The following items remain open and must be collected or approved before launch:
 **Stage F — Publish:** only after separate explicit publication authorization.
 
 Never interpret “build my prototype” as permission to publish externally.
+
+---
+
+# Approved implementation decision · 13 December 2026
+
+The user has explicitly selected the **black monochrome premium-editorial direction** for the new website preview. This is the current implementation decision and supersedes earlier palette directions for this build.
+
+## Approved palette
+- Canvas: #050505
+- Surface: #101010
+- Elevated surface: #181818
+- Primary text: #F5F5F7
+- Secondary text: #A1A1A6
+- Borders: #29292D
+- Accent: monochrome white #F5F5F7
+
+Use the system font stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif. Do not load proprietary fonts. Do not add a light/dark toggle, gradients, neon accents, or decorative visual effects.
+
+This approved direction does not resolve content, employment chronology, project evidence, asset permission, or domain-release blockers documented elsewhere in this specification.

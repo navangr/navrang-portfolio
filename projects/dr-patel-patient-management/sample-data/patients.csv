@@ -1,6 +1,0 @@
-patient_number,patient_name,mobile_number,address,preferred_language,home_branch,created_at
-DP-1001,Aarav Shah,9000001001,"Navrangpura, Ahmedabad",en,Satellite,2026-11-01
-DP-1002,Diya Patel,9000001002,"Ghatlodia, Ahmedabad",gu,Thaltej,2026-11-03
-DP-1003,Kabir Mehta,9000001003,"Bodakdev, Ahmedabad",en,Satellite,2026-11-05
-DP-1004,Myra Desai,9000001004,"Naranpura, Ahmedabad",gu,Navrangpura,2026-11-06
-DP-1005,Reyansh Trivedi,9000001005,"Chandkheda, Ahmedabad",en,Thaltej,2026-11-08
