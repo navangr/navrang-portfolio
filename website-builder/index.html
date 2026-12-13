@@ -1059,6 +1059,90 @@ button,.button,.btn,.cta { box-shadow:none !important; }
 .theme-toggle,[data-theme-toggle],.theme-switch { display:none !important; }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
 
+
+/* Responsive sizing pass — scoped to the navrang.work workspace. */
+:root {
+  --layout-gutter: clamp(16px, 4vw, 40px);
+  --section-space: clamp(56px, 7vw, 96px);
+}
+html { scroll-padding-top: 84px; }
+body { overflow-x: clip; }
+img, video, iframe, canvas, svg { max-width: 100%; }
+.wrap { width: min(var(--max), calc(100% - (var(--layout-gutter) * 2))); }
+.section { padding-block: var(--section-space); }
+h1 { font-size: clamp(2.35rem, 5.3vw, 4.75rem); line-height: 1.04; overflow-wrap: anywhere; }
+h2 { font-size: clamp(1.9rem, 3.8vw, 3.25rem); }
+.lede { font-size: clamp(1rem, 1.35vw, 1.125rem); }
+.hero { gap: clamp(24px, 4vw, 64px); }
+.hero > *, .personal-grid > *, .project > *, .contact > * { min-width: 0; }
+.project-visual, .hero-photo, .hero-art { min-width: 0; }
+.project-visual img, .room-cover-image { max-width: 100%; }
+.video-grid, .passion-grid, .cap-grid, .room-gallery, .room-details { min-width: 0; }
+.navlinks a, .pill, .btn, .menu { min-height: 44px; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); }
+  .personal-grid { gap: clamp(24px, 5vw, 48px); }
+  .project, .project:nth-child(even) { gap: 22px; }
+  .project h3 { font-size: clamp(1.65rem, 3vw, 2rem); }
+  .contact { padding: clamp(28px, 4vw, 44px); }
+}
+@media (max-width: 850px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero > * { width: 100%; }
+  .hero-photo, .hero-photo img { min-height: 340px; max-height: 460px; }
+  .project, .project:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+  .project:nth-child(even) .project-visual { order: 0; }
+  .project-visual { min-height: clamp(220px, 42vw, 320px); }
+  .roomcool-project { grid-template-columns: minmax(0, 1fr) !important; }
+  .room-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .room-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .approach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .video-grid, .passion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  :root { --layout-gutter: 16px; --section-space: 56px; }
+  html { scroll-padding-top: 72px; }
+  .nav { height: 66px; gap: 12px; }
+  .navlinks { top: 66px; }
+  .hero { padding-block: 48px 56px; gap: 26px; }
+  h1 { font-size: clamp(2.25rem, 10vw, 2.75rem); letter-spacing: -.055em; }
+  h2 { font-size: clamp(1.9rem, 8vw, 2.35rem); }
+  .lede { font-size: 1rem; }
+  .hero-actions { gap: 10px; }
+  .btn, .pill { min-height: 48px; padding: 13px 17px; }
+  .hero-photo, .hero-photo img { min-height: 320px; max-height: 420px; }
+  .hero-photo { border-radius: 22px; }
+  .section-head { gap: 16px; margin-bottom: 26px; }
+  .personal-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .timeline-row { grid-template-columns: minmax(88px, .34fr) minmax(0, 1fr); gap: 12px; }
+  .project { padding: 12px; gap: 12px; }
+  .project-visual { min-height: 210px; padding: 14px; }
+  .project-copy { padding: 12px 4px; }
+  .project h3 { font-size: 1.7rem; }
+  .video-grid, .passion-grid, .cap-grid,
+  .approach, .room-gallery, .room-details { grid-template-columns: minmax(0, 1fr); }
+  .contact { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; gap: 22px; }
+  .contact h2 { font-size: clamp(1.9rem, 8vw, 2.25rem); }
+  .footer-row { align-items: flex-start; flex-direction: column; }
+  .social { flex-wrap: wrap; }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 15px; }
+  .hero { padding-top: 40px; }
+  .hero-actions { align-items: stretch; flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .timeline-row { grid-template-columns: 1fr; gap: 4px; }
+  .project-visual { min-height: 185px; }
+  .contact { padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body>
